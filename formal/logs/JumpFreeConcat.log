@@ -1,0 +1,9 @@
+JumpFreeConcat.lean:91:32: warning: This simp argument is unused:
+  xq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [translateSite, hey]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.FiniteLPP.concat_free_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.concat_endpoint_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

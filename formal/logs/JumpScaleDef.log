@@ -1,0 +1,20 @@
+JumpScaleDef.lean:71:69: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpScaleDef.lean:71:73: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpScaleDef.lean:76:53: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpScaleDef.lean:76:57: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpScaleDef.lean:71:73: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpScaleDef.lean:76:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.timeScale_preferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tail_scale_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

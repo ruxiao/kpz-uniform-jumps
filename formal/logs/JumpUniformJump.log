@@ -1,0 +1,5 @@
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_continuousAt' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_jump_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_step' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_bounded_changes' depends on axioms: [propext, choice, Quot.sound]

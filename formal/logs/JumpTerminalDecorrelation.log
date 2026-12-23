@@ -1,0 +1,9 @@
+JumpTerminalDecorrelation.lean:63:10: warning: This simp argument is unused:
+  P
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.terminal_decorrelation_of_L1' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.uniform_terminal_decorr' depends on axioms: [propext, choice, Quot.sound]

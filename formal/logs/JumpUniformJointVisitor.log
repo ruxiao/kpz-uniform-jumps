@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.uniform_joint_visitor_compact' depends on axioms: [propext, choice, Quot.sound]

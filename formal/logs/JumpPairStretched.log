@@ -1,0 +1,13 @@
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRightStretched_of_grid' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.slopeRight_stretched_of_J' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_stretched_of_J' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.slopeRight_stretched_of_grid' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_stretched_of_grid' depends on axioms: [propext,
+ choice,
+ Quot.sound]

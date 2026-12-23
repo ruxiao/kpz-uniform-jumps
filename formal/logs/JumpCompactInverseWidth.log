@@ -1,0 +1,10 @@
+JumpCompactInverseWidth.lean:45:60: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpCompactInverseWidth.lean:45:64: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpCompactInverseWidth.lean:45:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.deficitWidth_inverse_time_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]

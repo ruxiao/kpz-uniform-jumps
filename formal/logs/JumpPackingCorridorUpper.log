@@ -1,0 +1,48 @@
+JumpPackingCorridorUpper.lean:61:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpPackingCorridorUpper.lean:62:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpPackingCorridorUpper.lean:42:8: warning: Variable name `κ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _κ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpPackingCorridorUpper.lean:44:7: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpPackingCorridorUpper.lean:45:7: warning: Variable name `hlo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpPackingCorridorUpper.lean:46:7: warning: Variable name `hhi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpPackingCorridorUpper.lean:76:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpPackingCorridorUpper.lean:76:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.real_window_cover' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.corridor_start_upper' depends on axioms: [propext, choice, Quot.sound]

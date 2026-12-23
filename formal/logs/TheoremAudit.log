@@ -1,0 +1,95 @@
+KpzJumpAudit.FiniteLPP.uniform_jump_theorem :
+  ∃ F,
+    (∀ (x : LPP.Site), Measurable fun p => F.JRight x p.1 p.2) ∧
+      (∀ (x : LPP.Site) (d : ℝ), (fun ω => F.JRight x ω d) =ᵐ[iid uniformWeights] F.J x d) ∧
+        (∀ (x : LPP.Site) (d : ℝ), ∀ᵐ (ω : Environment) ∂iid uniformWeights, ContinuousAt (F.JRight x ω) d) ∧
+          (∀ᵐ (ω : Environment) ∂iid uniformWeights, ∀ (x : LPP.Site), LocalJumpStep (F.JRight x ω)) ∧
+            (∀ᵐ (ω : Environment) ∂iid uniformWeights, ∀ (d : ℝ), ProfileRecursion F.profileRight ω d) ∧
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    ∃ C γ β,
+                      0 < C ∧
+                        0 < γ ∧
+                          0 < β ∧
+                            ∀ (x : LPP.Site),
+                              (∀ (t : ℝ),
+                                  0 ≤ t →
+                                    (iid uniformWeights).real {ω | t ≤ ↑(jumpPoints (F.JRight x ω) a b).ncard} ≤
+                                      C * Real.exp (-γ * t ^ β)) ∧
+                                ∀ (q : ℝ),
+                                  0 ≤ q →
+                                    Integrable (fun ω => ↑(jumpPoints (F.JRight x ω) a b).ncard ^ q)
+                                      (iid uniformWeights)) ∧
+                (∀ (a b : ℝ),
+                    a ≤ b →
+                      ∀ (x y : LPP.Site),
+                        ∃ C γ β,
+                          0 < C ∧
+                            0 < γ ∧
+                              0 < β ∧
+                                (∀ (t : ℝ),
+                                    0 ≤ t →
+                                      (iid uniformWeights).real
+                                          {ω | t ≤ ↑(jumpPoints (fun d => F.slopeRight d ω x y) a b).ncard} ≤
+                                        C * Real.exp (-γ * t ^ β)) ∧
+                                  ∀ (q : ℝ),
+                                    0 ≤ q →
+                                      Integrable (fun ω => ↑(jumpPoints (fun d => F.slopeRight d ω x y) a b).ncard ^ q)
+                                        (iid uniformWeights)) ∧
+                  (∀ (a b : InteriorDirection),
+                      a ≤ b →
+                        ∀ (x y : LPP.Site),
+                          ∃ C γ β,
+                            0 < C ∧
+                              0 < γ ∧
+                                0 < β ∧
+                                  (∀ (t : ℝ),
+                                      0 ≤ t →
+                                        (iid uniformWeights).real
+                                            {ω |
+                                              t ≤
+                                                ↑{v |
+                                                      v ∈ Icc a b ∧
+                                                        ¬ContinuousAt (fun w => F.directionRight w ω x y) v}.ncard} ≤
+                                          C * Real.exp (-γ * t ^ β)) ∧
+                                    ∀ (q : ℝ),
+                                      0 ≤ q →
+                                        Integrable
+                                          (fun ω =>
+                                            ↑{v |
+                                                    v ∈ Icc a b ∧
+                                                      ¬ContinuousAt (fun w => F.directionRight w ω x y) v}.ncard ^
+                                              q)
+                                          (iid uniformWeights)) ∧
+                    (Measurable fun p => F.slopeRight p.2 p.1) ∧
+                      (Measurable fun p => F.directionRight p.2 p.1) ∧
+                        (∀ (d : ℝ),
+                            BusemannLimit uniformWeights (uniformContact d) (F.slopeRight d) ∧
+                              F.slopeRight d =ᵐ[iid uniformWeights] F.B d ∧
+                                ∀ᵐ (ω : LPP.Site → ℝ) ∂iid uniformWeights,
+                                  ∀ (x y : LPP.Site), ContinuousAt (fun t => F.slopeRight t ω x y) d) ∧
+                          (∀ (v : InteriorDirection),
+                              BusemannLimit uniformWeights (↑v) (F.directionRight v) ∧
+                                F.directionRight v =ᵐ[iid uniformWeights]
+                                    F.B (deriv (Shape.simplex uniformWeights) ↑v) ∧
+                                  ∀ᵐ (ω : LPP.Site → ℝ) ∂iid uniformWeights,
+                                    ∀ (x y : LPP.Site), ContinuousAt (fun w => F.directionRight w ω x y) v) ∧
+                            ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+                              PairJumpSample F.directionRight ω ∧
+                                (∀ (x y : LPP.Site), LocalJumpStep fun d => F.slopeRight d ω x y) ∧
+                                  ∀ (d : ℝ), PairIdentities (F.slopeRight d) ω
+'KpzJumpAudit.FiniteLPP.uniform_jump_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_common_characteristic_visitor_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_joint_visitor_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_joint_visitor_stretched_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_local_birth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_birth_grid_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_birth_grid_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_count_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.pair_jump_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

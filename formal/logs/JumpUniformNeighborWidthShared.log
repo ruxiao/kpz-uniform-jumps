@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.uniform_neighbor_width_on_scales' depends on axioms: [propext, choice, Quot.sound]

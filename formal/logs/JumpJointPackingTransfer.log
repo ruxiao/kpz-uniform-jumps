@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.jointPackingCount_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.jointPackingCount_transfer' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.rectAdmissible_measurable' depends on axioms: [propext, choice, Quot.sound]

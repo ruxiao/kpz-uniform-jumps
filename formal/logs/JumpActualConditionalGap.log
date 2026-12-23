@@ -1,0 +1,7 @@
+JumpActualConditionalGap.lean:55:5: warning: Variable name `hAz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hAz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.actual_fresh_switch' depends on axioms: [propext, choice, Quot.sound]

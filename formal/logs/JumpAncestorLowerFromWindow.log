@@ -1,0 +1,7 @@
+JumpAncestorLowerFromWindow.lean:19:23: warning: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.survival_lower_from_window' depends on axioms: [propext, choice, Quot.sound]

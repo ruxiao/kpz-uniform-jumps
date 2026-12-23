@@ -1,0 +1,11 @@
+JumpAncestorTailExpectation.lean:94:87: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpAncestorTailExpectation.lean:94:91: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpAncestorTailExpectation.lean:94:91: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.count_block_domination' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.bounded_count_expectation' depends on axioms: [propext, choice, Quot.sound]

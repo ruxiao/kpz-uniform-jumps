@@ -1,0 +1,13 @@
+JumpAncestorPaddingChoice.lean:12:5: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorPaddingChoice.lean:30:6: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpAncestorPaddingChoice.lean:34:6: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.ancestor_padding_choice' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,20 @@
+JumpUniformDiagonalIncrement.lean:44:101: warning: This simp argument is unused:
+  down
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rightSource]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpUniformDiagonalIncrement.lean:43:98: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformDiagonalIncrement.lean:46:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformDiagonalIncrement.lean:43:98: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JumpUniformDiagonalIncrement.lean:46:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.uniform_diagonal_variance_increase' depends on axioms: [propext, choice, Quot.sound]

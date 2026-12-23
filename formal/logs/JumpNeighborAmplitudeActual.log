@@ -1,0 +1,49 @@
+JumpNeighborAmplitudeActual.lean:59:86: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:59:90: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:66:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:66:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:78:53: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:78:57: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:84:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:84:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:96:17: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:96:21: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpNeighborAmplitudeActual.lean:59:90: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpNeighborAmplitudeActual.lean:66:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpNeighborAmplitudeActual.lean:78:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpNeighborAmplitudeActual.lean:96:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpNeighborAmplitudeActual.lean:84:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JumpNeighborAmplitudeActual.lean:84:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.uniform_neighbor_amplitude_lower' depends on axioms: [propext, choice, Quot.sound]

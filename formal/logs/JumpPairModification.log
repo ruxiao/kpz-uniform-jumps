@@ -1,0 +1,5 @@
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.pairVersion_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.pairVersion_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.pairVersion_limit' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.pairVersion_continuousAt' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.pairVersion_all' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,14 @@
+.DS_Store
+**/.lake/
+**/__pycache__/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+formal/replay-*/
+formal/jump-extensions-*/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.rpi
+paper/*.synctex.gz

@@ -1,0 +1,40 @@
+JumpUniformUpperPowerLarge.lean:79:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:79:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:102:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:102:41: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:102:45: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:124:56: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:124:71: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:124:75: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformUpperPowerLarge.lean:79:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpUniformUpperPowerLarge.lean:102:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpUniformUpperPowerLarge.lean:124:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpUniformUpperPowerLarge.lean:102:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JumpUniformUpperPowerLarge.lean:124:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.uniform_width_upper_power_on_scales' depends on axioms: [propext, Classical.choice, Quot.sound]

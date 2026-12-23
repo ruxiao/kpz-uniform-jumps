@@ -1,0 +1,2 @@
+'KpzJumpAudit.FiniteLPP.event_time_budget' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.event_tail_from_budget' depends on axioms: [propext, choice, Quot.sound]

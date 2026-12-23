@@ -1,0 +1,11 @@
+JumpSegmentBoth.lean:18:55: warning: Variable name `hTN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hTN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpSegmentBoth.lean:51:32: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.doubleExtension_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.doubleExtension_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

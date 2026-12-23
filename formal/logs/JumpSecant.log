@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.discrete_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.right_cost_outside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.left_cost_outside_band' depends on axioms: [propext, Classical.choice, Quot.sound]

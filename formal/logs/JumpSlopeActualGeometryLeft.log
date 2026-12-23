@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.actual_slope_mid_contact_left' depends on axioms: [propext, choice, Quot.sound]

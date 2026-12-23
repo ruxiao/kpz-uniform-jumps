@@ -1,0 +1,14 @@
+JumpSlabMonge.lean:36:13: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.min_eq_right (show e.val - k.val ≤ n by omega)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpSlabMonge.lean:60:62: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpSlabMonge.lean:60:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.slab_monge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'KpzJumpAudit.LocalJumpStep.ncard_image_eq_count' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.LocalJumpStep.sum_heights' depends on axioms: [propext, choice, Quot.sound]

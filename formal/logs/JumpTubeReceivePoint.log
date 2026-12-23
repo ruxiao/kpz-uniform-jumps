@@ -1,0 +1,6 @@
+'KpzJumpAudit.FiniteLPP.tubeReceivedWindow_translate' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tubeReceivedAt_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tubeReceiveGood_ae' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tubeReceivedAt_cut' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tubeReceivedAt_transfer' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tubeReceive_forward' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.tubeProxySelection_of_pairs' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_sum_tail' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_sum_exponential' depends on axioms: [propext, choice, Quot.sound]

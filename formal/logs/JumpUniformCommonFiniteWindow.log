@@ -1,0 +1,37 @@
+JumpUniformCommonFiniteWindow.lean:62:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpUniformCommonFiniteWindow.lean:90:4: warning: `push Not` made no progress at `h✝`
+JumpUniformCommonFiniteWindow.lean:21:40: warning: Variable name `f₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCommonFiniteWindow.lean:26:21: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCommonFiniteWindow.lean:100:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformCommonFiniteWindow.lean:100:39: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformCommonFiniteWindow.lean:52:2: warning: Try this: intro N T i hT hTN hpad hi hpadr z hz ι inst slope f lo hix horder hlo hhi
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+JumpUniformCommonFiniteWindow.lean:100:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JumpUniformCommonFiniteWindow.lean:100:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.uniform_common_finite_window' depends on axioms: [propext, choice, Quot.sound]

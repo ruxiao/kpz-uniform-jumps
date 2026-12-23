@@ -1,0 +1,6 @@
+'KpzJumpAudit.gridChanges_lintegral' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.jumpCount_measureReal_le_of_grid' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.measurable_jumpCount' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.LocalJumpStep.jumpCount_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.aemeasurable_jumpPoints_ncard' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.jumpCount_lintegral_le_of_grid' depends on axioms: [propext, choice, Quot.sound]

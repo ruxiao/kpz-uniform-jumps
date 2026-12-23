@@ -1,0 +1,8 @@
+JumpSlabProbability.lean:48:44: warning: Unused tactic linter: `change (c.val : ℝ) ≤ f.val` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.conditionB_slabRight_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+JumpSlabProbability.lean:90:44: warning: Unused tactic linter: `change (f.val : ℝ) ≤ c.val` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.conditionB_slabLeft_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

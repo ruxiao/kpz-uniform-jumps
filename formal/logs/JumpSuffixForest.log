@@ -1,0 +1,15 @@
+JumpSuffixForest.lean:20:51: warning: This simp argument is unused:
+  Nat.min_eq_left (by omega : k + 1 ≤ k + 1 + 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [suffixParent, List.take_take]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpSuffixForest.lean:27:36: warning: This simp argument is unused:
+  Nat.min_eq_left (by omega : k + 1 ≤ k + 1 + 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [suffixParent, List.take_take]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.suffixForest_bound' depends on axioms: [propext, choice, Quot.sound]

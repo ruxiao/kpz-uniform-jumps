@@ -1,0 +1,25 @@
+JumpUniformCommonActualTraceWindow.lean:19:40: warning: Variable name `f₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCommonActualTraceWindow.lean:24:21: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCommonActualTraceWindow.lean:24:32: warning: Variable name `hTN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hTN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCommonActualTraceWindow.lean:25:9: warning: Variable name `hpad` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpad
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.uniform_common_actual_trace_window' depends on axioms: [propext, choice, Quot.sound]

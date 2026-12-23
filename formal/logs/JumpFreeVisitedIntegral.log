@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.uniform_free_visited_resampling_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,2 @@
+'KpzJumpAudit.FiniteLPP.deficitSet_compact' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.deficitWidth_contact_upper' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,7 @@
+JumpCompactNearContacts.lean:12:15: warning: Variable name `hae` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hae
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.compact_near_contact_slopes' depends on axioms: [propext, choice, Quot.sound]

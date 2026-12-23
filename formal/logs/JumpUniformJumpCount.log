@@ -1,0 +1,5 @@
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_count_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_count_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_eventually_count' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_tail_of_grid' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_count_expectation' depends on axioms: [propext, choice, Quot.sound]

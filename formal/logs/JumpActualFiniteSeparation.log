@@ -1,0 +1,11 @@
+JumpActualFiniteSeparation.lean:36:4: warning: Unused tactic linter: `change
+  (rowParent (F (t - 1)) x = rowParent (G (t - 1)) x ∧
+      G t x - F t x = G (t - 1) (rowParent (F (t - 1)) x) - F (t - 1) (rowParent (F (t - 1)) x)) ∨
+    (rowParent (F (t - 1)) x = x - 1 ∧
+      rowParent (G (t - 1)) x = x ∧
+        G (t - 1) (x - 1) - F (t - 1) (x - 1) < G t x - F t x ∧
+          G t x - F t x < G (t - 1) x - F (t - 1) x)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.actual_pairLabel_geometry' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.actual_finite_separation' depends on axioms: [propext, choice, Quot.sound]

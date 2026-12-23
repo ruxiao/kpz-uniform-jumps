@@ -1,0 +1,29 @@
+JumpSlabRight.lean:42:76: warning: This simp argument is unused:
+  and_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slabRightUnion, and_left_comm, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpSlabRight.lean:42:99: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slabRightUnion, and_comm, and_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpSlabRight.lean:51:75: warning: This simp argument is unused:
+  and_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slabLeftUnion, and_left_comm, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpSlabRight.lean:51:98: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slabLeftUnion, and_comm, and_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.FiniteLPP.slabRightUnion_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

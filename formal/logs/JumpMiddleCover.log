@@ -1,0 +1,4 @@
+JumpMiddleCover.lean:73:4: warning: Try this: intro ω hω hw
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+'KpzJumpAudit.FiniteLPP.middle_rect_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

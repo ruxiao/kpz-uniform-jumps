@@ -1,0 +1,423 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+===== AnnalsCheck.lean =====
+UniformJumpsReview.direction_jumps_isolated :
+  ∃ G,
+    (Measurable fun p => G p.2 p.1) ∧
+      (∀ (v : InteriorDirection), BusemannLimit uniformWeights (↑v) (G v)) ∧
+        ∀ᵐ (ω : LPP.Site → ℝ) ∂iid uniformWeights,
+          ∀ (x y : LPP.Site),
+            have f := fun v => G v ω x y;
+            (∀ (v : InteriorDirection), ContinuousWithinAt f (Ici v) v) ∧
+              (∀ (v : InteriorDirection), ∃ c, ∀ᶠ (w : InteriorDirection) in 𝓝[<] v, f w = c) ∧
+                (∀ (a b : InteriorDirection), {v | v ∈ Icc a b ∧ ¬ContinuousAt f v}.Finite) ∧
+                  ∀ (v : InteriorDirection), ∀ᶠ (w : InteriorDirection) in 𝓝 v, w ≠ v → ContinuousAt f w
+'UniformJumpsReview.direction_jumps_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_jump_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker --verbose AnnalsCheck
+replaying AnnalsCheck
+OK: AnnalsCheck compiled and replayed
+===== SpatialLemmas.lean =====
+'KpzJumpAudit.FiniteLPP.spaceInc_compact_moment' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.space_no_change' depends on axioms: [propext, choice, Quot.sound]
+leanchecker --verbose SpatialLemmas
+replaying SpatialLemmas
+OK: SpatialLemmas compiled and replayed
+===== SpatialGrid.lean =====
+'KpzJumpAudit.FiniteLPP.spatial_grid_bound' depends on axioms: [propext, choice, Quot.sound]
+leanchecker --verbose SpatialGrid
+replaying SpatialGrid
+OK: SpatialGrid compiled and replayed
+===== SpatialLower.lean =====
+'KpzJumpAudit.FiniteLPP.uniform_spatial_lower_tail' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_mean_lower' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_result' depends on axioms: [propext, choice, Quot.sound]
+leanchecker --verbose SpatialLower
+replaying SpatialLower
+OK: SpatialLower compiled and replayed
+===== SpatialAsymptotic.lean =====
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_fixed (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily) (t i : ℤ) (a b : ℝ),
+        u ≤ a →
+          a < b →
+            b ≤ v →
+              ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+                ∀ᶠ (L : ℕ) in atTop, c * (b - a) * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            u ≤ a →
+              a < b → b ≤ v → ∀ᶠ (L : ℕ) in atTop, c * (b - a) * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_all :
+  ∃ c,
+    (∀ (a b : ℝ), a < b → 0 < c a b) ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ), a < b → ∀ᶠ (L : ℕ) in atTop, c a b * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_result :
+  ∃ F,
+    (∀ (d : ℝ), BusemannLimit uniformWeights (uniformContact d) (F.slopeRight d)) ∧
+      ∃ c,
+        (∀ (a b : ℝ), a < b → 0 < c a b) ∧
+          ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+            (∀ (t i : ℤ) (L : ℕ), LocalJumpStep (spaceInc F t i L ω)) ∧
+              ∀ (t i : ℤ) (a b : ℝ),
+                a < b → ∀ᶠ (L : ℕ) in atTop, c a b * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_fixed' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_all' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_result' depends on axioms: [propext, choice, Quot.sound]
+leanchecker --verbose SpatialAsymptotic
+replaying SpatialAsymptotic
+OK: SpatialAsymptotic compiled and replayed
+===== SpatialDensity.lean =====
+'KpzJumpAudit.FiniteLPP.spaceInc_height' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dense' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dense_result' depends on axioms: [propext, choice, Quot.sound]
+leanchecker --verbose SpatialDensity
+replaying SpatialDensity
+OK: SpatialDensity compiled and replayed
+===== SpatialDyadic.lean =====
+KpzJumpAudit.FiniteLPP.uniform_spatial_jump_mono (F : UniformBusemannFamily) :
+  ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+    ∀ (t i : ℤ),
+      (∀ (L : ℕ), Monotone (spaceInc F t i L ω)) ∧
+        (Monotone fun L => {d | ¬ContinuousAt (spaceInc F t i L ω) d}) ∧
+          ∀ (a b : ℝ), Monotone fun L => spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_jump_mono' depends on axioms: [propext, choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic_fixed (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily) (t i : ℤ) (a b : ℝ),
+        u ≤ a →
+          a < b →
+            b ≤ v →
+              ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+                ∀ᶠ (L : ℕ) in atTop, c * (b - a) * √↑(2 ^ L) / Real.log (↑L + 1) ≤ spaceCount F t i (2 ^ L) a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic_fixed' depends on axioms: [propext, choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            u ≤ a →
+              a < b →
+                b ≤ v →
+                  ∀ᶠ (L : ℕ) in atTop, c * (b - a) * √↑(2 ^ L) / Real.log (↑L + 1) ≤ spaceCount F t i (2 ^ L) a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic' depends on axioms: [propext, choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_loglog (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : Environment) ∂iid uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            u ≤ a →
+              a < b →
+                b ≤ v →
+                  ∀ᶠ (L : ℕ) in atTop,
+                    c * (b - a) * √↑L / Real.log (Real.log (↑L + Real.exp (Real.exp 1))) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_loglog' depends on axioms: [propext, choice, Quot.sound]
+leanchecker --verbose SpatialDyadic
+replaying SpatialDyadic
+OK: SpatialDyadic compiled and replayed
+===== SpatialAudit.lean =====
+def KpzJumpAudit.FiniteLPP.spaceInc : UniformBusemannFamily → ℤ → ℤ → ℕ → LPP.Stationary.Environment → ℝ → ℝ :=
+fun F t i L ω d => F.slopeRight d ω (-LPP.site (i + ↑L) t) (-LPP.site i t)
+def KpzJumpAudit.FiniteLPP.spaceCount : UniformBusemannFamily → ℤ → ℤ → ℕ → ℝ → ℝ → LPP.Stationary.Environment → ℝ :=
+fun F t i L a b ω => ↑(jumpPoints (spaceInc F t i L ω) a b).ncard
+def KpzJumpAudit.FiniteLPP.spatialSlopeSet : UniformBusemannFamily → LPP.Stationary.Environment → Set ℝ :=
+fun F ω => {d | ∃ x, ¬ContinuousAt (F.JRight x ω) d}
+KpzJumpAudit.FiniteLPP.spaceInc_measurable (F : UniformBusemannFamily) (t i : ℤ) (L : ℕ) (d : ℝ) :
+  Measurable fun ω => spaceInc F t i L ω d
+'KpzJumpAudit.FiniteLPP.spaceInc_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.spaceCount_integrable (F : UniformBusemannFamily) (t i : ℤ) (L : ℕ) {a b : ℝ} (hab : a ≤ b) :
+  MeasureTheory.Integrable (spaceCount F t i L a b) (LPP.iid LPP.uniformWeights)
+'KpzJumpAudit.FiniteLPP.spaceCount_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.spaceInc_compact_moment (a b : ℝ) (hab : a ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ d ∈ Set.Icc a b,
+          ∀ (t i : ℤ) (L : ℕ),
+            0 < L →
+              ∀ (r : ℝ),
+                1 ≤ r →
+                  MeasureTheory.eLpNorm (fun ω => spaceInc F t i L ω d - d * ↑L) (ENNReal.ofReal r)
+                      (LPP.iid LPP.uniformWeights) ≤
+                    ENNReal.ofReal (C * r * √↑L)
+'KpzJumpAudit.FiniteLPP.spaceInc_compact_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.space_exp_tail.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] {f : Ω → ℝ} {r S : ℝ} (hr : 1 ≤ r) (hS : 0 < S)
+  (hf : MeasureTheory.eLpNorm f (ENNReal.ofReal r) μ ≤ ENNReal.ofReal S) :
+  μ.real {ω | Real.exp 1 * S ≤ |f ω|} ≤ Real.exp (-r)
+'KpzJumpAudit.FiniteLPP.space_exp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.space_no_change.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (f : Ω → ℝ → ℝ) {x y r S l : ℝ} (hr : 1 ≤ r) (hS : 0 < S)
+  (hxy : 2 * Real.exp 1 * S ≤ (y - x) * l)
+  (hx : MeasureTheory.eLpNorm (fun ω => f ω x - x * l) (ENNReal.ofReal r) μ ≤ ENNReal.ofReal S)
+  (hy : MeasureTheory.eLpNorm (fun ω => f ω y - y * l) (ENNReal.ofReal r) μ ≤ ENNReal.ofReal S) :
+  μ.real {ω | f ω x = f ω y} ≤ 2 * Real.exp (-r)
+'KpzJumpAudit.FiniteLPP.space_no_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.spatial_grid_deficit (f : ℝ → ℝ) (hf : LocalJumpStep f) (z : ℕ → ℝ) (hz : Monotone z) (n : ℕ) :
+  ↑n ≤ ↑(jumpPoints f (z 0) (z n)).ncard + ∑ j ∈ Finset.range n, if f (z j) = f (z (j + 1)) then 1 else 0
+'KpzJumpAudit.FiniteLPP.spatial_grid_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.spatial_grid_bound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (U : Ω → ℝ → ℝ) (hm : ∀ (d : ℝ), Measurable fun ω => U ω d)
+  (hs : ∀ᵐ (ω : Ω) ∂μ, LocalJumpStep (U ω)) (z : ℕ → ℝ) (hz : Monotone z) (n : ℕ) (hn : 0 < n) (u : ℝ)
+  (he : ∀ j < n, μ.real {ω | U ω (z j) = U ω (z (j + 1))} ≤ u) (N : Ω → ℝ)
+  (hN : ∀ᵐ (ω : Ω) ∂μ, ↑(jumpPoints (U ω) (z 0) (z n)).ncard ≤ N ω) (hi : MeasureTheory.Integrable N μ) :
+  ↑n * (1 - u) ≤ ∫ (ω : Ω), N ω ∂μ ∧ μ.real {ω | N ω < ↑n / 2} ≤ 2 * u
+'KpzJumpAudit.FiniteLPP.spatial_grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_lower_tail (u v : ℝ) (huv : u ≤ v) :
+  ∃ K,
+    0 < K ∧
+      ∀ (F : UniformBusemannFamily) (t i : ℤ) (L : ℕ),
+        0 < L →
+          ∀ (a b : ℝ),
+            u ≤ a →
+              a ≤ b →
+                b ≤ v →
+                  ∀ (r : ℝ),
+                    1 ≤ r →
+                      ∀ (n : ℕ),
+                        0 < n →
+                          K * r * ↑n ≤ (b - a) * √↑L →
+                            ↑n * (1 - 2 * Real.exp (-r)) ≤
+                                ∫ (ω : LPP.Site → ℝ), spaceCount F t i L a b ω ∂LPP.iid LPP.uniformWeights ∧
+                              (LPP.iid LPP.uniformWeights).real {ω | spaceCount F t i L a b ω < ↑n / 2} ≤
+                                4 * Real.exp (-r)
+'KpzJumpAudit.FiniteLPP.uniform_spatial_lower_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_mean_lower (u v : ℝ) (huv : u ≤ v) :
+  ∃ K,
+    0 < K ∧
+      ∀ (F : UniformBusemannFamily) (t i : ℤ) (L : ℕ),
+        0 < L →
+          ∀ (a b : ℝ),
+            u ≤ a →
+              a ≤ b →
+                b ≤ v →
+                  K ≤ (b - a) * √↑L →
+                    (b - a) * √↑L / K ≤ ∫ (ω : LPP.Site → ℝ), spaceCount F t i L a b ω ∂LPP.iid LPP.uniformWeights
+'KpzJumpAudit.FiniteLPP.uniform_spatial_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_result :
+  ∃ F,
+    (∀ (d : ℝ), LPP.Landscape.BusemannLimit LPP.uniformWeights (uniformContact d) (F.slopeRight d)) ∧
+      (∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+          ∀ (t i : ℤ) (L : ℕ), LocalJumpStep (spaceInc F t i L ω)) ∧
+        ∀ (u v : ℝ),
+          u ≤ v →
+            ∃ K,
+              0 < K ∧
+                ∀ (t i : ℤ) (L : ℕ),
+                  0 < L →
+                    ∀ (a b : ℝ),
+                      u ≤ a →
+                        a ≤ b →
+                          b ≤ v →
+                            K ≤ (b - a) * √↑L →
+                              (b - a) * √↑L / K ≤
+                                ∫ (ω : LPP.Site → ℝ), spaceCount F t i L a b ω ∂LPP.iid LPP.uniformWeights
+'KpzJumpAudit.FiniteLPP.uniform_spatial_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_fixed (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily) (t i : ℤ) (a b : ℝ),
+        u ≤ a →
+          a < b →
+            b ≤ v →
+              ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+                ∀ᶠ (L : ℕ) in Filter.atTop, c * (b - a) * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            u ≤ a →
+              a < b →
+                b ≤ v → ∀ᶠ (L : ℕ) in Filter.atTop, c * (b - a) * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_all :
+  ∃ c,
+    (∀ (a b : ℝ), a < b → 0 < c a b) ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            a < b → ∀ᶠ (L : ℕ) in Filter.atTop, c a b * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_result :
+  ∃ F,
+    (∀ (d : ℝ), LPP.Landscape.BusemannLimit LPP.uniformWeights (uniformContact d) (F.slopeRight d)) ∧
+      ∃ c,
+        (∀ (a b : ℝ), a < b → 0 < c a b) ∧
+          ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+            (∀ (t i : ℤ) (L : ℕ), LocalJumpStep (spaceInc F t i L ω)) ∧
+              ∀ (t i : ℤ) (a b : ℝ),
+                a < b → ∀ᶠ (L : ℕ) in Filter.atTop, c a b * √↑L / Real.log (↑L + 1) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_asymptotic_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.spaceInc_height (F : UniformBusemannFamily) :
+  ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+    ∀ (t i : ℤ) (L : ℕ) (d : ℝ),
+      spaceInc F t i L ω d = F.slopeRight d ω (-LPP.site (i + ↑L) t) 0 - F.slopeRight d ω (-LPP.site i t) 0
+'KpzJumpAudit.FiniteLPP.spaceInc_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.slope_mem_of_spaceInc_jump (F : UniformBusemannFamily) (ω : LPP.Stationary.Environment) (t i : ℤ)
+  (L : ℕ) (d : ℝ) (hj : ¬ContinuousAt (spaceInc F t i L ω) d) : d ∈ spatialSlopeSet F ω
+'KpzJumpAudit.FiniteLPP.slope_mem_of_spaceInc_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_dense (F : UniformBusemannFamily) :
+  ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+    (spatialSlopeSet F ω).Countable ∧ Dense (spatialSlopeSet F ω)
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_dense_result :
+  ∃ F,
+    (∀ (d : ℝ), LPP.Landscape.BusemannLimit LPP.uniformWeights (uniformContact d) (F.slopeRight d)) ∧
+      ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+        (∀ (x : LPP.Site), LocalJumpStep (F.JRight x ω)) ∧ (spatialSlopeSet F ω).Countable ∧ Dense (spatialSlopeSet F ω)
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dense_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_jump_mono (F : UniformBusemannFamily) :
+  ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+    ∀ (t i : ℤ),
+      (∀ (L : ℕ), Monotone (spaceInc F t i L ω)) ∧
+        (Monotone fun L => {d | ¬ContinuousAt (spaceInc F t i L ω) d}) ∧
+          ∀ (a b : ℝ), Monotone fun L => spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_jump_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic_fixed (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily) (t i : ℤ) (a b : ℝ),
+        u ≤ a →
+          a < b →
+            b ≤ v →
+              ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+                ∀ᶠ (L : ℕ) in Filter.atTop, c * (b - a) * √↑(2 ^ L) / Real.log (↑L + 1) ≤ spaceCount F t i (2 ^ L) a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            u ≤ a →
+              a < b →
+                b ≤ v →
+                  ∀ᶠ (L : ℕ) in Filter.atTop,
+                    c * (b - a) * √↑(2 ^ L) / Real.log (↑L + 1) ≤ spaceCount F t i (2 ^ L) a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_spatial_loglog (u v : ℝ) (huv : u ≤ v) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : UniformBusemannFamily),
+        ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+          ∀ (t i : ℤ) (a b : ℝ),
+            u ≤ a →
+              a < b →
+                b ≤ v →
+                  ∀ᶠ (L : ℕ) in Filter.atTop,
+                    c * (b - a) * √↑L / Real.log (Real.log (↑L + Real.exp (Real.exp 1))) ≤ spaceCount F t i L a b ω
+'KpzJumpAudit.FiniteLPP.uniform_spatial_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+KpzJumpAudit.FiniteLPP.uniform_jump_theorem :
+  ∃ F,
+    (∀ (x : LPP.Site), Measurable fun p => F.JRight x p.1 p.2) ∧
+      (∀ (x : LPP.Site) (d : ℝ), (fun ω => F.JRight x ω d) =ᵐ[LPP.iid LPP.uniformWeights] F.J x d) ∧
+        (∀ (x : LPP.Site) (d : ℝ),
+            ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights, ContinuousAt (F.JRight x ω) d) ∧
+          (∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+              ∀ (x : LPP.Site), LocalJumpStep (F.JRight x ω)) ∧
+            (∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+                ∀ (d : ℝ), ProfileRecursion F.profileRight ω d) ∧
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    ∃ C γ β,
+                      0 < C ∧
+                        0 < γ ∧
+                          0 < β ∧
+                            ∀ (x : LPP.Site),
+                              (∀ (t : ℝ),
+                                  0 ≤ t →
+                                    (LPP.iid LPP.uniformWeights).real {ω | t ≤ ↑(jumpPoints (F.JRight x ω) a b).ncard} ≤
+                                      C * Real.exp (-γ * t ^ β)) ∧
+                                ∀ (q : ℝ),
+                                  0 ≤ q →
+                                    MeasureTheory.Integrable (fun ω => ↑(jumpPoints (F.JRight x ω) a b).ncard ^ q)
+                                      (LPP.iid LPP.uniformWeights)) ∧
+                (∀ (a b : ℝ),
+                    a ≤ b →
+                      ∀ (x y : LPP.Site),
+                        ∃ C γ β,
+                          0 < C ∧
+                            0 < γ ∧
+                              0 < β ∧
+                                (∀ (t : ℝ),
+                                    0 ≤ t →
+                                      (LPP.iid LPP.uniformWeights).real
+                                          {ω | t ≤ ↑(jumpPoints (fun d => F.slopeRight d ω x y) a b).ncard} ≤
+                                        C * Real.exp (-γ * t ^ β)) ∧
+                                  ∀ (q : ℝ),
+                                    0 ≤ q →
+                                      MeasureTheory.Integrable
+                                        (fun ω => ↑(jumpPoints (fun d => F.slopeRight d ω x y) a b).ncard ^ q)
+                                        (LPP.iid LPP.uniformWeights)) ∧
+                  (∀ (a b : InteriorDirection),
+                      a ≤ b →
+                        ∀ (x y : LPP.Site),
+                          ∃ C γ β,
+                            0 < C ∧
+                              0 < γ ∧
+                                0 < β ∧
+                                  (∀ (t : ℝ),
+                                      0 ≤ t →
+                                        (LPP.iid LPP.uniformWeights).real
+                                            {ω |
+                                              t ≤
+                                                ↑{v |
+                                                      v ∈ Set.Icc a b ∧
+                                                        ¬ContinuousAt (fun w => F.directionRight w ω x y) v}.ncard} ≤
+                                          C * Real.exp (-γ * t ^ β)) ∧
+                                    ∀ (q : ℝ),
+                                      0 ≤ q →
+                                        MeasureTheory.Integrable
+                                          (fun ω =>
+                                            ↑{v |
+                                                    v ∈ Set.Icc a b ∧
+                                                      ¬ContinuousAt (fun w => F.directionRight w ω x y) v}.ncard ^
+                                              q)
+                                          (LPP.iid LPP.uniformWeights)) ∧
+                    (Measurable fun p => F.slopeRight p.2 p.1) ∧
+                      (Measurable fun p => F.directionRight p.2 p.1) ∧
+                        (∀ (d : ℝ),
+                            LPP.Landscape.BusemannLimit LPP.uniformWeights (uniformContact d) (F.slopeRight d) ∧
+                              F.slopeRight d =ᵐ[LPP.iid LPP.uniformWeights] F.B d ∧
+                                ∀ᵐ (ω : LPP.Site → ℝ) ∂LPP.iid LPP.uniformWeights,
+                                  ∀ (x y : LPP.Site), ContinuousAt (fun t => F.slopeRight t ω x y) d) ∧
+                          (∀ (v : InteriorDirection),
+                              LPP.Landscape.BusemannLimit LPP.uniformWeights (↑v) (F.directionRight v) ∧
+                                F.directionRight v =ᵐ[LPP.iid LPP.uniformWeights]
+                                    F.B (deriv (LPP.Shape.simplex LPP.uniformWeights) ↑v) ∧
+                                  ∀ᵐ (ω : LPP.Site → ℝ) ∂LPP.iid LPP.uniformWeights,
+                                    ∀ (x y : LPP.Site), ContinuousAt (fun w => F.directionRight w ω x y) v) ∧
+                            ∀ᵐ (ω : LPP.Stationary.Environment) ∂LPP.iid LPP.uniformWeights,
+                              PairJumpSample F.directionRight ω ∧
+                                (∀ (x y : LPP.Site), LocalJumpStep fun d => F.slopeRight d ω x y) ∧
+                                  ∀ (d : ℝ), PairIdentities (F.slopeRight d) ω
+'KpzJumpAudit.FiniteLPP.uniform_jump_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformJumpsReview.direction_jumps_isolated :
+  ∃ G,
+    (Measurable fun p => G p.2 p.1) ∧
+      (∀ (v : InteriorDirection), LPP.Landscape.BusemannLimit LPP.uniformWeights (↑v) (G v)) ∧
+        ∀ᵐ (ω : LPP.Site → ℝ) ∂LPP.iid LPP.uniformWeights,
+          ∀ (x y : LPP.Site),
+            have f := fun v => G v ω x y;
+            (∀ (v : InteriorDirection), ContinuousWithinAt f (Set.Ici v) v) ∧
+              (∀ (v : InteriorDirection), ∃ c, ∀ᶠ (w : InteriorDirection) in nhdsWithin v (Set.Iio v), f w = c) ∧
+                (∀ (a b : InteriorDirection), {v | v ∈ Set.Icc a b ∧ ¬ContinuousAt f v}.Finite) ∧
+                  ∀ (v : InteriorDirection), ∀ᶠ (w : InteriorDirection) in nhds v, w ≠ v → ContinuousAt f w
+'UniformJumpsReview.direction_jumps_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker --verbose SpatialAudit
+replaying SpatialAudit
+OK: SpatialAudit compiled and replayed
+OK: all 8 modules and all 24 axiom sets verified. Imports supplied by the specified build.

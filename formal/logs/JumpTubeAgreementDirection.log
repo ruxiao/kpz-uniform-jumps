@@ -1,0 +1,4 @@
+'KpzJumpAudit.FiniteLPP.tube_ray_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_contacts_singleton' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tubeGood_ae' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.TubeGood.untied_site' depends on axioms: [propext, choice, Quot.sound]

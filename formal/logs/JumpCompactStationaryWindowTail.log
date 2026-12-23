@@ -1,0 +1,21 @@
+JumpCompactStationaryWindowTail.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpCompactStationaryWindowTail.lean:22:58: warning: Variable name `hae` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hae
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpCompactStationaryWindowTail.lean:39:21: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.uniform_stationary_window_tail_compact' depends on axioms: [propext, choice, Quot.sound]

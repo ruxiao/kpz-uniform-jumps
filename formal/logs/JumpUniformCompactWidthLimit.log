@@ -1,0 +1,8 @@
+JumpUniformCompactWidthLimit.lean:11:50: warning: Variable name `hae` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hae
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.uniform_width_compact_shrink' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_deficit_width_shrink' depends on axioms: [propext, choice, Quot.sound]

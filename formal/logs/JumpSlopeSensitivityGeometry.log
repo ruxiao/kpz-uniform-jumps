@@ -1,0 +1,2 @@
+'KpzJumpAudit.slope_contact_tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.slope_sublevel_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]

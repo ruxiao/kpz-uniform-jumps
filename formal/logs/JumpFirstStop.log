@@ -1,0 +1,7 @@
+JumpFirstStop.lean:75:0: warning: automatically included section variable(s) unused in theorem `KpzJumpAudit.first_disjoint`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'KpzJumpAudit.first_choice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

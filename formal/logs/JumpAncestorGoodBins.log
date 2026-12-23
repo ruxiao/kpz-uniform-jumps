@@ -1,0 +1,63 @@
+JumpAncestorGoodBins.lean:24:5: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:24:22: warning: Variable name `hkn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:25:5: warning: Variable name `HR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _HR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:26:5: warning: Variable name `hgood` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgood
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:27:5: warning: Variable name `hcount` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcount
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:28:5: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:29:5: warning: Variable name `hlarge` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlarge
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:30:5: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:31:5: warning: Variable name `cover` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cover
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpAncestorGoodBins.lean:76:62: warning: Unused tactic linter: `change
+  i + preferredPos n μ b d + j ≤ i + preferredPos n μ b d + timeWidth n μ b d K` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpAncestorGoodBins.lean:90:62: warning: Unused tactic linter: `change
+  i + preferredPos n μ b d + j ≤ i + preferredPos n μ b d + timeWidth n μ b d K` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.ancestor_good_bins' depends on axioms: [propext, choice, Quot.sound]

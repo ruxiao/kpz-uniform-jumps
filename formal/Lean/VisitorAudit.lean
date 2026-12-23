@@ -1,0 +1,3 @@
+import JumpUniformCharacteristicVisitor
+#check KpzJumpAudit.FiniteLPP.uniform_common_characteristic_visitor_bound
+#print axioms KpzJumpAudit.FiniteLPP.uniform_common_characteristic_visitor_bound

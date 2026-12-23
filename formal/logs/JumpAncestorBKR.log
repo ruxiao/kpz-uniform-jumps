@@ -1,0 +1,8 @@
+JumpAncestorBKR.lean:44:67: warning: Variable name `hδ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.path_certifies_high_segment' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.high_segments_disjoint_probability' depends on axioms: [propext, choice, Quot.sound]

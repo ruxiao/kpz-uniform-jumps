@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.uniform_all_scales_and_loss_compact' depends on axioms: [propext, Classical.choice, Quot.sound]

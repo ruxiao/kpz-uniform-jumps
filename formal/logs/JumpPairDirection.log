@@ -1,0 +1,12 @@
+'KpzJumpAudit.FiniteLPP.DirectionJumpStep.right_cont' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.direction_step' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_measurable' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_limit' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_continuousAt' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_all' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.slopeRight_all' depends on axioms: [propext, choice, Quot.sound]

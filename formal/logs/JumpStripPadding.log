@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.stripPadding' depends on axioms: [propext, Classical.choice, Quot.sound]

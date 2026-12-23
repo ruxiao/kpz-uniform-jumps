@@ -1,0 +1,27 @@
+JumpNeighborDeficit.lean:10:21: warning: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpNeighborDeficit.lean:11:5: warning: Variable name `hv0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpNeighborDeficit.lean:26:36: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpNeighborDeficit.lean:40:16: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.deficit_tilt_upper' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.neighboring_deficit_inclusion' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.neighboring_amplitude_lower' depends on axioms: [propext, choice, Quot.sound]

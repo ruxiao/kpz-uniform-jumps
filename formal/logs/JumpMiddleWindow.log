@@ -1,0 +1,8 @@
+JumpMiddleWindow.lean:13:43: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.middle_window_loss_of_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.middle_window_far_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

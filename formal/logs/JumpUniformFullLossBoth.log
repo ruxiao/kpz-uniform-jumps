@@ -1,0 +1,15 @@
+JumpUniformFullLossBoth.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpUniformFullLossBoth.lean:35:2: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformFullLossBoth.lean:39:6: warning: Unused tactic linter: `dsimp only` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.uniform_full_time_loss_both' depends on axioms: [propext, choice, Quot.sound]

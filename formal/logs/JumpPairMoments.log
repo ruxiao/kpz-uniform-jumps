@@ -1,0 +1,12 @@
+'KpzJumpAudit.FiniteLPP.pairFromJ_moment' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_jump_moment_nonneg' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.slopeRight_jump_moment' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_jump_moment' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.slopeRight_moment_of_J' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.directionRight_moment_of_J' depends on axioms: [propext,
+ choice,
+ Quot.sound]

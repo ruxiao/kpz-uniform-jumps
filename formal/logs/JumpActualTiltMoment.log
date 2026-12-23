@@ -1,0 +1,7 @@
+JumpActualTiltMoment.lean:35:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpActualTiltMoment.lean:35:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.actual_tilt_increment_moment' depends on axioms: [propext, choice, Quot.sound]

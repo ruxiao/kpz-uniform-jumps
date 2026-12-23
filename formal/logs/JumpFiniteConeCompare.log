@@ -1,0 +1,2 @@
+'KpzJumpAudit.finiteCompetition_margin_map' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.finiteCompetition_stat_indep' depends on axioms: [propext, choice, Quot.sound]

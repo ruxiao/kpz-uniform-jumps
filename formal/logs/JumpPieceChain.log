@@ -1,0 +1,42 @@
+JumpPieceChain.lean:135:49: warning: This simp argument is unused:
+  decide_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.filter_cons, hs, decide_true, Bool.false_eq_true, ite_true, ite_false, List.length_cons,
+    Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpPieceChain.lean:135:62: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.filter_cons, hs, decide_true, decide_false, ite_true, ite_false, List.length_cons,
+    Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpPieceChain.lean:135:90: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.filter_cons, hs, decide_true, decide_false, Bool.false_eq_true, ite_true, List.length_cons,
+    Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpPieceChain.lean:137:37: warning: This simp argument is unused:
+  decide_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.filter_cons, hs, decide_false, Bool.false_eq_true, ite_true, ite_false, List.length_cons,
+    Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpPieceChain.lean:137:81: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.filter_cons, hs, decide_true, decide_false, Bool.false_eq_true, ite_false, List.length_cons,
+    Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.FiniteLPP.pieceChain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.pieceChain_score_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]

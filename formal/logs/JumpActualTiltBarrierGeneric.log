@@ -1,0 +1,34 @@
+JumpActualTiltBarrierGeneric.lean:14:7: warning: Variable name `hν` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hν
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpActualTiltBarrierGeneric.lean:14:41: warning: Variable name `hrep` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrep
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpActualTiltBarrierGeneric.lean:15:7: warning: Variable name `hmax` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmax
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpActualTiltBarrierGeneric.lean:15:33: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpActualTiltBarrierGeneric.lean:27:2: warning: Unused tactic linter: `change z < |X j ω - X i ω| / A - α * |(j : ℝ) - i| / w` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpActualTiltBarrierGeneric.lean:32:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpActualTiltBarrierGeneric.lean:32:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.actual_tilt_endpoint_barrier_generic' depends on axioms: [propext, choice, Quot.sound]

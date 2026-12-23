@@ -1,0 +1,4 @@
+JumpTubeGood.lean:92:8: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.terminalTube_good_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+JumpReverseTailChoice.lean:29:4: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpReverseTailChoice.lean:29:8: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpReverseTailChoice.lean:29:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.reverse_small_error' depends on axioms: [propext, Classical.choice, Quot.sound]

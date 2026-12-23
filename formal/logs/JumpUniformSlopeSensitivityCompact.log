@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.uniform_slope_sensitivity_compact' depends on axioms: [propext, choice, Quot.sound]

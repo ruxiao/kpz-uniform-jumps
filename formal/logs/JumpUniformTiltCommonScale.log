@@ -1,0 +1,10 @@
+JumpUniformTiltCommonScale.lean:23:75: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformTiltCommonScale.lean:23:79: warning: Unused tactic linter: `positivity` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformTiltCommonScale.lean:23:79: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.uniform_scale_barrier_ratio' depends on axioms: [propext, choice, Quot.sound]

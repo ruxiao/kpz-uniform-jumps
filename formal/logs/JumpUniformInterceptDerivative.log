@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.uniformContact_continuous' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniformContact_spec' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_intercept_hasDerivAt' depends on axioms: [propext, choice, Quot.sound]

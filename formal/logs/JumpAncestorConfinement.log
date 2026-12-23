@@ -1,0 +1,8 @@
+JumpAncestorConfinement.lean:79:51: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpAncestorConfinement.lean:79:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.ancestor_path_penalty' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.ancestor_diameter_from_value' depends on axioms: [propext, choice, Quot.sound]

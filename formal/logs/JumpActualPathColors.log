@@ -1,0 +1,4 @@
+'KpzJumpAudit.optimumA_to_left_all_left' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.optimumC_to_right_all_right' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.actual_switch_is_vertical' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.optimumC_to_left_has_switch' depends on axioms: [propext, choice, Quot.sound]

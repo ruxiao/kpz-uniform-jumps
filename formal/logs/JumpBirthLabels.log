@@ -1,0 +1,15 @@
+JumpBirthLabels.lean:44:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [birthLabel, hb]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+JumpBirthLabels.lean:45:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+JumpBirthLabels.lean:79:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'KpzJumpAudit.birthLabel_distinct_value' depends on axioms: [propext, choice, Quot.sound]

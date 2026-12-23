@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.actual_deficit_contact_interior' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.actual_contact_order' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.actual_slope_mid_contact_right' depends on axioms: [propext, choice, Quot.sound]

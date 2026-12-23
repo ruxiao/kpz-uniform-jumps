@@ -1,0 +1,19 @@
+JumpUniformShapeGap.lean:20:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpUniformShapeGap.lean:28:6: warning: Unused tactic linter: `change 4 * (p.departure ω - n) ≤ 0` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformShapeGap.lean:83:64: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [layer, u]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.uniform_diagonal_shape_gap' depends on axioms: [propext, choice, Quot.sound]

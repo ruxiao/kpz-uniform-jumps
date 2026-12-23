@@ -1,0 +1,7 @@
+JumpBirthLabelIntervals.lean:25:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'KpzJumpAudit.birthLabel_interval' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.birthLabel_class_start_unique' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.birthLabel_increment_sandwich' depends on axioms: [propext, choice, Quot.sound]

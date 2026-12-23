@@ -1,0 +1,5 @@
+'KpzJumpAudit.FiniteLPP.count_map₂_le' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.count_reflected_le' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.direction_ncard' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.CountMoment.map₂' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.CountMoment.reflected' depends on axioms: [propext, choice, Quot.sound]

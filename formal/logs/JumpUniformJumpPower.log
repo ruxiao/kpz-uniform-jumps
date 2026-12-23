@@ -1,0 +1,4 @@
+'KpzJumpAudit.FiniteLPP.uniform_change_event' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.J_grid_power_tail' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_jump_power_tail' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.UniformBusemannFamily.JRight_jump_moment' depends on axioms: [propext, choice, Quot.sound]

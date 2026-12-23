@@ -1,0 +1,10 @@
+JumpUniformEndpointShared.lean:107:82: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformEndpointShared.lean:107:86: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformEndpointShared.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.uniform_neighbor_endpoint_on_scales' depends on axioms: [propext, choice, Quot.sound]

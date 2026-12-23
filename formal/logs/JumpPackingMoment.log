@@ -1,0 +1,11 @@
+JumpPackingMoment.lean:89:101: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpPackingMoment.lean:89:105: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpPackingMoment.lean:89:105: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.packing_block_domination' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.bounded_packing_moment' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,16 @@
+JumpTerminalMaxL1.lean:30:15: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpTerminalMaxL1.lean:32:15: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KpzJumpAudit.direction_sub_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.terminal_max_L1' depends on axioms: [propext, Classical.choice, Quot.sound]

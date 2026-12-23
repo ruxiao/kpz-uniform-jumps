@@ -1,0 +1,10 @@
+JumpWidthPowerExtension.lean:46:67: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpWidthPowerExtension.lean:46:71: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpWidthPowerExtension.lean:46:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.extend_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

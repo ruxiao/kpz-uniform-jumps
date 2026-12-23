@@ -1,0 +1,20 @@
+JumpStationaryWidthAlgebra.lean:50:62: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpStationaryWidthAlgebra.lean:59:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpStationaryWidthAlgebra.lean:65:25: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpStationaryWidthAlgebra.lean:59:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JumpStationaryWidthAlgebra.lean:65:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.stationary_two_attachments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.width_from_stationary_test' depends on axioms: [propext, Classical.choice, Quot.sound]

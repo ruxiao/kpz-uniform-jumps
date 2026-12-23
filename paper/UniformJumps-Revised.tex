@@ -1,0 +1,3334 @@
+% Compile with pdfLaTeX three times. Bibliography and vector drawing are inline.
+\documentclass{aomart}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\ifdefined\pdfmapfile\pdfmapfile{+yhmath.map}\fi
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Local jumps of Busemann functions in uniform last-passage percolation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyhead[C]{\scriptsize REVISED MANUSCRIPT\quad $\cdot$\quad 23 DECEMBER 2026}\fancyfoot[C]{\footnotesize\thepage}}
+\fancyhead[CE]{\scriptsize UNIFORM LAST-PASSAGE PERCOLATION}
+\title[Local jumps of Busemann functions]{Local jumps of Busemann functions in uniform last-passage percolation}
+\date{}
+\keywords{last-passage percolation, Busemann functions, geodesics, jump processes}
+\subjclass[2020]{Primary 60K35, Secondary 60K37, 82B43}
+\copyrightnote{}
+\doinumber{}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ddiam}{\operatorname{diam}}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\Bsl}{\mathcal B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\trc}{\mathcal P}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\loc}{\mathcal I}
+\newcommand{\ax}{\mathsf a}
+\newcommand{\md}{\mathsf M}
+\newcommand{\bth}{\mathsf B}
+\newcommand{\rec}{\mathsf R}
+\newcommand{\card}{\#}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Consider directed last-passage percolation on the square lattice with
+independent uniform vertex weights. For a fixed pair of vertices the
+Busemann difference, as a function of direction, has a right-continuous
+version that is almost surely a step function on every compact
+subinterval of the interior directions. The number of discontinuities
+there has a stretched-exponential tail. For the basic spatial increment
+the bound is uniform in the vertex. We count changes on finite slope
+grids by tracing the first disagreement between two backward geodesics.
+A packing estimate in a single environment bounds the density of
+disagreements that survive to a given age. To control high
+multiplicities we cut the traces at depths determined by the gaps
+between slopes and resample outside disjoint deterministic regions.
+For an interval of slopes of length $\delta$ in a fixed compact
+set the expected count is $O(\delta^{1/3})$. For an increment of
+$L$ spatial steps and a fixed nondegenerate interval the
+expected count has order $\sqrt L$, with a stretched exponential
+upper tail on this scale. A Lean development verifies the local
+jump theorem and the spatial lower bound.
+\end{abstract}
+\maketitle
+
+\section{The jump condition}\label{s:intro}
+Two geodesics in nearby directions can remain together for many
+steps. At a given vertex their first steps can change only once as the
+direction varies. This elementary order property leaves open whether
+the \emph{values} of the associated Busemann differences can vary
+continuously, or change infinitely often in a bounded range of slopes.
+We study this question for independent uniform weights.
+
+Let $\omega=(\omega_z)_{z\in\Z^2}$ have product law with one-site
+marginal uniform on $[0,1]$. Write $e_1=(1,0)$ and $e_2=(0,1)$.
+For $x\le z$ in coordinate order put
+\[
+ G(x,z)=\max_{\pi:x\to z}\ \sum_{u\in\pi\setminus\{z\}}\omega_u,
+\]
+where the steps of $\pi$ belong to $\{e_1,e_2\}$. The origin of each
+step is charged. Identify $v\in(0,1)$ with $(v,1-v)$, and write
+$z\to v$ when $\|z\|_1\to\infty$ and
+$z/\|z\|_1\to(v,1-v)$. For each deterministic $v$ the limits
+\begin{equation}\label{eq:limit}
+ B^v(x,y)=\lim_{z\to v}\{G(x,z)-G(y,z)\}
+\end{equation}
+exist almost surely for all $x,y$ and all such sequences. We use the
+uniform-model results in Section~\ref{s:input} for this assertion and
+for the parametrization below.
+
+Write $g(v)$ for the limiting passage value per step in direction $v$.
+The map $v\mapsto g'(v)$ is a decreasing homeomorphism of $(0,1)$
+onto $\R$. Let $v(d)$ be its inverse and set
+\[
+ \Bsl_d(x,y)=B^{v(d)}(x,y),\qquad J_x(d)=\Bsl_d(x,x+e_1-e_2).
+\]
+For a function $f$ on an open interval, write
+$N(f;I)=\card(I\cap\disc f)$, where continuity is tested in the
+ambient domain, including at the endpoints of $I$. A locally finite
+step function is constant between successive points of a locally finite
+set. All right-continuous versions below take the value on the right.
+
+\begin{theorem}\label{th:main}
+There are jointly measurable versions $\Bsl^+_d(x,y)$ in slope and
+$B^{v,+}(x,y)$ in direction on the original product space.
+Almost surely, simultaneously for every $x,y\in\Z^2$, both functions
+of the parameter are right-continuous locally finite step functions.
+At each fixed parameter, almost surely all pairs are continuous there
+and the corresponding field agrees with \eqref{eq:limit}.
+
+Put $J_x^+(d)=\Bsl_d^+(x,x+e_1-e_2)$. For every compact interval
+$I\subset\R$ there are $C,\gamma,\beta>0$ such that
+\begin{equation}\label{eq:tail}
+ \sup_{x\in\Z^2}\pr\{N(J_x^+;I)\ge t\}
+       \le C\exp(-\gamma t^\beta),\qquad t\ge0.
+\end{equation}
+For each fixed pair $x,y$ the same bound holds for
+$N(\Bsl^+_{\cdot}(x,y);I)$ and for $N(B^{\cdot,+}(x,y);D)$, with
+$D$ any compact subinterval of $(0,1)$ and constants allowed to
+depend on the pair and on the interval. All these counts have finite
+moments of every real order $q\ge0$.
+\end{theorem}
+
+The change from direction to slope reverses the order. In terms of
+left limits, the two conventions satisfy
+\[
+ B^{v,+}(x,y)=\Bsl^-_{g'(v)}(x,y),\qquad
+ B^{v,-}(x,y)=\Bsl^+_{g'(v)}(x,y).
+\]
+At a random jump the two values differ. Local finiteness concerns
+a fixed pair. In fact the union over all spatial edges is dense.
+
+\begin{corollary}\label{cor:jump}
+For the uniform model the Busemann jump condition of
+Janjigian, Rassoul-Agha and Sepp\"al\"ainen
+\cite[condition (3.5)]{geometry} holds. In particular the
+Stieltjes measure of a monotone edge increment is locally a finite
+sum of atoms.
+\end{corollary}
+
+\begin{proof}
+Pull the full-probability event on the weights back to the extended
+space of \cite{geometry} by the coordinate projection. At each
+direction $v(q)$, $q\in\mathbb Q$, the shape is differentiable
+and has a unique contact for its supporting slope by
+Corollary~\ref{b:contact}. Thus \cite[(2.11) and Th.~A.1(k),(l)]{geometry}
+and \eqref{eq:limit} identify the fields on this countable dense
+set, simultaneously for all pairs. The one-sided limits of the
+monotone edge processes, then the finite signed sums representing
+arbitrary pairs, identify both versions everywhere. In the increasing
+direction convention the difference at $v$ is
+$\Bsl^-_{g'(v)}(x,y)-\Bsl^+_{g'(v)}(x,y)$.
+On a slightly larger compact interior interval the total variation
+of each signed measure in \cite[(3.1)--(3.2)]{geometry} is supported
+on a finite union of finite sets by Theorem~\ref{th:main}.
+Cancellation can only shrink this support. Every support point is
+therefore isolated, simultaneously for all pairs.
+\end{proof}
+
+\subsection{Related work and scope}
+Stationary cocycles and directional limits in the corner growth
+model were studied in \cite{stationary}. Strong existence and
+uniqueness of the tilt-indexed process are established in
+\cite{tilt}. For the exponential model Fan and Sepp\"al\"ainen
+\cite[Th.~3.4]{fan} obtained a Poisson description of the jumps at
+a horizontal edge. See \cite{geometry} for the geometric consequences
+of the jump condition, and \cite{shape,common} for differentiability
+and common-direction geodesics. The December 8 version of
+\cite[Sec.~1.3]{common} discusses work in progress on jumps in
+nonsolvable models. Hassler \cite{leeds} announced small-interval
+probability bounds under a uniform curvature assumption, locally
+at a deterministic set of directions of full Lebesgue measure.
+
+There is a close antecedent in the public research notes
+\cite{notes}. Theorems 37 and 38 there give conditional results
+on local finiteness and all finite moments for a real-weight model
+including the uniform law. Their hypothesis (MV76) concerns the
+first absolute moment of a centered horizontal increment.
+Section~\ref{s:compare} derives that estimate with exponent $1/2$
+from the finite-scale bounds used here. In particular, the scope
+of the earlier results should be assessed together with the later
+estimates in \cite{landscape}. We claim no priority for the
+qualitative jump condition or the all-moments conclusion. The
+distinction in \eqref{eq:tail} is control of the growth of the
+moments as their order increases.
+
+The unpublished working draft \cite{draft} proposes a stretched
+exponential bound and further results for bounded atomless weights.
+We develop its counting argument for the uniform law, prove the
+finite-scale estimates used in this specialization and supply a
+formal verification of Theorem~\ref{th:main}. We do not use process
+convergence to the directed landscape. No assertion is made at an
+axis or for general weight distributions. In
+Section~\ref{s:spatial} we bound the unweighted intensity on a
+slope interval of length $\delta$ by $C\delta^{1/3}$ and prove
+matching bounds of order $\sqrt L$ in expectation for an increment
+of $L$ spatial steps on a fixed nondegenerate interval.
+Section~\ref{s:formal} records the scope of the formal verification.
+
+\subsection{Why count ages?}
+For two slopes, trace both maximizing paths backward from each
+terminal. The first different choice of parent creates a new value
+of the difference of the two heights. Call the site of this choice a
+\emph{birth}. Many terminals can carry one birth, but precisely one
+of them is the leftmost. Counting these representatives converts a
+question at a single spatial edge into a question about births
+surviving across a space-time region. The region has a factor of
+time in its volume. This factor will give a summable estimate even
+after covering the slope interval.
+
+A summable estimate suffices for local finiteness. The tail in
+\eqref{eq:tail} requires a second argument. Many changes of comparable
+age force either many distinct paths through one characteristic
+window or many separated windows with at least one change each.
+The second alternative is delicate because the geodesics all use
+the same weights. Sections~\ref{s:localize} and~\ref{s:band} handle it
+by moving the receiving site of a birth to an earlier layer.
+
+
+\section{Stationary paths and finite scales}\label{s:input}
+
+\subsection{The common array}
+Use space-time coordinates $(t,i)$ and put $\sigma(t,i)=(i,t-i)$.
+Reflecting both coordinates turns the convention for $G$ into one
+that charges arrivals. In these coordinates let
+\[
+ U_{t,i}=\omega_{-\sigma(t,i)},\quad
+ H^d_t(i)=\Bsl_d(-\sigma(t,i),0),
+\]
+\[
+ u^d_t(i)=H^d_t(i)-H^d_t(i-1)=J_{-\sigma(t,i)}(d).
+\]
+We use Lemmas~\ref{lem:stat} and~\ref{lem:stationary-agreement}
+and Corollary~\ref{b:contact} as follows. At any countable set of deterministic slopes the
+limits \eqref{eq:limit} hold simultaneously. The resulting cocycles
+are translation covariant, have the recovery property
+\begin{equation}\label{eq:recov}
+ \min_{j=1,2}\Bsl_d(x,x+e_j)=\omega_x,
+\end{equation}
+and satisfy $\ex u^d_t(i)=d$. In particular,
+\begin{equation}\label{eq:update}
+ H^d_t(i)=U_{t,i}+
+           \max\{H^d_{t-1}(i-1),H^d_{t-1}(i)\}.
+\end{equation}
+The absolute height uses a reference vertex. It is its differences
+that are stationary. Spatial differences on layer $t$ depend only on
+weights at times $\le t$, as is seen by taking differences of passage
+values with a common remote endpoint.
+
+Follow the maximizing parent in \eqref{eq:update} backward. On a tie choose the parent
+of smaller index. A tie at a specified choice has probability zero. Indeed the preceding spatial
+difference contains the difference of two independent continuous
+weights added to a quantity determined by earlier layers. Also, for
+any two fixed finite endpoints the maximizing path is unique almost
+surely, by conditioning on a weight belonging to just one of two
+competing paths. We take the countable intersection of these events.
+Every section of a backward trace is a finite geodesic, by iterating
+\eqref{eq:update}.
+
+The increments $u^d_t(i)$ are nondecreasing in $d$. This is the
+planar crossing inequality for the finite passage differences with
+ordered remote endpoints, followed by \eqref{eq:limit} and reversal
+of the direction order. In particular the parent is nondecreasing
+in $d$. It is also nondecreasing in $i$, since either possible parent
+of $i$ is at most either possible parent of $i+1$. Iteration gives
+both orders at every backward depth. For deterministic $d$ the trace
+from a fixed terminal has asymptotic displacement $-v(d)$ per
+backward step. Equivalently, in the original coordinates its direction
+is $(v(d),1-v(d))$. The strict contact of the supporting line
+identifies this direction.
+
+\subsection{The estimates used below}
+Fix a compact slope interval and work, when necessary, in a fixed
+larger compact interval. Constants $c,C$ can change from line to
+line and are uniform on the smaller interval. Write $X\asymp Y$ if
+$cY\le X\le CY$. For a path $\pi$ of $n$ steps with spatial
+displacement $y$ put
+\[
+ b(d)=\max_{0\le v\le 1}\{g(v)-dv\},\qquad
+ S_d(\pi)=\sum_{\text{arrivals of }\pi} U_{t,i}-n b(d)-dy .
+\]
+Let $K_n(y)$ be the largest such score from $(0,0)$ to $(n,y)$.
+Write $a^-=\max(0,-a)$. For a sufficiently large fixed integer
+$r_0\ge10$ define
+\begin{align}
+ A_n(d)&=1+\max_{0\le h\le n}\ \min_{0\le y\le h}
+                    \ex[K_h(y)^-],\label{eq:defA}\\
+ W_n(d)&=\card\{y\in\{0,\dots,n\}:
+                    -\ex K_n(y)\le r_0^4 A_n(d)\},\qquad
+ w_n(d)=A_n(d)^2.\label{eq:defW}
+\end{align}
+Here $K_0(0)=0$. The negative part in \eqref{eq:defA} is taken
+before expectation. The integer width $W$ will be used for counting
+lattice sites, and the nondecreasing real width $w$ for choosing
+cutoffs. Neither definition presupposes a fluctuation exponent.
+
+\begin{proposition}[Finite-scale estimates]\label{prop:scale}
+There are constants $K\ge1$, $0<\kappa<1/4$, $a_0,\delta,\eta>0$
+and an integer $n_0\ge1$ with the following properties.
+
+\smallskip\noindent
+\textup{(i)} For $1\le h\le n$,
+\begin{equation}\label{eq:scales}
+ W_n\asymp w_n,\qquad n\le K W_n w_n,\qquad
+ W_n\le n+1,\qquad
+ \frac{w_n}{w_h}\le K(n/h)^{1-\kappa}.
+\end{equation}
+In particular $A_n\ge c n^{1/4}$ and $w_n\le C(n+1)$.
+
+\smallskip\noindent
+\textup{(ii)} For $n\ge n_0$ the following implications hold for $e\in\R$, with
+$w_n=w_n(d)$ and $A_n=A_n(d)$.
+\begin{align}
+ |v(e)-v(d)|\le a_0 w_n/n
+ &\ \Longrightarrow\
+ |e-d|\le K/A_n,\quad w_n(e)\le K w_n,\label{eq:near}\\
+ |e-d|\le\delta/A_n
+ &\ \Longrightarrow\
+ |v(e)-v(d)|\le K w_n/n,\quad w_n(e)\le K w_n.\label{eq:converse}
+\end{align}
+
+\noindent
+\textup{(iii)} Given $W_n$ consecutive starting sites on a specified
+layer and $n\ge n_0$, the probability that some path from those sites
+of length $n$ with arbitrary endpoint has $S_d\ge -A_n$ is at most
+$1-\eta$.
+
+\smallskip\noindent
+\textup{(iv)} Let $\ax_n^d(i)$ be the spatial coordinate of the
+ancestor $n$ steps back from $(0,i)$. Then
+\begin{equation}\label{eq:adj}
+ R_n(d):=\pr\{\ax_n^d(-1)\ne\ax_n^d(0)\}\longrightarrow0\quad(n\to\infty)
+\end{equation}
+for each fixed $d$.
+\end{proposition}
+
+We also use a joint estimate for traces. The moving coordinate is
+$\xi_d(t,i)=i-v(d)t$. The diameter $\ddiam_d\pi$ is the range of
+this coordinate along $\pi$. A trace across a slab \emph{visits} a
+window if the moving coordinate of at least one of its vertices
+lies in the given interval. Both boundary layers are included.
+Set
+\begin{equation}\label{eq:local}
+ \loc_n(d)=[d-\rho_n(d),d+\rho_n(d)],\qquad
+ \rho_n(d)=\varepsilon A_n(d)/W_n(d)
+\end{equation}
+for a sufficiently small fixed $\varepsilon>0$.
+
+\begin{proposition}[Characteristic windows]\label{prop:visitor}
+Fix a slab of length $n\ge1$, a deterministic window of width $W_n(d)$
+and any finite set of slopes in $\loc_n(d)$. For $z\ge1$, except
+on an event of probability at most $C\exp(-c\sqrt z)$, every stationary
+trace of those slopes across the slab visiting the window satisfies
+\begin{equation}\label{eq:visit}
+ \ddiam_d\pi\le CzW_n(d),\qquad |S_d(\pi)|\le CzA_n(d).
+\end{equation}
+The constants do not depend on the number of slopes or terminals.
+\end{proposition}
+
+\subsection{Proof of the estimates}
+We give the finite-scale arguments in
+Appendices~\ref{app:strip}--\ref{app:visits}. We specify here the
+order in which the estimates are proved, since using uniqueness of
+the contact too early would make the argument circular.
+The approach to passage estimates and stationary profiles follows
+\cite{landscape,strong,draft}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:scale}\textup{(i)--(iii)}]
+Start with the bounds for independent weights through
+Lemma~\ref{a:record}. At this stage $g$ is concave and a contact
+can be any maximizer of $g(v)-dv$. Lemma~\ref{lem:stat} constructs
+a stationary field with centered moments \eqref{a:profile} without
+assuming a unique contact. Lemmas~\ref{a:width} and~\ref{a:time}
+then give $A_n^2\le CW_n$ and $n\le CW_n A_n^2$. These are the
+one-sided estimates needed for differentiability and identification
+of the stationary field in Lemma~\ref{lem:stationary-agreement}.
+
+The insertion argument of Lemma~\ref{lem:insert} gives
+\eqref{a:variance}. We can now apply Proposition~\ref{a:upper}
+to obtain the reverse comparison and the common loss over the
+full time, collected in Lemma~\ref{lem:scale-close}. Taking $B=2$
+there proves \textup{(iii)}. The definition gives $W_n\le n+1$.
+Corollary~\ref{b:contact} and Lemmas~\ref{b:power} and~\ref{b:near}
+give the remaining power and direction comparisons in
+\textup{(i)} and \textup{(ii)}. In the second implication of
+\textup{(ii)}, use \eqref{b:slope} followed by \eqref{b:vel}.
+All widths are defined with one choice of $r_0$ on the enlarged
+compact interval.
+\end{proof}
+
+Proposition~\ref{prop:visitor} follows by comparing the stationary
+profiles at the two outside slopes with the optimal paths at the
+center slope in Appendix~\ref{app:visits}. We then use the packing
+bound of Section~\ref{s:packing} there to prove
+Proposition~\ref{prop:scale}\textup{(iv)}. The first use of
+\textup{(iv)} is in Section~\ref{s:intensity}.
+
+For later reference, $A_{n+h}\le A_n+A_h$. Split each length at
+most $n+h$ into lengths at most $n,h$ and concatenate optimizers
+at displacements minimizing the corresponding expectations of
+negative parts. Use $(x+y)^-\le x^-+y^-$ and stationarity of the
+array. In particular $w_{h+1}\le4w_h$ for $h\ge1$.
+
+\section{Counting paths in one environment}\label{s:packing}
+
+For related two-interval arguments and counts with varying means
+in the same environment see \cite[Th.~32]{notes}. Here we need the
+number of distinct entire middle sections, since a split can occur
+at any layer of that section.
+
+\subsection{Two outer intervals}
+Consider a finite family $\trc$ of geodesics across $[0,3m]$ in a
+common array with unique finite geodesics. Let $\md$ be the number
+of distinct restrictions to $[m,2m]$, recording every vertex including
+both ends. Let $P_1,P_2$ denote the maximum numbers of vertex-disjoint
+restrictions to $[0,m]$ and $[2m,3m]$, respectively.
+Call $(t,i)$ with $m<t\le 2m$ a split if two members pass through
+$(t,i)$ and the same vertex at time $2m$, but use different parents
+at time $t-1$. Write $S$ for the number of distinct split sites and
+$L$ for the number of sites occupied at time $2m$.
+
+\begin{lemma}\label{lem:pack}
+Sample by sample,
+\begin{equation}\label{eq:pack}
+ S+L\le\md\le P_1P_2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The empty family is immediate. Choose one representative of each
+middle restriction. Partially
+order them by strict left-to-right separation throughout $[0,m]$.
+Give a representative rank equal to the largest cardinality of a
+chain ending there. A chain has at most $P_1$ elements. Paths of
+the same rank meet in the first interval, since disjoint paths
+cannot exchange order. If two of them also met in the last interval,
+uniqueness between the two meetings would identify their middle
+restrictions. Hence each rank has at most $P_2$ elements.
+
+Group the middle restrictions by their vertex at time $2m$.
+Within a group form the tree of backward prefixes, with one leaf per
+restriction. Uniqueness forces the two witnesses of each split to
+agree from the upper vertex down to that split. Assign each distinct split to the branching node in one witnessing
+group, even if more than one group works. A node represents just
+one site, so this assignment is injective.
+A finite rooted tree with $l$ leaves has at most $l-1$ branching
+nodes. Sum over the $L$ groups.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.345cm,>=Latex,font=\small]
+\fill[black!6] (-3.25,4) rectangle (3.25,8);
+\foreach \t/\lab in {0/0,4/m,8/2m,12/3m}{
+ \draw[black!47,thin] (-3.25,\t)--(3.25,\t);
+ \node[left] at (-3.32,\t) {$\lab$};
+}
+\draw[black!40,densely dotted] (0,0)--(0,12);
+\draw[very thick,line join=round]
+ (-2,0)--(-1.5,1)--(-1,2)--(-1.5,3)--(-1,4)--(-.5,5)--(0,6)
+ (1,0)--(1.5,1)--(1,2)--(1.5,3)--(1,4)--(.5,5)--(0,6)
+ (0,6)--(-.5,7)--(0,8)--(.5,9)--(0,10)--(-.5,11)--(0,12);
+\foreach \x/\t in {-2/0,1/0,-1/4,1/4,-.5/5,.5/5,0/8,0/12}
+ \fill (\x,\t) circle (1.5pt);
+\filldraw[thick,fill=white] (0,6) circle (2.4pt);
+\draw[thin,->] (1.30,6.65)--(.13,6.08);
+\node[right] at (1.23,6.86) {$w=(t,i)$};
+\node[right] at (.18,11.4) {common trace};
+\node at (-2.12,2.08) {$r$};
+\node at (2.08,2.08) {$s$};
+\draw[->,thin] (3.6,4.35)--(3.6,7.65);
+\node[right] at (3.63,6) {$t$};
+\end{tikzpicture}
+\caption{A birth visible in the middle restriction. Time increases
+upward, and traces are followed downward. The horizontal coordinate
+in the drawing is $i-t/2$. The two parents of $w$ are distinct.}
+\label{fig:middle}
+\end{figure}
+
+\subsection{Joint packing and measurability}\label{s:joint}
+Take now all traces of a finite deterministic set of slopes in
+$\loc_{3m}(d)$ visiting one given window of width $W_{3m}(d)$.
+Write $\varepsilon_0$ for an admissible constant in
+Proposition~\ref{prop:visitor}. If $A_n^2\le C_2W_n$ and
+$W_n\le C_3 A_n^2$, take $\varepsilon\le\varepsilon_0/(C_2 C_3)$
+in \eqref{eq:local} from now on. Then
+$\rho_{3m}\le\varepsilon_0 A_m/W_m$ by monotonicity of $A_m$. There are only finitely many possible terminal positions.
+Indeed $\xi_d$ changes by at most one per step, so the terminal
+coordinate lies at distance at most $3m$ from the window. For each
+terminal there are at most $2^{3m}$ path candidates. Selection of a
+candidate is a finite conjunction of measurable parent comparisons.
+Visiting the window is a condition on its vertex list.
+
+Consequently the set of active paths is a measurable random subset
+of a fixed finite set. Taking images under restriction, checking
+distinctness, and maximizing over disjoint subfamilies are functions
+on its power set. This proves measurability of each count in
+\eqref{eq:pack}. The parent comparisons themselves
+can depend on the infinite past.
+
+\begin{proposition}\label{prop:pack}
+For all $m\ge1$ and all integers $\ell\ge1$,
+\begin{equation}\label{eq:packtail}
+ \pr\{\md\ge\ell^{20}\}\le C\exp(-c\sqrt\ell).
+\end{equation}
+In particular $\ex\md$ is bounded independently of the slope set,
+the window and $m$.
+\end{proposition}
+\begin{proof}
+Write $A=A_m(d)$ and $W=W_m(d)$. By \eqref{eq:scales} these
+scales are comparable with those at $3m$. Apply
+Proposition~\ref{prop:visitor} with $z=\ell$. The paths are confined
+to a deterministic enlargement of the window of width $C\ell W$.
+Cover this enlargement by $O(\ell)$ windows of width $W$ and apply
+the proposition on each of the two outer slabs of length $m$.
+The radius comparison above permits this second application.
+Except on a set of probability $C\exp(-c\sqrt\ell)$, both outer
+sections of every active path thus have score at least $-C\ell A$.
+
+Fix one outer slab. If it admits $\ell^{10}$ disjoint sections on
+this event, counting at a single layer gives
+$\ell^{10}\le C\ell W+1$ and hence $m\ge c\ell^9$. For large
+$\ell$ partition the slab into $\ell^4$ strips of integer lengths
+$h$ differing by at most one. Then $h\ge n_0$ and
+\[
+ W_h\ge c W/\ell^4,\qquad A_h\ge c A/\ell^2
+\]
+by \eqref{eq:scales}. Every section has at least one strip on which
+its score is at least $-A_h$. Otherwise additivity of scores gives
+a total below $-c\ell^2 A$, a contradiction.
+
+Group the possible starting positions of such a strip into bins of
+$W_h$ consecutive sites, padding the final bin if necessary. Each
+strip needs at most $C\ell^5$ bins. There are at most $C\ell^9$
+strip-bin choices, so some fixed choice has at least $c\ell$
+disjoint high-scoring paths.
+
+For a fixed strip and bin, the event of a qualifying path is a finite
+union over paths in the forward cone of the bin. Its probability is
+at most $1-\eta$ by Proposition~\ref{prop:scale}(iii). The arrivals
+of a qualifying path witness that event regardless of the other
+weights. Distinct disjoint sections supply disjoint witnesses.
+The product-space disjoint-occurrence inequality
+\cite[Th.~6, (21), and Cor.~7]{bkr} on the completed finite
+product bounds the probability of $j$ such occurrences by
+$(1-\eta)^j$. One may project to a fixed finite rectangle containing
+the cones in question. Its weights have the required product law. Existence of such a
+tuple of paths is itself a finite union of Borel events.
+The good event and the selection of stationary winners have been used
+only to deduce a containment in the finite witnessed event, so no
+conditional product law is required.
+
+A union bound costs at most $C\ell^9(1-\eta)^{\lceil c\ell\rceil}$
+for each outer slab, in addition to the exceptional probability.
+If $\md\ge\ell^{20}$ then $P_1$ or $P_2$ is at least $\ell^{10}$ by
+Lemma~\ref{lem:pack}. This proves \eqref{eq:packtail} after adjusting
+the constants for bounded $\ell$. Summing the tail gives the claim
+about the mean.
+\end{proof}
+
+
+\section{The intensity of surviving births}\label{s:intensity}
+
+The averaging over translates in \cite[(MV103)]{notes} is related
+to the following identity. Following \cite{draft}, we keep the
+exact age and the leftmost terminal at that age.
+
+\subsection{An exact identity}
+Fix deterministic $r<s$ and put $Z_t(i)=H^s_t(i)-H^r_t(i)$.
+Each $Z_t$ is nondecreasing in $i$. If the parents chosen at $(t,i)$
+differ, the $r$-parent is $i-1$ and the $s$-parent is $i$. Strict
+preference in the two maxima of \eqref{eq:update} gives
+\begin{equation}\label{eq:birth}
+ Z_{t-1}(i-1)< Z_t(i)< Z_{t-1}(i).
+\end{equation}
+This is a birth for $[r,s]$. At all other sites $Z$ copies the value
+at the common parent. Let $\bth_w(r,s;k)$ be the event that $w$ is
+a birth and some terminal $k$ layers later has its two traces
+coincident all the way down to $w$. For $k=0$ only the birth is
+required. Set $p_k(r,s)=\pr(\bth_{(0,0)}(r,s;k))$.
+
+\begin{lemma}\label{lem:identity}
+For every $r<s$,
+\begin{equation}\label{eq:identity}
+ \pr\{u^s_0(0)\ne u^r_0(0)\}=\sum_{k\ge0}p_k(r,s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every terminal at time zero follow both traces back at most $n$
+steps. Label the terminal by the first birth encountered at depths
+$0,\ldots,n-1$, or by its common ancestor at depth $n$ if there
+was no such birth. Each nonempty label class is a finite interval.
+Indeed the step bound gives finiteness. Between two terminals with
+a common label, both traces of an intermediate terminal must reach
+the label site by order. They cannot have separated earlier in the
+backward traversal, by uniqueness between the same endpoints.
+
+The value of $Z_0$ is constant on a class. The value of a birth
+class differs from that of every other class. On its birth layer
+the values of other births are in disjoint open intervals in
+\eqref{eq:birth}. Any surviving older label has a representative on
+the preceding layer whose value has been copied and lies outside
+this open interval. Comparing at the younger birth proves the claim.
+
+It follows that the left endpoint of each birth class is a strict
+increase of $Z_0$, and that every strict increase starts some class.
+Let each birth at depth $k<n$ with a nonempty class send one unit
+to its left endpoint. By translation the expected number received
+at $(0,0)$ from that depth is $p_k(r,s)$. In detail, sum the
+transfer probabilities over senders, translate each sender to the
+origin, and use that a surviving birth sends to exactly one site.
+All the sums at a fixed depth are finite.
+
+The remaining class starts use distinct $r$-ancestors at depth $n$.
+On an interval of $L+1$ terminals their expected number is at most
+$1+LR_n(r)$. Divide by $L+1$ and let $L$ tend to infinity. Since
+a strict increase at zero means $u^s_0(0)>u^r_0(0)$, we have
+\[
+ 0\le \pr\{u^s_0(0)>u^r_0(0)\}-\sum_{k<n}p_k(r,s)\le R_n(r).
+\]
+Indeed the difference is the probability of a strict increase
+without receipt from a birth at depth less than $n$. A residual
+class can start without a strict increase. Now use \eqref{eq:adj}.
+\end{proof}
+
+We say a site \emph{receives} a birth of age $k$ for a cell $[r,s]$
+if it is the leftmost terminal of that birth class on the layer
+$k$ steps after the birth. Write $\rec_{t,i}(r,s;k)$ for the event.
+This definition is independent of the truncation once $n>k$.
+It has probability $p_k(r,s)$. For each fixed cell and terminal,
+almost surely a changed increment receives exactly one birth,
+by the lemma and disjointness of the events over $k$.
+
+\subsection{A space-time count}\label{s:birth}
+A site can be a birth for at most one of any finite collection of
+nondegenerate slope intervals with pairwise disjoint interiors. This
+follows from the order of the parent as a function of slope, also
+when cells share endpoints. Furthermore, if a surviving birth is
+witnessed by a terminal, subdivision of the cell preserves that birth
+in exactly one subcell. Up to the birth all intermediate traces are
+squeezed between the two identical traces, and precisely one subcell
+changes parent there. The witness is preserved, though the leftmost
+receiver can change.
+
+\begin{proposition}\label{prop:birth}
+Let $[r_j,s_j]$ be finitely many such intervals. If all lie in
+$\loc_{3m}(d)$ and $k\ge2m$, then
+\begin{equation}\label{eq:localbirth}
+ mW_{3m}(d)\sum_j p_k(r_j,s_j)\le C .
+\end{equation}
+If all lie in a fixed compact slope interval $I$, then for $k\ge0$
+\begin{equation}\label{eq:birthglobal}
+ \sum_j p_k(r_j,s_j)\le C_I(k+1)^{-5/4}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the first estimate take $W=W_{3m}(d)$ and count sites
+\[
+ \mathcal Q=\{(t,i)\in\Z^2:m<t\le2m,\quad 0\le i-v(d)t<W\}.
+\]
+There are exactly $mW$ of them. A birth at such a site surviving
+$k\ge2m$ steps has a common extension up to time $3m$, by truncating
+its witness. Continue both traces back from there to zero. They
+visit the specified window, and the middle restrictions exhibit the
+split, including the two parents even when $t=m+1$.
+See Figure~\ref{fig:middle}. Distinct counted site-cell pairs give
+distinct split sites by the exclusivity just proved. In a single
+sample,
+\[
+ \sum_{w\in\mathcal Q}\sum_j\ind_{\bth_w(r_j,s_j;k)}
+ \le S\le\md.
+\]
+Translation invariance and Proposition~\ref{prop:pack} give
+\eqref{eq:localbirth}.
+
+For \eqref{eq:birthglobal} use exclusivity at the origin when
+$k=0,1$. Otherwise put $m=\lfloor k/2\rfloor$ and
+$R(d)=\rho_{3m}(d)$. For this fixed $m$ the radii are bounded above
+and away from zero uniformly on $I$, by \eqref{eq:scales}.
+Subdivide until every length is less than half a uniform positive
+lower bound on the radii. The sum of survival probabilities can only increase under
+this operation.
+
+Choose a remaining left endpoint $d$ of largest radius, charge to it
+all remaining cells with left endpoints within $R(d)/2$ of $d$,
+and remove them. Repeat until there are no cells left. Each group
+lies in $\loc_{3m}(d)$. The intervals of radii $R(d)/4$ about
+chosen centers have disjoint interiors, by the order of selection.
+Their union lies in a fixed enlargement of $I$, so the sum of the
+chosen radii is bounded. For $A=A_{3m}(d)$, $W=W_{3m}(d)$,
+\[
+ \frac{(k+1)^{5/4}}{mW}\le C\frac{m^{1/4}}{W}
+ \le C\frac{A}{W}=C\varepsilon^{-1}R(d).
+\]
+Multiply \eqref{eq:localbirth} by $(k+1)^{5/4}/(mW)$ and sum over
+the chosen groups.
+\end{proof}
+
+\section{From grids to jumps}\label{s:versions}
+For an ordered finite grid $\mathcal D=\{d_0<\cdots<d_l\}$ in $I$,
+write
+\[
+ X(\mathcal D)=\sum_{j=1}^l
+     \ind_{\{u^{d_j}_0(0)\ne u^{d_{j-1}}_0(0)\}}.
+\]
+By \eqref{eq:identity} and \eqref{eq:birthglobal},
+\begin{equation}\label{eq:first}
+ \sup_{\mathcal D\subset I}\ex X(\mathcal D)
+ \le C_I\sum_{k\ge0}(k+1)^{-5/4}<\infty .
+\end{equation}
+Refining an ordered grid cannot decrease its change count. For
+monotone data this count is the number of distinct values minus one
+on a nonempty grid. Exhaust the rationals of a compact interval
+with rational endpoints by increasing finite sets. Monotone
+convergence and \eqref{eq:first} give a finite image almost surely.
+Intersect over such intervals and over all sites.
+
+On this event define
+\begin{equation}\label{eq:right}
+ J_x^+(d)=\inf_{\substack{q\in\mathbb Q\\q>d}}J_x(q),\qquad
+ J_x^-(d)=\sup_{\substack{q\in\mathbb Q\\q<d}}J_x(q).
+\end{equation}
+These expressions are jointly measurable by countable operations.
+One can set the versions to zero on the measurable exceptional set.
+Finite image on slightly larger intervals gives local step functions
+with the indicated one-sided conventions. For a fixed real $d$ we
+can include it among the deterministic slopes in the coupling. Order
+then sandwiches $J_x(d)$ between the two limits. Integrable values
+at two fixed bracketing slopes dominate the approximating sequences,
+so $\ex J_x^\pm(d)=d$. All three values coincide almost surely.
+This proves continuity at each deterministic parameter.
+
+For a fixed $I=[a,b]$ with $a<b$, take nested finite grids containing
+the endpoints with dense union. On the event of simultaneous
+agreement with \eqref{eq:right} on their union, the change counts
+increase to the number of jumps in $(a,b]$. Indeed, once the grid
+separates the finitely many successive jumps, each jump is seen
+exactly once. The correction for $a$ is
+$\ind_{\{J_x^-(a)\ne J_x^+(a)\}}$, a measurable variable that
+vanishes almost surely. The same correction handles $a=b$. This
+identifies the measurable count with actual discontinuities, including
+endpoints. The argument also gives, for $a<b$,
+\begin{equation}\label{eq:mass}
+ \ex\sum_{a<d\le b}\bigl(J_x^+(d)-J_x^-(d)\bigr)=b-a
+\end{equation}
+by telescoping. This identity concerns the total size of the jumps.
+For the tail of their number we return to finite grids.
+
+
+\section{Localizing a change of given age}\label{s:localize}
+The separation argument of \cite[Ths.~29 and 38]{notes} uses
+independent replacements in disjoint regions. For the birth events
+we need to move the receiving position to the cut before making
+the replacement.
+
+Fix $m\ge2$. For a finite family $\mathcal J$ of cells of the grid
+let $X_m(\mathcal J)$ count cells for which $(0,0)$ receives a birth
+of age $2m\le k<4m$. Write $E(\mathcal J)=\{X_m(\mathcal J)>0\}$.
+Throughout this section both endpoints of every cell of $\mathcal J$
+are within $c_*/A_m(d)$ of one deterministic slope $d$. The constant
+$c_*>0$ is chosen small uniformly on $I$. We will also use the fixed
+enlargement of $I$ for two outer slopes.
+
+\begin{lemma}\label{lem:smallcell}
+For integers $\ell\ge1$,
+\[
+ \pr\{X_m(\mathcal J)\ge\ell^{20}\}
+       \le C\exp(-c\sqrt\ell).
+\]
+\end{lemma}
+\begin{proof}
+Use the slab $[-6m,0]$ with middle interval $[-4m,-2m]$ and a
+window containing the terminal $(0,0)$. All the slopes lie in
+$\loc_{6m}(d)$ for small enough $c_*$ by \eqref{eq:scales}. Each
+counted cell gives a split at time $-k\in(-4m,-2m]$. Exclusivity
+makes the sites distinct. Apply Lemma~\ref{lem:pack} and
+Proposition~\ref{prop:pack} with $2m$ in place of $m$.
+\end{proof}
+
+The next estimate is for the probability of a hit after changing the
+environment. For integers $s\ge1$ and $1\le h\le m$ define
+\begin{align}
+ F_d(s)&=\frac{s}{s\wedge m}w_{s\wedge m}(d),\nonumber\\
+ \cut(d,h;R)&=\{(-s,i):s\ge h,\ |i+v(d)s|\le R F_d(s)\}.
+ \label{eq:tube}
+\end{align}
+The width is nondecreasing. Beyond time depth $m$ it grows linearly.
+All regions in \eqref{eq:tube} are deterministic.
+
+\begin{lemma}[Transfer at a cut]\label{lem:transfer}
+For $m\ge\max(n_0,2)$, $1\le h\le m$ and $z\ge1$, let $R=C_0 z$
+for a sufficiently large constant $C_0$. There are measurable events
+$G$ and $D$ with
+\begin{equation}\label{eq:cost}
+ \pr(G)\le C z\,\frac{w_h(d)}{w_m(d)},\qquad
+ 2\pr(D)\le C m^2\exp(-c\sqrt z)
+\end{equation}
+such that, whenever arrays $U,\widetilde U$ agree on $\cut(d,h;R)$
+and both avoid $D$,
+\[
+ U\in E(\mathcal J)\quad\Longrightarrow\quad \widetilde U\in G.
+\]
+\end{lemma}
+
+\begin{proof}
+We first specify a good event for a single array. It includes the
+full-probability conditions on limits, absence of ties, and directions
+of traces at the finitely many slopes used in the proof. These
+are measurable conditions. For example, convergence over all
+remote endpoints in a direction can be tested at errors $1/j$
+by requiring the bound at every sufficiently distant lattice point
+in some cone of aperture $1/l$ about the direction, with $j,l$
+positive integers. Trace speeds are ordinary sequence limits. Define
+\[
+ d_-=d-2c_*/A_m(d),\qquad d_+=d+2c_*/A_m(d).
+\]
+For $e=d_\pm$, \eqref{eq:converse}, monotonicity of $A_l$, and a
+constant enlargement for $l<n_0$ give
+\begin{equation}\label{eq:outer}
+ w_l(e)\le Cw_l(d)\quad(1\le l\le m),\qquad
+ |v(e)-v(d)|\le C w_m(d)/m.
+\end{equation}
+For any one prescribed terminal at either outer slope, require at
+every backward length $l\ge1$ that the displacement from the
+terminal differ from $-v(e)l$ by at most
+\begin{equation}\label{eq:trav}
+ Cz\max(1,l/m)^\kappa w_l(e).
+\end{equation}
+Proposition~\ref{prop:visitor} at slope $e$ bounds the total failure
+probability by $Cm\exp(-c\sqrt z)$. Indeed each of the first $m$
+lengths costs at most $C\exp(-c\sqrt z)$. For $jm<l\le(j+1)m$, $j\ge1$,
+the bound per length is $C\exp(-c\sqrt z\,j^{\kappa/2})$, summable
+in $j$ after reducing $c$.
+
+The quantity in \eqref{eq:trav} is at most $C'zF_d(l)$. For $l>m$
+this follows from \eqref{eq:scales} at $e$ and \eqref{eq:outer}
+at $m$. The drift incurred in changing speed is at most $CF_d(l)$,
+since $l w_m(d)/m\le K w_l(d)$ for $l\le m$. Enforce the bounds
+first at terminals $-1$ and $0$ on layer zero at both outer slopes.
+Order then places every trace of interest from those two terminals
+at depth $h$ in the interval
+\[
+ I_h=\{i\in\Z:|i+v(d)h|\le C_1 z w_h(d)\}
+\]
+for a fixed $C_1$. Enforce the same bounds for the leftmost site of
+$I_h$ at slope $d_-$ and the rightmost site at slope $d_+$, starting
+at layer $-h$. For $C_0$ large the last two infinite traces lie in
+$\cut(d,h;R)$, since $F_d(h),F_d(l)\le F_d(h+l)$. The complement
+$D$ of these good conditions satisfies the second bound in
+\eqref{eq:cost}.
+
+We next show agreement at the cut. In either good array, fix a slope
+$e$ of a cell endpoint. Choose a common sequence of remote vertices
+at depths tending to infinity with spatial coordinates asymptotic to
+$-v(e)$ times the depth. Eventually these vertices are strictly
+between the outer traces in both arrays by the strict ordering of
+the three speeds $-v(d_-)<-v(e)<-v(d_+)$. From any site of $I_h$ a finite maximizing path
+back to such a vertex stays between the outer traces. Exiting and
+returning would produce two meetings enclosing different geodesic
+segments. The lattice sections of the tube are intervals, so each
+maximizing path is confined to the tube.
+
+The arrays therefore give identical passage values for these
+endpoints, by using the two optimizers as competitors in the other
+array. Uniqueness identifies the paths themselves. Taking passage
+differences and passing to the limit gives equality of the height
+differences within $I_h$ at this slope. For every fixed number of
+steps, the maximizing choices of the finite paths stabilize to the
+stationary choices by \eqref{eq:limit} and strict preference, one
+step at a time. The entire backward traces from $I_h$ thus agree
+between the arrays. This argument requires equality of the weights
+only at depths at least $h$.
+
+Suppose now that $U\in E(\mathcal J)$ through a cell $[r,s]$, a
+birth $w$ and an age $k$. In $U$ let $i_1$ be the common position
+of the traces from zero at depth $h$, and $i_0$ the position there
+of the $r$-trace from $-1$. Along a backward $r$-trace $Z$ cannot
+increase, by testing the $r$-parent in the other maximum. Hence
+\[
+ Z_{-h}(i_0)\le Z_0(-1)<Z_0(0)=Z_{-h}(i_1).
+\]
+Let $y$ be the leftmost terminal on layer $-h$ of the class of $w$
+containing $i_1$. Then $i_0<y\le i_1$, so both $y-1$ and $y$ are
+in $I_h$. At $y$ there is a strict change of increment and the
+first split is $w$. Agreement at the cut transfers both facts to
+$\widetilde U$. In particular $y-1$ cannot belong to that same
+class in $\widetilde U$. Thus $y$ receives a birth of age $k-h$
+there.
+
+Take $G$ to be the union of such receiving events over $y\in I_h$,
+cells in $\mathcal J$, and ages in $[m,4m)$. For
+$m'=\lfloor m/2\rfloor$ we have $2m'\le m$,
+$W_{3m'}(d)\asymp w_m(d)$, and all the cells lie in
+$\loc_{3m'}(d)$ on decreasing $c_*$. For each site and age the sum
+of the probabilities over the cells is at most $C/(m w_m(d))$ by
+\eqref{eq:localbirth}. There are at most $C z w_h(d)$ sites and
+$3m$ ages. This proves the first estimate of \eqref{eq:cost}.
+\end{proof}
+
+\subsection{Separating the regions}
+We give a deterministic rule for choosing $h$. Take an integer
+$q\ge1$ so large that $2RK\le a_0 q^\kappa$, with $K$ enlarged
+to cover the constants in \eqref{eq:scales}. Then there is a fixed
+$D_0$ such that
+\begin{equation}\label{eq:disjoint}
+ |d-e|^2 w_h(d)>D_0q
+ \quad\Longrightarrow\quad
+ \cut(d,h;R)\cap\cut(e,h';R)=\varnothing
+\end{equation}
+for every $1\le h'\le m$ and $d,e\in I$.
+
+Indeed $w_h(d)\le C(h+1)$ and the diameter of $I$ is fixed, so
+the premise forces $h\ge q(n_0+1)$ if $D_0$ is large enough.
+At any intersection of depth $s$, set $n=s\wedge m$ and let $f$
+be the one of $d,e$ with larger $w_n$. Put $l=\lfloor n/q\rfloor$.
+Then $n\ge h$, $l\ge n_0$ and
+\[
+ |v(d)-v(e)|\le 2R w_n(f)/n
+   \le 2RK(l/n)^\kappa w_l(f)/l
+   \le a_0 w_l(f)/l .
+\]
+Apply \eqref{eq:near} centered at $f$. We get
+$|d-e|^2\le K^2/w_l(f)$ and $w_l(d)\le K w_l(f)$.
+Since $n/l\le2q$, \eqref{eq:scales} implies
+$|d-e|^2 w_h(d)\le 2K^4 q$. This contradicts the premise for
+$D_0>2K^4$.
+
+
+\section{A uniform tail on finite grids}\label{s:band}
+
+\subsection{Grouping the slopes}
+Let $p$ be a sufficiently large positive integer. We will treat the
+age windows $[2m,4m)$ for $m=2^j$, $1\le j\le p$. It suffices to
+prove the estimate for grids of mesh at most $c'2^{-p}$, since any
+grid can be refined to such a grid. If necessary first adjoin the
+endpoints of $I$.
+
+Fix $m$ and put a grid cell with left endpoint $r$ in the band $u$
+when $u\le A_m(r)<2u$, where $u$ runs through powers of two starting
+at one. By \eqref{eq:scales} there are at most $C(p+1)$ bands.
+In each band partition $I$ into bins of length $c_*/(4u)$, with
+a possibly shorter final bin, assigning boundary points consistently.
+Use the left endpoint of each cell to determine its bin. For a
+nonempty bin $i$ choose $d_i$ equal to its smallest assigned left
+endpoint and let $\mathcal J_i$ be its cells. Write
+\[
+ X_i=X_m(\mathcal J_i),\qquad E_i=\{X_i>0\}.
+\]
+We keep the original integer indices of the bins. Since
+$u\le C\sqrt{m+1}$, the mesh restriction ensures that both endpoints
+of each cell in bin $i$ are within $c_*/A_m(d_i)$ of $d_i$.
+The total number $n$ of bins in one band is at most $\exp(2p)$
+for large $p$. For nonempty bins with $i-i'=j\ge2$,
+\begin{equation}\label{eq:separation}
+ d_i-d_{i'}\ge c_*j/(8u),\qquad
+ u^2\le w_m(d_i)<4u^2 .
+\end{equation}
+No regularity of the dependence of $A_m$ on slope was used here.
+
+\subsection{The cost of a separated sequence}
+Let $z\ge1$, $R=C_0z$, and choose $q$ as in \eqref{eq:disjoint}.
+Let $g_0\ge2$ be an integer with $g_0^2\ge Cq$ for a sufficiently
+large fixed $C$. Consider prescribed nonempty bins
+\[
+ i_0<i_1<\cdots<i_b,\qquad j_l=i_l-i_{l-1}\ge g_0 .
+\]
+We take $m\ge\max(n_0,2)$ for this argument. For $l=1,\ldots,b$
+put $\Delta_l=d_{i_l}-d_{i_{l-1}}$ and choose the first positive
+integer $h_l\le m$ such that
+\[
+ \Delta_l^2 w_{h_l}(d_{i_l})>D_0q .
+\]
+Existence follows from \eqref{eq:separation}. The bound on $w_1$
+allows us to take $D_0$ large enough that $h_l>1$. Minimality and
+$w_{h_l}\le4w_{h_l-1}$ now give
+\begin{equation}\label{eq:cutcost}
+ \frac{w_{h_l}(d_{i_l})}{w_m(d_{i_l})}
+ \le \frac{4D_0q}{\Delta_l^2 w_m(d_{i_l})}\le Cq/j_l^2.
+\end{equation}
+By \eqref{eq:disjoint}, the tubes for $l=1,\ldots,b$ are pairwise
+disjoint. Indeed the distance to any earlier center is at least
+the distance to the immediate predecessor. We have charged no
+probability for $i_0$.
+
+For each of these $b$ tubes form an array by retaining the original
+weights inside it and filling its complement with a fresh independent
+array, using a separate fresh array for each tube. These arrays are
+mutually independent and each has the original law. This can be
+checked on finite cylinders. Retained coordinates are disjoint and
+the remaining coordinates come from mutually independent copies.
+All the tubes were chosen before seeing the array.
+
+Denote the new arrays by $U^l$ and the events in
+Lemma~\ref{lem:transfer} by $D_l,G_l$. For this fixed deterministic
+sequence of indices the lemma gives
+\[
+ \bigcap_{l=0}^b\{U\in E_{i_l}\}
+ \subseteq\bigcap_{l=1}^b\{U^l\in G_l\}\ \cup\
+ \bigcup_{l=1}^b\big(\{U\in D_l\}\cup\{U^l\in D_l\}\big).
+\]
+Independence in the first intersection, the union bound, \eqref{eq:cost}, and \eqref{eq:cutcost} give
+\begin{equation}\label{eq:chain}
+ \pr\left(\bigcap_{l=0}^b E_{i_l}\right)
+ \le \prod_{l=1}^b\frac{K_z}{j_l^2}+b\eta_z,\qquad
+ K_z=Czq,\quad \eta_z=Cm^2\exp(-c\sqrt z).
+\end{equation}
+The hits $E_i$ in the original environment have not been factored.
+
+If at least $(b+1)g_0$ bins are hit, a greedy choice of the leftmost
+available hit, followed by deletion of fewer than $g_0$ subsequent
+positions, produces a sequence as above. For each chosen position,
+summing over possible successors costs at most
+$K_z\sum_{j\ge g_0}j^{-2}\le 2K_z/g_0$. Summing
+\eqref{eq:chain} gives
+\begin{equation}\label{eq:many}
+ \pr\{\card\{i:X_i>0\}\ge(b+1)g_0\}
+ \le n(2K_z/g_0)^b+n^{b+1}b\eta_z .
+\end{equation}
+
+\subsection{Choosing the parameters}
+Take $a=\lceil 7/\kappa\rceil$ and set
+\[
+ b=2p,\qquad z=\ell=(p+1)^6,\qquad q=(p+1)^a,\qquad
+ g_0=(p+1)^{a+7}.
+\]
+For large $p$ these choices meet all the preceding conditions.
+The first term on the right of \eqref{eq:many} is at most
+$\exp(2p)(C/(p+1))^{2p}$. The second is at most
+$\exp(Cp^2-c(p+1)^3)$, since $m\le2^p$. Meanwhile
+Lemma~\ref{lem:smallcell} bounds the probability that any one
+$X_i$ reaches $\ell^{20}$ by $C\exp(2p-c(p+1)^3)$ after union over
+the bins of a band. Off these exceptional events the band's
+contribution is bounded by
+\[
+ (b+1)g_0\ell^{20}\le C(p+1)^{a+128}.
+\]
+There are at most $Cp(p+1)$ choices of window and band. Windows
+with $m<n_0$ contribute only a bounded number of changes. In fact,
+for each age $k$ the terminal at zero has only $k+1$ possible
+birth sites, and a site can give a birth to at most one cell.
+In particular ages $0,1,2,3$ contribute at most ten.
+
+Finally the probability that any cell receives a birth of age at
+least $2^{p+2}$ is bounded by
+\[
+ \sum_{k\ge2^{p+2}}\sum_{[r,s]\text{ cell}}p_k(r,s)
+ \le C_I 2^{-p/4}
+\]
+by \eqref{eq:birthglobal}. By Lemma~\ref{lem:identity} each change
+is accounted for almost surely. Summing all contributions, and using
+a larger constant for the threshold, proves the following estimate.
+
+\begin{proposition}\label{prop:grid}
+There exist $D,C,c>0$ and a finite positive integer $r_*$ such that,
+uniformly in all finite grids in $I$ and all sufficiently large $p$,
+\begin{equation}\label{eq:grid}
+ \pr\{X(\mathcal D)\ge D(p+1)^{r_*}\}\le C\exp(-cp).
+\end{equation}
+One may take $r_*=a+130$ with the constants above.
+\end{proposition}
+
+\section{Completion of the proof}\label{s:finish}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For $t$ large choose $p=\lfloor(t/D)^{1/r_*}\rfloor-1$ in
+\eqref{eq:grid}. This gives a bound of the form \eqref{eq:tail}
+with $\beta=1/r_*$ for the change count on any finite grid. Increase
+the prefactor to cover smaller $t$. Translation gives the same
+constants for every site. Pass to the nested grids of
+Section~\ref{s:versions}. The counts are eventually the actual jump
+count almost surely, and the deterministic left endpoint is almost
+surely continuous. This proves \eqref{eq:tail}.
+
+It remains to construct the fields for arbitrary pairs. Write
+$x^\pm=\max(\pm x,0)$ for real $x$ in the next display only.
+By additivity and \eqref{eq:recov}, for every deterministic slope
+we have almost surely
+\begin{align}
+ \Bsl_d(y,y+e_1)&=\omega_y+\bigl(J_{y+e_2}(d)\bigr)^+,\nonumber\\
+ \Bsl_d(y,y+e_2)&=\omega_y+\bigl(J_{y+e_2}(d)\bigr)^- .
+ \label{eq:edges}
+\end{align}
+Indeed their difference is $\Bsl_d(y+e_2,y+e_1)$ and their
+minimum is $\omega_y$. Take these identities simultaneously at
+rational slopes and extend by the right limits \eqref{eq:right}.
+For $x,y$ sum the resulting edge increments along fixed directed
+paths from $x$ and $y$ to $x\vee y$, and subtract the second sum
+from the first. This signed sum is independent of the chosen paths, first by
+the identities at rational slopes, then by right continuity.
+Left limits give the analogous statement for the left version.
+The field $\Bsl^+$ so constructed is jointly measurable, has
+the cocycle and recovery properties, and realizes $J^+$ on the
+designated spatial edges. Equation~\eqref{eq:update} holds
+simultaneously in slope by passage to right limits.
+
+At each deterministic $d$ the finitely many increments for any pair
+agree with the actual ones and are continuous almost surely. Intersect
+over all pairs at this $d$. This gives \eqref{eq:limit}, including
+its quantifier over sequences. For the direction version use instead
+the left limits in slope and compose with $v\mapsto g'(v)$.
+This gives right continuity in direction and the same assertion
+at each fixed $v$.
+
+For measurability, set the processes to zero outside the common
+measurable event of the construction. For any resulting right-continuous
+step function $f$ of either parameter, take nested deterministic
+grids $D_n$ containing the endpoints of $[a,b]$ with dense union.
+Writing $r\sim_n s$ for consecutive grid points in increasing order,
+\[
+ N(f;[a,b])=\ind_{\{f(a-)\ne f(a)\}}+
+    \lim_n\sum_{r\sim_n s}\ind_{\{f(r)\ne f(s)\}} .
+\]
+The left limit is taken along a fixed sequence. Refinement cannot
+decrease the sum, and eventually every jump in $(a,b]$ is seen
+separately, even when signed sums change in opposite directions.
+For $a=b$ the sum is empty. This proves measurability for every
+pair, including after cancellation.
+
+For a fixed pair, every discontinuity belongs to the union of the
+jump sets of the finitely many spatial increments used in
+\eqref{eq:edges}. The left and right slope versions have the same
+jump locations. The decreasing homeomorphism carries a compact
+direction interval onto a compact slope interval, reversing the
+endpoints. If $L\ge1$ increments are used, a total count at least
+$t$ forces some increment to have count at least $t/L$. A union
+bound proves both pair estimates, also allowing cancellation of
+jumps. The case $x=y$ is immediate. For $q>0$ integrate the bound
+against $qt^{q-1}\,dt$ on $(0,\infty)$. The zeroth moment is one.
+\end{proof}
+
+
+
+\section{Counting on short intervals and long segments}\label{s:spatial}
+
+The jump mass identity \eqref{eq:mass} weights each jump by its
+size. Counting each jump once leads to a different intensity.
+We first bound it on small sets, then let the number of spatial
+steps grow.
+
+\subsection{The unweighted intensity}
+\begin{proposition}\label{th:short}
+Fix a compact slope interval $I$ and let
+$\nu(E)=\ex N(J_x^+;E)$ for Borel $E\subset I$. This finite measure
+is independent of $x$. For intervals $Q\subset I$ and Borel
+$E\subset I$,
+\[
+ \nu(Q)\le C_I |Q|^{1/3},\qquad \nu(E)\le C_I |E|^{1/5}.
+\]
+Consequently $\nu$ is equivalent to Lebesgue measure on $I$ and its
+density belongs to weak $L^{5/4}(I)$. On compact interior direction
+intervals the expected count in an interval of length $h$ is
+$O(h^{1/6})$. Both interval bounds hold for each fixed pair with
+constants allowed to depend on the pair.
+\end{proposition}
+\begin{proof}
+Interval counts are measurable by Section~\ref{s:versions}. On the
+common event of local finiteness these are counts of a finite set
+in $I$, and we assign the empty set on its complement. The monotone
+class theorem gives measurability for Borel sets. Stationarity gives
+the assertion about $x$.
+
+At a single vertex consider the probability that the parent switches
+between slopes $r<s$. At $(0,0)$ the comparison is the sign of
+$u^d_{-1}(0)$. By \eqref{eq:update} write this increment as
+\[
+ U_{-1,0}-U_{-1,-1}+T_d .
+\]
+Here $T_d$ is the difference of two maxima of heights on layer $-2$.
+The common reference cancels, so it is measurable in layers up to
+$-2$. The independent difference of uniforms has density bounded by
+one. Order gives $T_s-T_r\ge0$ and its expectation is $s-r$.
+Conditioning on the older layers proves
+\begin{equation}\label{eq:birthsmall}
+ p_k(r,s)\le p_0(r,s)\le s-r .
+\end{equation}
+
+Take cells with disjoint interiors contained in a single interval
+of length $\delta\le1$. For $k\ge2$ retain the radii in the last
+paragraph of the proof of Proposition~\ref{prop:birth}.
+Every center lies in this interval and every radius is at most
+$C k^{-1/4}$ by \eqref{eq:scales}. The disjoint intervals of
+quarter radius therefore give a sum of selected radii at most
+$C(\delta+k^{-1/4})$. With \eqref{eq:birthsmall} this gives
+\[
+ \sum_j p_k(r_j,s_j)\le
+ \min\{\delta,C(\delta k^{-5/4}+k^{-3/2})\}.
+\]
+For $\delta>0$ split the sum over ages at
+$M=\max(2,\lceil\delta^{-2/3}\rceil)$, using \eqref{eq:birthsmall} before
+$M$ and the second bound thereafter. Equations~\eqref{eq:identity}
+and \eqref{eq:right} and monotone convergence along refining grids
+give
+\[
+ \nu(Q)\le C(M\delta+\delta M^{-1/4}+M^{-1/2})\le C'\delta^{1/3}.
+\]
+Fixed endpoints contribute zero. This also treats $\delta=0$.
+
+For a finite union of intervals with disjoint interiors and total
+length $\delta\in(0,1]$, refine grids inside all intervals together.
+Use $\min\{\delta,C_I(k+1)^{-5/4}\}$ by \eqref{eq:birthglobal}
+and \eqref{eq:birthsmall}, and split at
+$\lceil\delta^{-4/5}\rceil$. This gives the second bound by summing
+the two tails. For lengths greater than one use finiteness of
+$\nu(I)$. Increasing finite unions and outer regularity of Lebesgue
+measure extend the bound to Borel sets. If $f$ is the density then
+$t|\{f>t\}|\le C_I|\{f>t\}|^{1/5}$, giving the asserted weak
+integrability. Conversely \eqref{eq:mass} identifies the expected
+weighted measure on all Borel sets by uniqueness. It vanishes
+wherever the expected count vanishes.
+
+For two directions at distance $h$ choose
+$n=\lfloor c_0 h^{-2}\rfloor$ with $c_0>0$ sufficiently small.
+Since $w_n\ge c\sqrt n$, for small $h$ we have
+$h\le a_0 w_n/n$, so \eqref{eq:near} bounds the slope difference
+by $C n^{-1/4}\le C'h^{1/2}$. Apply the interval estimate in
+slope. For larger $h$ use the entire compact interval. Finally
+\eqref{eq:edges} gives the pair bounds by a finite sum.
+\end{proof}
+
+\subsection{Long spatial increments}
+Use the right version in slope and set, for $t,i\in\Z$ and $L\ge1$,
+\[
+ X_L(d)=H^d_t(i+L)-H^d_t(i)
+       =\Bsl_d^+(-\sigma(t,i+L),-\sigma(t,i)).
+\]
+Write $N_L[a,b]=N(X_L;[a,b])$, suppressing the translate.
+
+\begin{theorem}\label{th:long}
+For each compact slope interval $I$ there is $K>0$ such that, for
+$[a,b]\subset I$, $r\ge1$ and integers $L,n\ge1$ with
+$Krn\le(b-a)\sqrt L$, uniformly in the translate,
+\begin{equation}\label{eq:lower}
+ \ex N_L[a,b]\ge n(1-2\ee^{-r}),\qquad
+ \pr\{N_L[a,b]<n/2\}\le4\ee^{-r}.
+\end{equation}
+In particular $\ex N_L[a,b]\ge c_I(b-a)\sqrt L$ when
+$(b-a)\sqrt L\ge C_I$. Almost surely, for all $t,i$ and all real
+$a<b$ in $I$, eventually as $L\to\infty$,
+\begin{equation}\label{eq:long}
+ N_L[a,b]\ge \frac{c_I(b-a)\sqrt L}{\log\log(L+\ee^{\ee})}.
+\end{equation}
+The starting length may depend on the sample, the translate and the
+interval. Almost surely the union of the jump slopes of $J_x^+$ over
+all $x$ is countable and dense in $\R$.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:stat} and~\ref{lem:stationary-agreement},
+$\|X_L(d)-dL\|_r\le Cr\sqrt L$ at every deterministic $d\in I$.
+Set $K=2\ee C$. Divide $[a,b]$ into $n$ equal cells. If the values
+at the ends of a cell agree, at least one of the two absolute
+centered deviations is at least $(b-a)L/(2n)\ge\ee Cr\sqrt L$.
+By Markov's inequality the expected number $D$ of such cells is at
+most $2n\ee^{-r}$. Every other cell contains a jump when counted
+open on the left and closed on the right. Thus $N_L[a,b]\ge n-D$.
+Take expectations and apply Markov's inequality to $D$ at $n/2$
+to get \eqref{eq:lower}. This uses no independence of cells.
+For the bound on the mean take $r=4$ and
+$n=\lfloor(b-a)\sqrt L/(4K)\rfloor$ when $(b-a)\sqrt L\ge8K$.
+
+We use the nesting of jump sets to pass from powers of two to
+all lengths. On the common event of the cocycle identities, extending
+the segment adds a nondecreasing elementary increment. Both summands
+have nonnegative jumps, so every jump of the shorter segment persists
+in the longer one. Thus $N_L[a,b]$ is nondecreasing in $L$.
+
+At $L=2^j$ take $r=2\log j$ and $n=\lfloor(b-a)\sqrt L/(Kr)\rfloor$
+for large $j$. The quantity inside the floor eventually exceeds
+two. By \eqref{eq:lower} the probability that the count is less
+than $(b-a)\sqrt{2^j}/(8K\log(j+1))$ is at most $4j^{-2}$.
+Apply the first Borel--Cantelli lemma and intersect over rational
+endpoint pairs and integer translates. Each nondegenerate interval
+$[a,b]\subset I$ contains a rational subinterval of length at least
+$(b-a)/2$. Inclusion gives the simultaneous dyadic bound with
+constant $1/(16K)$. For $2^j\le L<2^{j+1}$ and $j\ge8$ we have
+$\sqrt L\le2\sqrt{2^j}$ and $j+1\le(\log(L+\ee^{\ee}))^2$.
+Monotonicity in $L$ gives \eqref{eq:long} with $c_I=1/(64K)$.
+
+Intersect these conclusions for $I=[-m,m]$, $m\ge1$. Every open
+interval contains a closed nondegenerate subinterval and hence
+a jump of some $X_L$. By telescoping, at least one of its $L$
+elementary spatial increments jumps there. Countability follows
+from local finiteness at each site and countability of the lattice.
+\end{proof}
+
+\subsection{A uniform upper bound in spatial length}
+Summing the counts on the individual edges of a segment would give
+a linear bound on the expectation. The saving comes from counting
+each change by the first split seen from the right endpoint. We give
+a finite-grid proof following the spatial argument of
+\cite[Sec.~7]{draft}. A dyadic covering of the backward times in the
+transfer step keeps the error independent of the base length.
+
+\begin{theorem}\label{th:upperL}
+For every compact slope interval $I$ there exist $C,c,\beta>0$
+such that, uniformly over intervals $Q\subset I$, translates and
+integers $L\ge1$,
+\begin{equation}\label{eq:upperL}
+ \pr\{N_L(Q)\ge z(1+|Q|\sqrt L)\}\le C\exp(-cz^\beta),
+          \qquad z\ge1 .
+\end{equation}
+Here $N_L(Q)=N(X_L;Q)$. In particular $\ex N_L(Q)\asymp |Q|\sqrt L$ if
+$|Q|\sqrt L\ge C_I$, uniformly on $I$.
+\end{theorem}
+\begin{proof}
+Take terminals $-L,0$ at time zero. Increase $n_0$ to cover
+Lemma~\ref{b:near} on the enlarged compact slope interval. We may
+take $Q$ closed since fixed endpoints carry no jumps almost surely.
+Work first on an interval
+$Q$ of length at most $\delta_0/\sqrt L$, with midpoint $d_0$,
+where $\delta_0$ will be fixed small. Let $n$ be the first power
+of two at least $\max(2,n_0)$ for which $A_n(d_0)\ge\sqrt L$.
+By subadditivity and the uniform bound at the first admissible
+scale, $A_n(d_0)\asymp\sqrt L$. By choosing $\delta_0$ small
+and using \eqref{b:slope}, \eqref{b:vel} and \eqref{eq:scales},
+\begin{equation}\label{eq:baseL}
+ Q\subset\loc_{3n}(d_0),\qquad w_n(d)\asymp L\quad(d\in Q).
+\end{equation}
+For $m=2^j n$, $j\ge0$, \eqref{b:powers} implies
+\begin{equation}\label{eq:factor}
+ c2^{j\kappa/2}\le A_m(d)/\sqrt L\le C2^{j/2}\qquad(d\in Q).
+\end{equation}
+All constants below are uniform in $L$.
+
+\smallskip\noindent
+\emph{Assigning the age.}
+Take a finite grid in $Q$. In a changed cell $[r,s]$ we have
+$Z_0(-L)<Z_0(0)$ with $Z$ as in Section~\ref{s:intensity}.
+Let $y$ be the rightmost strict increase in $(-L,0]$. It receives
+a birth at some finite age $k$ almost surely by
+Lemma~\ref{lem:identity}. The class of this birth contains $0$.
+Indeed $Z_0(y)=Z_0(0)$ and the value of a birth class is distinct
+from that of every other class in the construction truncated at
+any depth greater than $k$. So the two paths from terminal $0$
+coincide through depth $k$ and split at the next step. In
+particular the age is determined by this one terminal. Put
+\[
+ \tau_{r,s}=\inf\{k\ge0:\ax_{k+1}^r(0)\ne\ax_{k+1}^s(0)\},
+ \qquad \inf\varnothing=\infty .
+\]
+A cell is counted in the age block $[2m,4m)$ precisely when
+$Z_0(-L)<Z_0(0)$ and $2m\le\tau_{r,s}<4m$. These are measurable
+finite comparisons. The preceding argument identifies $\tau_{r,s}$
+with the assigned age almost surely for a changed cell.
+
+If $k<2n$ the two positions at depth $2n$ must differ. Rejoining
+after the split would contradict finite uniqueness. These positions
+are ordered in slope, so the number of cells of these ages is at
+most the number of distinct positions at depth $2n$. This in turn
+is at most the number of middle restrictions in $[-3n,0]$ for
+terminal $0$. By \eqref{eq:baseL} and Proposition~\ref{prop:pack}
+the probability that the count reaches $\ell^{20}$ is bounded by
+$C\exp(-c\sqrt\ell)$.
+
+\smallskip\noindent
+\emph{Discarding very old changes.}
+For $2m\le k<4m$ the expected number of cells assigned this exact
+age is at most $L\sum_{[r,s]}p_k(r,s)$ by summing over the possible
+receivers $y$. Group the cells as in Proposition~\ref{prop:birth}
+at scale $m$, subdividing first if necessary. This subdivision is
+used only to bound the survival probabilities. The selected centers
+$d$ lie in $Q$, and their radii are comparable to $1/A_m(d)$.
+By \eqref{eq:factor} they are at most $C/\sqrt L$. Disjointness
+after division of the radii by four yields
+$\sum_d\sqrt L/A_m(d)\le C$. Sum \eqref{eq:localbirth} over the
+$2m$ possible ages and the groups. The expected number of changed
+cells in this block of ages is at most
+\begin{equation}\label{eq:oldL}
+ C\sum_d L/A_m(d)^2\le C2^{-j\kappa/2}.
+\end{equation}
+Summing over $j>p$ costs at most $C\exp(-cp)$ in probability.
+Already the sum over all $j\ge0$ and the bound on the younger
+changes prove a constant upper bound for the mean on $Q$.
+
+\smallskip\noindent
+\emph{A transfer error uniform in the base length.}
+For the remaining $0\le j\le p$ define $X_m(\mathcal J)$ and $E$
+as in Section~\ref{s:localize}, now using the assigned age of a
+change across $(-L,0]$. Lemma~\ref{lem:smallcell} holds without
+alteration since every split is visible from terminal $0$. For
+$n\le h\le m$ the transfer in Lemma~\ref{lem:transfer} holds with
+\begin{equation}\label{eq:transferL}
+ \pr(G)\le Cz w_h(d)/w_m(d),\qquad
+ 2\pr(D)\le C(1+j)\exp(-c\sqrt z).
+\end{equation}
+Here $d\in Q$ is the chosen center. Since $h\ge n$,
+$L\le Cw_n(d)\le Cw_h(d)$. The exceptional event is a countable
+union of failures at deterministic dyadic durations together with
+the null exceptions of Lemma~\ref{lem:transfer}. We detail the two
+changes needed to prove the assertion.
+
+First, at time zero use the terminals $-L,0$. At depth $h$, the
+bound on the displacement about the characteristic at each outer
+slope follows from Proposition~\ref{prop:visitor} on the entire
+$h$-slab with a window containing the terminal. The starting offset
+$L$ is absorbed in $Cw_h(d)$ by \eqref{eq:baseL}. At the two test
+sites of $I_h$ on layer $-h$ one needs a bound for all further
+depths $l$. Use Proposition~\ref{prop:visitor} at each outer slope
+$e$, for durations $H=2^a h$, $a=0,1,\ldots$, with parameter
+$z\max(1,H/m)^\kappa$. The sum of the failure probabilities is at
+most $C(1+j)\exp(-c\sqrt z)$ since there are at most $1+j$ durations
+up to $m$ and the remaining exponents grow geometrically.
+The diameter estimate over a full slab controls every prefix
+backward from its terminal. For $l\le h$ it costs $Czw_h(d)$.
+For $l>h$ take the least $H\ge l$, so $H<2l$. The displacement
+error at speed $v(e)$ is at most
+\[
+ Cz\max(1,l/m)^\kappa w_l(e)\le C'z F_d(l)
+\]
+by \eqref{eq:scales} and \eqref{eq:outer}. The speed change costs
+at most $CF_d(l)$ as before. Hence all these traces stay inside
+the prescribed region with a fixed enlargement of $C_0$.
+
+Second, in the comparison at the cut use the $r$-trace from $-L$
+to define $i_0$, and the common trace from zero to define $i_1$.
+We have $Z_{-h}(i_0)\le Z_0(-L)<Z_0(0)=Z_{-h}(i_1)$.
+The leftmost member of the birth class containing $i_1$ is
+therefore strictly to the right of $i_0$. The agreement argument
+transfers a receipt at a single spatial edge at depth $h$, with
+age $k-h$. Exactly the same union over sites and ages as in
+Lemma~\ref{lem:transfer} gives the first bound of \eqref{eq:transferL}.
+
+\smallskip\noindent
+\emph{Summation over bands.}
+Repeat Section~\ref{s:band} on $Q$. One may first refine to mesh
+at most $c'2^{-p}/\sqrt L$, since the total number of changes
+can only increase. By \eqref{eq:factor} the nonempty dyadic bands
+$u\le A_m<2u$ number at most $C(1+p)$ for each $j$, and there
+are at most $C(1+u|Q|)\le C'2^{p/2}$ bins per band. In particular
+the cells fit the prescribed slope windows, and \eqref{eq:separation}
+holds. Use the first crossing of $\Delta_l^2 w_{h_l}>D_0 q$
+as in \eqref{eq:cutcost}. We have
+$\Delta_l^2 w_n(d_{i_l})\le C\delta_0^2$ by \eqref{eq:baseL}.
+Increasing $D_0$ once ensures $h_l>n$ whenever a crossing is used,
+so \eqref{eq:transferL} applies. Existence and the bound
+$w_{h_l}/w_m\le Cq/j_l^2$ follow as before, including for a band
+with empty intervening bins.
+
+Thus \eqref{eq:many} holds with the bin count in place of its $n$
+and $\eta_z=C(1+p)\exp(-c\sqrt z)$. Using the parameters in
+Section~\ref{s:band} gives a total exceptional probability at most
+$C\exp(-cp)$ and a bound $C(p+1)^{r_*}$ on the total count, including
+the early ages. This follows by the same estimates since the number
+of bins is at most $\exp(2p)$ and the exceptional cost per transfer
+has only a factor $1+p$. The discarded ages were handled in
+\eqref{eq:oldL}. Passing to the actual jumps as in
+Section~\ref{s:finish} gives a stretched exponential tail on $Q$
+and hence $\|N_L(Q)\|_r\le Cr^{r_*}$ for real $r\ge1$.
+
+Finally cover any interval by at most $1+|Q|\sqrt L/\delta_0$
+closed subintervals of the preceding length or shorter.
+Minkowski's inequality yields
+$\|N_L(Q)\|_r\le Cr^{r_*}(1+|Q|\sqrt L)$.
+Apply Markov's inequality with $r$ proportional to $z^{1/r_*}$
+for large $z$ to obtain \eqref{eq:upperL}. The mean comparison
+follows from Theorem~\ref{th:long}.
+\end{proof}
+
+
+\section{Comparison with the conditional moment estimates}\label{s:compare}
+The earlier notes \cite[Ths.~37--38]{notes} use the mean horizontal
+increment $p$ as parameter. In our notation $p=b(d)+d$ and
+$q=b(d)$, so $p'(d)=1-v(d)$ by Corollary~\ref{b:contact}.
+This derivative is bounded above and away from zero on compact
+slope intervals. Moreover $p$ ranges over $(1/2,\infty)$, by the
+definition of $b$, continuity of $g$ at one and $g(1)=1/2$.
+The first absolute moment assumption (MV76) of those notes can
+thus be compared on the same compact intervals.
+
+\begin{proposition}\label{prop:mv}
+Uniformly on each compact slope interval and for $n\ge1$,
+\[
+ c\sqrt n\le\ex|\Bsl_d(0,ne_1)-pn|\le C\sqrt n .
+\]
+\end{proposition}
+\begin{proof}
+The upper bound is Lemma~\ref{lem:stat}. Write
+$C_d(x,y)=\Bsl_d(x,y)-(p,q)\cdot(y-x)$ and take the preferred
+displacement $c_n$ of Appendix~\ref{app:strip}. Put
+$a=(c_n,n-c_n)$ and $k=n-c_n$. By Lemmas~\ref{a:comparison}
+and~\ref{b:power}, $|c_n-nv(d)|\le CW_n=o(n)$ uniformly.
+Thus $k\asymp n$ for large $n$. Recovery and additivity give
+$C_d(0,a)\ge G(0,a)-pc_n-qk$. By reversal the lower bound has the
+law of $K_n(c_n)$. Centering therefore yields
+\[
+ \ex|C_d(0,a)|=2\ex[C_d(0,a)^-]\le 2 A_n=o(\sqrt n)
+\]
+by the choice of $c_n$ and \eqref{eq:scales}. On the other hand
+$X=C_d(a,ne_1)$ is a centered spatial increment of length $k$.
+Lemma~\ref{lem:insert} and \eqref{a:profile} give
+$\|X\|_2^2\ge c(k-1)$ and $\|X\|_4\le C\sqrt k$. Thus
+$\|X\|_1\ge\|X\|_2^3/\|X\|_4^2\ge c'\sqrt n$ for large $n$.
+The reverse triangle inequality proves the lower bound. For the
+remaining $n$, condition on all weights except $\omega_0$. The
+departure convention leaves $\omega_0$ plus a fixed offset in the
+limiting difference, and $\inf_s\ex|\omega_0+s|=1/4$.
+\end{proof}
+
+This verifies the numerical hypothesis with exponent $1/2$.
+Under that hypothesis Theorem 38 of the unverified notes claims,
+for jumps
+of a horizontal increment of length $k$ on a mean interval $Q$,
+an $L^r$ bound $C_r(1+|Q|\sqrt k)$ for each finite $r\ge1$.
+Reflection handles vertical edges and finite sums handle fixed
+pairs. This comparison explains the substantial overlap with the
+earlier analysis. The bound there has additional information about
+spatial length, but leaves the growth of $C_r$ unspecified.
+Here \eqref{eq:tail} gives $\|N\|_r\le C r^{1/\beta}$
+at a fixed pair by integration. Our proof of \eqref{eq:tail}
+does not invoke the conditional theorems.
+
+\section{Formal proof and provenance}\label{s:formal}
+
+The accompanying source archive \cite{formal} contains a Lean proof
+whose main declaration is
+\begin{center}
+\code{KpzJumpAudit.FiniteLPP.uniform\_jump\_theorem}.
+\end{center}
+The statement begins by producing a family on the product law of
+uniform weights. Its initial data are measurable fields and their
+directional limits. The final declaration takes no scale, packing,
+measurability, birth-count or process hypothesis from the caller.
+The formal development proves its finite-scale estimates internally.
+The appendices supply a written argument independent of the software.
+They use some different intermediate estimates, notably the direct
+deduction of \eqref{eq:adj} from the middle-path count.
+
+\subsection{Correspondence with the proof}
+For the direction coordinate, the formal proof uses
+$-g'(v)$ as an increasing real parameter. The field called
+\code{directionRight} then evaluates the left slope convention at
+$g'(v)$. In particular the two monotone changes of coordinates do
+not impose simultaneous equality of the two versions at a random
+jump. The formal local step property records four assertions. On a
+compact interval the image and the discontinuity set are finite.
+Each point has a right neighborhood on which the value at the point
+persists, and a left neighborhood of constancy, possibly with a
+different value.
+
+The extra source file \code{AnnalsCheck.lean} accompanying this
+article derives a direct reading of Corollary~\ref{cor:jump} in its
+process formulation. For $f(v)=B^{v,+}(x,y)$, it checks on one event
+of probability one that, for all $x,y$ and all interior $v$,
+\[
+ \text{some neighborhood }V\text{ of }v\text{ satisfies }
+      V\cap\disc f\subseteq\{v\}.
+\]
+To see this, take a compact interval with $v$ in its interior and
+remove the finite set of discontinuities other than $v$.
+The check imports the main theorem and retains joint measurability
+and the deterministic-direction limit in its conclusion. The
+identification with the terminology of signed Busemann measures
+in \cite{geometry} is the short argument in Section~\ref{s:intro}.
+
+Table~\ref{tab:lean} uses file stems relative to the supplement's
+\code{Lean} directory. The names identify where to check both the
+quantifiers and the transition from abstract estimates to the uniform
+array.
+
+\begin{table}[tb]
+\centering
+\caption{Entry points in the formal proof of the local jump theorem.}
+\label{tab:lean}
+\small
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}p{.385\linewidth}@{\hspace{.03\linewidth}}l@{}}
+\hline
+\strut Argument & Source files\\
+\hline
+\strut Contact and profiles & \code{JumpUniformStrictShape}\\
+ & \code{JumpUniformStationaryProfile}\\[2pt]
+Height and width & \code{JumpScaleDef}, \code{JumpWidth}\\
+ & \code{JumpUniformCompactAllLossStrip}\\
+ & \code{JumpUniformScaleTimeShared}\\
+ & \code{JumpTubeScales}\\
+ & \code{JumpUniformSharedScaleBundle}\\[2pt]
+Ancestry & \code{JumpUniformAncestorSurvival}\\
+ & \code{JumpStationaryAncestorBridge}\\[2pt]
+Visiting paths & \code{JumpUniformCharacteristicVisitor}\\[2pt]
+Section~\ref{s:joint}, joint counts & \code{JumpVisitorTraceCount}\\
+ & \code{JumpJointPackingTransfer}\\
+ & \code{JumpJointPackingTail}\\
+ & \code{JumpTubeAgeTailJoint}\\[2pt]
+Separation identity & \code{JumpUniformSeparationIdentity}\\
+Section~\ref{s:birth}, births & \code{JumpActualSplitEncoding}\\
+ & \code{JumpBirthVisitorCount}\\
+ & \code{JumpUniformBirthBound}\\[2pt]
+Section~\ref{s:localize}, transfer & \code{JumpTubeAgreement}\\
+ & \code{JumpTubeLocalize}\\[2pt]
+Section~\ref{s:band}, grid tail & \code{JumpTubeCutoff}\\
+ & \code{JumpTubeIndependentProxy}\\
+ & \code{JumpTubeBandBudget}\\[2pt]
+Actual counts & \code{JumpUniformJumpCount}\\
+Main result & \code{JumpUniformTheorem}\\
+\hline
+\end{tabular}
+\end{table}
+
+The additional file \code{TheoremAudit} checks the spatial convention
+$H_t(i)-H_t(i-1)$ used here by shifting the formal profile index.
+
+\subsection{Reproduction and limits of the check}
+We used Lean~4.36.0 with a fixed Mathlib revision and
+the historical KPZ repository identified in \cite{history}. The
+archive records the revisions, source digests and dependency order.
+Two clean builds ran on the same machine, including one from the
+distribution archive. Each rebuilt 937 project modules. Both audit
+entries were checked in each build, one separately in the first
+build. A fresh \code{leanchecker} replay of the main module's
+import closure covered 916 project modules. The axiom query for the
+main theorem reports \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. The corollary in \code{AnnalsCheck.lean} was
+checked against both clean object directories with identical output,
+including the same three axioms.
+
+For Theorem~\ref{th:long} the extension begins with the centered
+moments in \code{SpatialLemmas}. The count of changed cells in
+\code{SpatialGrid} leads to \eqref{eq:lower} in \code{SpatialLower}. The files
+\code{SpatialAsymptotic} and \code{SpatialDensity} give an
+eventual lower bound with divisor $\log(L+1)$, the identity
+with the height difference even at random jumps, and countability
+and density of the union of the elementary jump slopes.
+The sharper estimate \eqref{eq:long} follows in
+\code{SpatialDyadic} from monotonicity of the jump sets. \code{SpatialAudit} prints the declarations.
+The eight extension modules including \code{AnnalsCheck} and the
+audit were freshly compiled and replayed with \code{leanchecker}
+against each of the two builds, treating the corresponding imports
+as given. Twenty-four declaration queries, including the main theorem,
+give exactly the three axioms just listed.
+Propositions~\ref{th:short} and~\ref{prop:mv} and the upper
+bound in Theorem~\ref{th:upperL} are paper arguments.
+The Lean checks concern the stated results, and do not certify
+every intermediate calculation in the written proofs.
+
+Interpreting the formal theorem as a
+statement about the conventional Busemann process requires checking
+the definitions, the orientation of the coordinates, and the order
+of the almost-sure quantifiers. In particular the written proof uses
+a finite family of slopes at a time before the countable extension.
+A kernel replay gives no assessment of priority.
+
+\appendix
+
+\section{Passage scores in a strip}\label{app:strip}
+
+We derive the strip and loss bounds used in Section~\ref{s:input}.
+The argument first uses only the independent weights. The first
+comparison of $A_T^2$ with $W_T$ uses the upper moment estimate for
+a stationary profile. We state the reverse comparison and its
+consequences separately to isolate the use of a lower variance bound.
+Throughout this section $d$ ranges over a fixed compact interval.
+A contact is any maximizer in the definition of $b(d)$. We allow a
+whole interval of contacts. In a finite optimization we always
+choose the first maximizer in a fixed ordering when a path is
+required. This makes the choice measurable.
+
+\subsection{Fixed endpoints}
+Write $K_{s,t}(i,j)$ for the optimal score from $(s,i)$ to $(t,j)$,
+with value $-\infty$ for an infeasible pair. In particular
+$K_h(y)=K_{0,h}(0,y)$. Set $a_h(y)=-\ex K_h(y)$ and
+\[
+ \psi_d(x)=b(d)+dx-g(x),\qquad
+ \ell_d(s)=\big|\{x\in[0,1]:\psi_d(x)\le s\}\big|,
+\]
+where $|\cdot|$ on intervals denotes length. The means of the raw
+optimal arrival sums will be denoted by $f_h(y)$. On a prescribed
+pair of endpoints the optimal arrival and departure sums differ
+by at most one, so their normalized limits agree.
+
+\begin{lemma}\label{a:shape}
+The shape $g$ is concave and continuous on $[0,1]$, with
+$g(0)=g(1)=1/2$, $g'(0+)=+\infty$, $g'(1-)=-\infty$, and
+$\sup g<1$. For $h\ge1$ the sequence $a_h$ is convex and
+\begin{equation}\label{a:mean}
+ 0\le a_h(y)-h\psi_d(y/h)
+       \le \sqrt{h\log(h+1)/2}\qquad(0\le y\le h).
+\end{equation}
+There are $\delta,c>0$ such that with probability at least
+$1-\exp(-ch)$ every $h$-step path from a specified start has raw
+arrival sum at most $(1-\delta)h$. The same holds for a specified end.
+\end{lemma}
+\begin{proof}
+If $i<i'$ and $j<j'$, paths from $i$ to $j'$ and from $i'$ to $j$
+meet. Exchange their tails at a meeting to get
+\[
+ K_{s,t}(i,j)+K_{s,t}(i',j')
+       \ge K_{s,t}(i,j')+K_{s,t}(i',j).
+\]
+The two paths together pay the same linear charge on both sides.
+Take expectations with adjacent starts and adjacent ends to get
+discrete concavity of $f_h$ and convexity of $a_h$.
+
+On a rational ray $y/h$ the limit of $f_{mh}(my)/(mh)$ exists by
+superadditivity. The definition agrees for different representations
+of the ray by passing to common multiples. Concatenating in prescribed
+rational proportions gives concavity on the rationals and hence a
+continuous concave extension to the interior. Changing one arrival
+layer changes an optimum by at most one. Revealing the independent
+layers in order, each martingale difference has conditional range of
+length at most one. Hoeffding's lemma then bounds the centered
+exponential moment of any such optimum over $l$ layers by
+$\exp(l\lambda^2/8)$.
+
+Group paths for $(mh,my)$ by the displacements $y_1,\ldots,y_m$
+on consecutive $h$-step blocks. The group optimum is a sum of
+individual optima at prescribed sites, with mean
+$\sum_i f_h(y_i)\le m f_h(y)$. The maximum over the at most
+$(h+1)^m$ groups has expectation at most
+\[
+ m f_h(y)+m\log(h+1)/\lambda+mh\lambda/8,\qquad \lambda>0.
+\]
+Optimize, divide by $m$, and let $m$ tend to infinity. The constant
+list gives the opposite inequality. This proves \eqref{a:mean}.
+
+Each fixed path has mean raw sum $h/2$. The same exponential moment
+argument over $\binom{h}{y}$ paths bounds $f_h(y)/h-1/2$ between
+zero and $\sqrt{\log\binom{h}{y}/(2h)}$. Since
+$\binom{h}{y}\le \exp(h[-x\log x-(1-x)\log(1-x)])$ for $x=y/h$
+in the interior, the endpoint values follow. In particular
+\eqref{a:mean} gives convergence of the normalized means along
+arbitrary convergent sequences of velocities. The layer estimate
+and a union bound over $h+1$ endpoints give almost sure convergence
+uniformly over each layer.
+
+For displacement one compare the paths that advance in the first
+and last steps. Their common last arrival cancels in the difference
+$D$, which is a sum of $h-1$ independent centered differences.
+For $h\ge2$ we have $\ex D^2\ge ch$ and $\ex D^4\le Ch^2$ by
+expansion. Thus
+$\ex|D|\ge(\ex D^2)^{3/2}/(\ex D^4)^{1/2}\ge c\sqrt h$.
+Taking the better path gains $\ex|D|/2$ in expectation. Hence
+$g(1/h)-g(0)\ge c/\sqrt h$. Reflection gives the other endpoint.
+All contacts for the compact set of slopes consequently lie in a
+fixed compact subset of $(0,1)$. Finally, with $U$ uniform on $[0,1]$,
+choose $\lambda>0$ large and then $\delta>0$ small so that
+$2\exp(\lambda\delta)\ex\exp(-\lambda(1-U))<1$. Markov's inequality
+and a union bound over $2^h$ paths prove the last assertion, hence
+$\sup g\le1-\delta$.
+\end{proof}
+
+Choose $c_h$ to minimize $\ex[K_h(y)^-]$, taking the least minimizer,
+and put $c_0=0$. Set $r=r_0$, $M=r^4$, and
+$D_h=\{y:0\le y\le h,\ y\in\Z,\ a_h(y)\le M A_h\}$.
+Thus $D_h$ is an integer interval of $W_h$ sites containing $c_h$.
+Fix $T\ge1$ and abbreviate $A=A_T$, $W=W_T$, $q_*=c_T/T$.
+A preferred path of length $h$ is an optimum with displacement $c_h$.
+For $r\ge10$ we have
+\begin{align}
+ A_{n+m}&\le A_n+A_m,\qquad |c_h-q_*h|\le2W
+                        &&(0\le h\le T),\label{a:preferred}\\
+ a_T(y)&\ge (M-1)A\,|y-c_T|/W
+                        &&(|y-c_T|\ge W,\ 0\le y\le T).\label{a:secant}
+\end{align}
+Indeed concatenate preferred displacements and bound the negative
+part by the sum of the negative parts. Splitting each length up to
+$n+m$ into lengths at most $n,m$ proves the first assertion.
+Any sum of up to three preferred displacements with lengths totaling
+$T$ lies in $D_T$. Compare the two decompositions with lengths
+$(l,m,T-l-m)$ and $(l+m,T-l-m)$ to get
+$|c_l+c_m-c_{l+m}|\le W$ when $l+m\le T$. If $l+m>T$, split
+$m=(T-l)+(l+m-T)$ and use this bound twice. Thus
+$f(h)=c_h-q_*h$ on residues modulo $T$ satisfies
+$|f(l)+f(m)-f(l+m\bmod T)|\le2W$. Averaging over $m$ proves
+\eqref{a:preferred}. For \eqref{a:secant} take the first site outside
+$D_T$ from $c_T$ toward $y$. Its distance is at most $W$ and its
+deficit exceeds $MA$, while $0\le a_T(c_T)\le A$. Extend this
+secant of the convex sequence to $y$.
+
+\subsection{From one probability to a lower tail}
+Let $U_h^*(i)$ be the largest score over $h$ steps from a given
+start $i$, and $V_h(j)$ the largest score to a given end $j$.
+We suppress the initial time. Both means are nonpositive. For the
+first, concatenate optimizing blocks of length $h$, each starting
+at the last endpoint. For the second, work backwards, ending each
+block at the new initial site. Only arrivals are charged, so even in
+the latter construction the next block uses fresh layers. In either
+case the expected free optimum over $mh$ steps dominates $m$ times
+the one-block mean. By \eqref{a:mean} the prescribed scores have
+nonpositive means. The exponential moment bound over $mh+1$ choices
+therefore bounds the expected free optimum by
+$\sqrt{mh\log(mh+1)/2}$. Divide by $m$ and take the limit. Comparison
+with the preferred displacement bounds the expected negative part
+by $A_h$. Consequently
+\begin{equation}\label{a:free}
+ \ex[(U_h^*(i))^+],\ \ex[V_h(j)^+]\le A_h,\qquad
+ \ex[K_h(y)^-]\le (M+1)A_h\quad(y\in D_h).
+\end{equation}
+
+In what follows a witness for an event fixes enough coordinates to
+force the event under arbitrary changes of the remaining coordinates.
+For Borel events in a finite product of independent real coordinates,
+the probability of occurrence with pairwise disjoint witnesses is at
+most the product of the probabilities by \cite[Th.~6 and Cor.~7]{bkr}. Each use here
+involves finitely many paths in a bounded space-time region. We also
+use positive association for events all increasing or all decreasing.
+This follows by induction over the coordinates, using the covariance
+identity with an independent copy in one coordinate.
+
+\begin{lemma}\label{a:lower}
+For $0\le h\le T$, $0\le y\le h$, $u,z\ge0$ and $0<p\le1$,
+\[
+ \pr\{K_h(y)\ge-u\}\ge p
+ \quad\Longrightarrow\quad
+ \pr\{K_h(y)\le-z\}
+ \le C\exp\left(-\frac{cz}{u/p+A/p^2}\right).
+\]
+The constants are independent of $r$.
+\end{lemma}
+\begin{proof}
+The chance that any prefix from the given start, up to time $h$,
+scores above $LA$ is at most $2/(L-2)$ for $L>2$. Stop at the first
+such end time, choose a witness using the layers revealed so far
+and append an optimum with preferred displacement over the remaining
+length. Its conditional probability of scoring at least $-2A$ is at
+least $1/2$. Now apply \eqref{a:free} to $U_h^*$. For suffixes to the
+fixed end use $V_h$ and the backward stopping rule, which leaves the
+starting layer of the suffix available for the prefix.
+
+Take $L=2+8/p$. With probability at least $p/2$ a path between the
+prescribed endpoints scores at least $-u$ and loses at most $u+2LA$
+on every segment, by removing its prefix and suffix. Let
+$s=u+C_0A/p$ be strictly larger than this loss and than the absolute
+value of any one-step score. The event $G$ that some connecting path
+has every segment score strictly above $-s$ has probability at least
+$p/2$.
+
+On the finite region between the endpoints let $D(v)$ be minus the
+optimal score to $v$ from the fixed start. It starts at zero and
+increases by at most $s$ along any step. If $D$ at the end is at
+least $2ks$, then for each $0\le j<k$ and on each connecting path
+take the first visit $b$ to $D\ge(2j+1)s$ and the last preceding
+visit $a$ to $D\le2js$. All the arrivals of this segment lie in
+\[
+ \{v:2js<D(v)\le(2j+2)s\}.
+\]
+Optimality bounds its score by $D(a)-D(b)\le-s$. For each $j$ the
+displayed coordinates witness $G^c$. Indeed, retain these segments
+on all paths as chosen in the original array. Their scores are fixed
+even if the potential changes elsewhere. The half-open bands are
+disjoint. The disjoint-occurrence bound gives $(1-p/2)^k$ for the
+probability of this terminal deficit. Take $k=\lfloor z/(2s)\rfloor$.
+\end{proof}
+
+\subsection{The strip bound}
+For a speed $q$ let $\Delta_q(\pi)$ be the signed displacement in
+the coordinate $i-qt$, and $\mathcal D_q(\pi)$ the range of that
+coordinate along the path. For this subsection use $q=q_*$.
+
+\begin{lemma}\label{a:strip}
+For every sufficiently large fixed $r$ there are
+$\alpha,c,C>0$ such that, in a slab of $T$ steps and for any interval
+$I$ of length $W$ in moving coordinates,
+\begin{equation}\label{a:stripbound}
+ \pr\left\{\sup_\pi\left(\frac{S_d(\pi)}{A}
+             +\alpha\frac{\mathcal D_{q_*}(\pi)}{W}\right)
+                 \ge z\right\}\le C\exp(-cz),\qquad z\ge1.
+\end{equation}
+The supremum is over all segments in the slab with at least one
+endpoint in $I$. Both endpoint times may vary.
+\end{lemma}
+
+\begin{proof}
+Take the slab $[0,T]$. Until we fix $r$, all constants in the
+probability estimates below are independent of it.
+
+\smallskip\noindent
+\emph{A full path from several starts.}
+For $W$ consecutive sites $J$ and $z\ge4(M+1)$,
+\begin{equation}\label{a:bin}
+ \pr\{\max_{i\in J} U_T^*(i)\ge zA\}\le 8/z.
+\end{equation}
+Choose $x$ with $x+D_T=J$. If the event occurs, select a path
+using only the given slab. In a preceding independent slab of length
+$T$ attach $x$ to the selected start. By \eqref{a:free} the
+conditional expected negative part of the attachment is at most
+$(M+1)A$. With conditional probability at least $1/2$ the combined
+score is at least $zA/2$. Apply Markov's inequality to the positive
+part of $U_{2T}^*(x)$, whose mean is bounded by $2A$.
+
+\smallskip\noindent
+\emph{A rare event in one cell.}
+Put $Q=r^2$, $R=8QW$ and $\lambda=r^5$.
+Partition the moving line into half-open cells of length $R$. Test
+a given cell for a segment starting there that satisfies either
+\begin{equation}\label{a:test}
+ S_d(\pi)\ge\lambda A
+ \quad\text{or}\quad
+ |\Delta_{q_*}(\pi)|\ge R,\quad S_d(\pi)\ge-\lambda A .
+\end{equation}
+We claim that the probability of a positive test is at most $C/r$.
+
+First pass to full paths. Stop at the earliest possible end of a
+witness and append a preferred path to time $T$. It loses at most
+$2A$ with conditional probability at least $1/2$, and changes the
+moving displacement by at most $2W$ by \eqref{a:preferred}. Thus
+we can bound the test probability by twice the probability that
+some suffix from the cell to time $T$ meets the thresholds relaxed
+by $2A$ in score and $2W$ in distance. For this latter event start
+afresh from time $T$ and stop at the latest possible start $s$ of
+such a suffix. The stopping decision and a suffix witness at $s$
+use only layers strictly above $s$. Prepend a preferred path of
+length $s$ ending at its start. It has the same two bounds as the
+first attachment. The two extensions together cost a factor of four in probability.
+We need only consider full
+paths starting in the cell enlarged by $2W$ at both ends, with
+thresholds relaxed by $4A$ and $4W$. This second stopping argument
+uses the enlarged suffix event alone.
+
+By \eqref{a:bin}, outside an event of probability at most $CQ/\lambda$,
+every full path from the enlarged cell scores at most $\lambda A/2$.
+Here $\lambda/2\ge4(M+1)$ and the cell requires $O(Q)$ bins.
+This excludes the first alternative since $\lambda-4>\lambda/2$.
+For a rightward displacement in the second alternative, round the
+start $i$ up to $i_1$ on a fixed integer grid of mesh $QW$.
+Only a bounded number of grid points arise. By Markov's inequality,
+except with probability at most $C/\lambda$, each preferred path from them
+scores at least $-\lambda A$. The long path ends at $j$ with
+\[
+ j\ge i+c_T+(8Q-4)W\ge i_1+c_T+4QW.
+\]
+It meets the preferred path from $i_1$ to $i_1+c_T$. Exchange
+tails. The new path from $i$ scores at most $\lambda A/2$, so the
+new path from $i_1$ to $j$ scores at least
+$-(\lambda+4)A-\lambda A-\lambda A/2\ge-4\lambda A$.
+
+Fix the grid point, put $y=c_T+4QW$, and let $p$ be the probability
+of a path from $i_1$ to some $j\ge i_1+y$ scoring at least
+$-4\lambda A$. We may suppose $p>0$ and hence $y\le T$. The
+preferred path from $i_2=i_1+y-c_T$ to $i_1+y$ scores at least
+$-2A$ with probability at least $1/2$. By positive association both
+events occur with probability at least $p/2$. Remove the event
+$U_T^*(i_2)>4A/p$, at cost at most $p/4$. Exchanging the tails
+of the two meeting paths now gives
+\[
+ \pr\{K_T(y)\ge-(4\lambda+2+4/p)A\}\ge p/4 .
+\]
+Integrate Lemma~\ref{a:lower} and apply \eqref{a:secant} to obtain
+\[
+ 4Q(M-1)\le a_T(y)/A\le C(\lambda/p+1/p^2).
+\]
+Thus $p\le C(\lambda/[Q(M-1)]+[Q(M-1)]^{-1/2})$. For leftward
+motion round down, take $y=c_T-4QW$ and use $j\le i_1+y$ in both
+exchanges. If $y<0$ this event is empty. Summing over the bounded
+number of grid points and including both attachment costs gives
+the claim, since $Q/\lambda= r^{-3}$ and
+$\lambda/[Q(M-1)]\le 2/r$.
+
+\smallskip\noindent
+\emph{Successive pieces.}
+Fix $r$ so large that every test has probability at most $10^{-12}$
+and every one-step score is at most $\lambda A$. Start a segment
+in $I$ and close a piece as soon as its score reaches $\lambda A$
+or its absolute moving displacement reaches $R$. Restart there.
+Each completed piece scores at most $2\lambda A$. Call it successful
+if it meets \eqref{a:test}. Otherwise its score is below $-\lambda A$.
+The unfinished piece scores at most $\lambda A$. Each piece stays
+within $R+1$ of its own moving start.
+
+For $l$ completed pieces the list of their starting cells has at most
+$2\cdot 5^l$ possibilities, since consecutive cell indices differ
+by at most two. For a fixed list and $k$ specified successes the
+corresponding tests have disjoint witnesses, even when a cell recurs.
+Each piece uses its own counted arrivals, which occupy disjoint
+time layers. Thus the probability of some such path with at least
+$l/4$ successes is at most
+\[
+ 2\cdot5^l\,2^l\,10^{-12l/4}=2\cdot100^{-l}.
+\]
+No times have to be specified in this count. With fewer successes
+the total score is at most $(1-l/4)\lambda A$, and in all cases
+the diameter is at most $2(l+1)(R+1)$. With
+$\alpha=\lambda/[16(8Q+1)]$, the expression in
+\eqref{a:stripbound} is at most $(9-l)\lambda/8$ in the case
+of fewer than $l/4$ successes and at most $3(l+1)\lambda$ in all cases.
+For $z>3\lambda$ sum the geometric bound over $l\ge z/(3\lambda)-1$,
+which gives the rate $\log(100)/(3\lambda)$.
+Adjust the constant for smaller $z$. This proves the estimate for a
+starting interval. The half-turn $(t,i)\mapsto(T-t,-i)$, with time
+order reversed, preserves the range and the linear charge. Exchanging
+the two endpoint weights changes the arrival sum by at most one.
+This proves the terminal estimate and hence the lemma.
+\end{proof}
+
+\begin{lemma}\label{a:comparison}
+For all $T\ge1$,
+\[
+ |Tx-c_T|\le CW(1+T\psi_d(x)/A)\quad(0\le x\le1),
+ \qquad W\asymp T\ell_d(A/T).
+\]
+Lemma~\ref{a:strip} also holds with any contact $v$ in place of $q_*$
+in both the interval condition and the diameter.
+\end{lemma}
+\begin{proof}
+On layer $kT$ use the bins $kc_T+iW+[0,W)$, $i\in\Z$. Let
+$X_{ij}^{(k)}$ be the maximum score from bin $i$ on this layer to
+bin $j$ on the next cut, with value $-\infty$ for an empty maximum.
+Every joining path has moving diameter at least $(|j-i|-1)W$.
+Integrating \eqref{a:stripbound} gives, for fixed small
+$\theta,\delta>0$,
+\[
+ \ex\exp(\theta X_{ij}^{(k)}/A)\le C\exp(-2\delta |j-i|).
+\]
+Indeed the positive part of the normalized score plus the diameter
+penalty has a bounded exponential moment for small $\theta$.
+For a prescribed sequence of bins the successive maxima use disjoint
+arrival layers. Bound the exponential of the endpoint optimum by
+summing products of exponentials over bin sequences, starting at
+bin zero. Keep half the decay for the distance to the last bin and
+sum the other half, at cost $\sum_{j\in\Z}\exp(-\delta |j|)$ per cut.
+Since the final bin is $\lfloor(y-mc_T)/W\rfloor$, this gives
+\[
+ \ex\exp(\theta K_{mT}(y)/A)
+       \le C_1^m\exp(-\delta |y-mc_T|/W).
+\]
+Apply Jensen's inequality, take logarithms, divide by $m$ and use
+\eqref{a:mean} with $y=\lfloor mTx\rfloor$. The result is
+$\delta |Tx-c_T|/W\le\log C_1+\theta T\psi_d(x)/A$.
+
+In particular $T\ell_d(A/T)\le CW$. Conversely,
+$y\in D_T$ implies $T\psi_d(y/T)\le MA$ by \eqref{a:mean}.
+Contraction toward any contact by a factor $1/\lambda$, for
+$\lambda\ge1$, takes the $\lambda s$ sublevel interval into the
+$s$ sublevel interval by convexity. Hence
+\begin{equation}\label{a:dilation}
+ \ell_d(\lambda s)\le\lambda\ell_d(s),\qquad
+ W\le1+MT\ell_d(A/T).
+\end{equation}
+The contacts lie uniformly in the interior, where $\psi_d$ has a
+uniform local Lipschitz bound. Thus $\ell_d(s)\ge c\min(s,1)$ and
+$A\ge1$ absorbs the extra lattice unit. Finally $|T v-c_T|\le CW$
+at a contact. On translating time to begin at zero, changing speed
+from $q_*$ to $v$ moves each coordinate by at most $CW$ during the
+slab. Cover the enlarged interval by a bounded number of intervals
+of length $W$ and absorb the additive diameter error in the constant.
+\end{proof}
+
+\subsection{Time and a common loss}
+
+\begin{lemma}\label{a:time}
+For $T\ge1$ we have $T\le C W_T A_T^2$.
+\end{lemma}
+\begin{proof}
+Let $V=V_T(0)$ and let $\pi$ be a maximizing path. The preferred
+displacement scores at least $-2A$ with probability at least $1/2$.
+Apply Lemma~\ref{a:lower} there and Lemma~\ref{a:strip} at the
+terminal. These give $\|V\|_2\le CA$ and
+$\pr\{\mathcal D_{q_*}(\pi)>LW\}\le C\exp(-cL)$ by comparing $V$
+with $-c_1 LA$ for small fixed $c_1>0$. Fix $L$ so large that with
+probability at least $3/4$ the path stays in the deterministic tube
+\[
+ \mathcal T=\{(t,i):1\le t\le T,\ |i+q_*(T-t)|\le LW\}
+\]
+at every arrival. Let $\Sigma=\sum_{z\in\mathcal T}(U_z-1/2)$.
+Resample $U_z$ alone by an independent $U'_z$, writing $V'$ for
+the new optimum. Then
+\[
+ 2\operatorname{Cov}(V,U_z)
+       =\ex[(V'-V)(U'_z-U_z)]
+       \ge \ex[\ind_{\{z\in\pi\}}\Phi(U_z)],
+\]
+where $\Phi(u)=\ex[(U'_z-u)_+^2]=(1-u)^3/3$ for $0\le u\le1$. The product is nonnegative by monotonicity.
+If the original path uses $z$, an increase of its weight raises the
+optimum by at least the increase. Condition on the original array
+to get the lower bound.
+
+For all sufficiently large $T$, with probability at least $1/2$
+the path is in the tube and its raw sum is at most $(1-\delta)T$
+by Lemma~\ref{a:shape}. On this event the sum of $\Phi$ over its
+arrivals is at least $T\Phi(1-\delta)$ by convexity. Hence
+\[
+ cT\le 2\operatorname{Cov}(V,\Sigma)
+          \le 2\|V\|_2\|\Sigma\|_2\le CA\sqrt{TW}.
+\]
+The remaining bounded times follow from $A,W\ge1$.
+\end{proof}
+
+\begin{lemma}\label{a:record}
+Fix $a_*>0$. Suppose that $A$ is sufficiently large and
+\begin{equation}\label{a:recordcond}
+ \frac{W_h}{W}\ge a_*\left(\frac{A_h}{A}\right)^2
+                      \qquad(1\le h\le T).
+\end{equation}
+There is a deterministic $1\le m_T\le T$ with the following
+property. Specify at either end of an $m_T$-step slab an interval
+of length $RW$, $R\ge0$. With probability at least
+$\exp[-C(1+R)]$, every path across the slab with that endpoint
+in the interval scores strictly below $-A/8$. The constant may
+depend on $a_*$.
+\end{lemma}
+\begin{proof}
+Take $t\le T$ attaining the maximum in \eqref{eq:defA}. Then
+$A_t=A$ and $\ex K_t(y)^-\ge A-1\ge A/2$ for all feasible $y$.
+There is a common $p_0>0$ such that
+\begin{equation}\label{a:pairloss}
+ \pr\{K_t(y)<-A/4\}\ge p_0.
+\end{equation}
+Indeed, if this probability is below $1/2$, Lemma~\ref{a:lower}
+with $u=A/4$ and $p=1/2$ gives $\|K_t(y)^-\|_2\le CA$. The
+expectation on the displayed event is at least $A/4$, so
+Cauchy--Schwarz gives the claim.
+
+Choose $\epsilon>0$ with $8\epsilon<1$ and
+$32(M+1)\epsilon\le p_0/2$. Let $u$ be the first index with
+$A_u\ge\epsilon A$. For large $A$ this gives $u\ge1$ and
+$A_u\le2\epsilon A$ by subadditivity and the uniform bound on $A_1$.
+If $t\le4u$ then $A_t\le4A_u<A$, so $m_T=t-2u>0$.
+
+First prescribe two intervals $J,J'$ of $W_u$ sites at the ends of
+the middle $m_T$ steps of a $t$-step slab. Choose fixed sites $x,y$
+on the two outer layers such that $x+D_u=J$ and $y-D_u=J'$.
+If any middle path is feasible then $(x,y)$ is feasible. On the
+event that some such path scores at least $-A/8$, choose one
+measurably from the middle layers and join it to $x,y$ by the
+two outer optima. By \eqref{a:free} the conditional expected sum
+of their negative parts is at most $2(M+1)A_u$. The conditional
+chance that this sum exceeds $A/8$ is at most
+$32(M+1)\epsilon$. Therefore \eqref{a:pairloss} bounds the
+probability of the middle event by $1-p_0/2$. The same conclusion
+is automatic if the two intervals cannot be joined.
+
+Now prescribe just $W$ consecutive sites at one end. Center moving
+coordinates of speed $q_*$ there. By Lemma~\ref{a:strip}, for
+a sufficiently large fixed $L$, with probability at least $1/2$
+all paths whose opposite endpoint is farther than $LW$ from this
+center in moving coordinates score below $-A/8$. The estimate applies
+to the middle portion of the $T$-step slab since the segment times
+are free. Cover each of the two remaining endpoint ranges by
+intervals of $W_u$ sites. Their number is bounded in terms of $L$,
+$a_*$ and $\epsilon$ since $W_u\ge a_*\epsilon^2 W$.
+All the loss events are decreasing in the same weights. Positive
+association and the two-interval bound give a common positive
+probability for their intersection, including the event for distant
+endpoints. The argument works in either orientation. Cover an
+interval of length $RW$ by at most $\lfloor R\rfloor+2$ intervals
+of $W$ sites and use association once more. The event on the middle
+slab uses only its own arrivals, so translation gives the assertion
+at every prescribed initial time.
+\end{proof}
+
+\subsection{Stationary comparison}
+For this comparison we use only the following properties of a
+stationary field at one deterministic slope. Its initial profile
+$F(i)=di+Z_i$ is used in the recursion \eqref{eq:update}, with
+spatial differences independent of the future weights. Its height
+differences have means
+$\ex[H_h(j)-H_0(i)]=hb(d)+d(j-i)$, and, on each layer,
+\begin{equation}\label{a:profile}
+ \|H_h(i)-H_h(j)-d(i-j)\|_p\le Cp\sqrt{|i-j|}
+                    \qquad(p\ge1).
+\end{equation}
+Here $H_0=F$. Neither a common realization over slopes nor
+identification by directional limits is needed. For $k\ge1$,
+\begin{equation}\label{a:osc}
+ \left\|\max_{|i-j|\le k}|Z_i-Z_j|\right\|_p\le Cp\sqrt k .
+\end{equation}
+To see this, enlarge $k$ to the next power of two. On each side of
+$j$ take the dyadic partitions, beginning with the whole interval.
+For $p\ge4$ the largest absolute increment at level $l$ has norm
+at most $Cp\sqrt k\,2^{-l(1/2-1/p)}$, by summing its $p$th moments
+over the $2^l$ links. Every difference telescopes using at most one
+link per level. Sum and use $p=4$ for smaller moments. The estimate
+holds on any layer and gives an exponential tail in units of $\sqrt k$
+by choosing the moment proportional to the desired deviation.
+
+\begin{lemma}\label{a:confinement}
+Suppose $\sqrt W\le C_0 A$. For $1\le h\le T$ and a terminal $j$,
+write $i_0=j-c_h$ and set
+\[
+ J_j=\max_i\{K_{0,h}(i,j)+Z_i-Z_{i_0}\},\qquad V_j=V_h(j).
+\]
+For $z\ge1$, except on an event of probability at most
+$C\exp(-c\sqrt z)$, we have $|J_j|+|V_j|\le CzA$ and every
+optimizing path in either maximum has $\mathcal D_{q_*}\le CzW$.
+The constants may depend on $C_0$.
+\end{lemma}
+\begin{proof}
+For $l=1,2,4,\ldots$ use \eqref{a:osc} on $|i-i_0|\le lW$.
+The chance that any difference there exceeds $(z+\delta l)A$ in
+absolute value is at most $C\exp[-c(z+\delta l)/\sqrt l]$.
+For fixed $\delta>0$ the sum is bounded by $C\exp(-c'\sqrt z)$,
+since $(z+\delta l)/\sqrt l\ge\sqrt{2\delta z}+\delta\sqrt l/2$.
+Use the least such $l$ for each $i$. By \eqref{a:preferred},
+\[
+ |i-i_0|\le\mathcal D_{q_*}(\pi)+2W
+\]
+for a path $\pi$ from $i$ to $j$. Taking $2\delta<\alpha/2$,
+Lemma~\ref{a:strip} bounds every candidate score, with or without
+the initial term, by
+$CzA-(\alpha/2)A\mathcal D_{q_*}(\pi)/W$ outside the stated
+exceptional event. At $i_0$ the initial term vanishes. Use
+Lemma~\ref{a:lower} at the preferred displacement, with $u=2A$
+and $p=1/2$, for a common lower bound $-CzA$. This proves both
+claims.
+\end{proof}
+
+\begin{lemma}\label{a:width}
+Under the stationary moment bound \eqref{a:profile}, $A_T^2\le C W_T$
+uniformly in $T$ and $d$.
+\end{lemma}
+\begin{proof}
+Otherwise choose a sequence of slopes and times for which $A_T^2/W_T$
+tends to infinity. At each slope replace $T$ by a maximizer of this
+ratio among the positive times up to it. At the resulting times
+\eqref{a:recordcond} holds with $a_*=1$, $A\to\infty$ and
+$\sqrt W=o(A)$. Take $h=m_T$ from Lemma~\ref{a:record}. In the
+notation of Lemma~\ref{a:confinement}, stationarity gives
+\[
+ J_j=H_h(j)-H_0(j-c_h)-hb(d)-dc_h,\qquad \ex J_j=0 .
+\]
+For $L\ge1$ let $\widehat V_j$ be the free maximum restricted to
+the tube $|i-j+q_*(h-t)|\le LW$ at layer $t$, with a floor at
+$-LA$ even if there is no admissible path. We claim
+\begin{equation}\label{a:tube}
+ \|V_j-\widehat V_j\|_1+\|J_j-\widehat V_j\|_1
+       \le C\sqrt{LW}+CA\exp(-c\sqrt L).
+\end{equation}
+Indeed, outside probability $C\exp(-c\sqrt L)$ both optimizers
+lie in this tube and $V_j\ge-LA$, by Lemma~\ref{a:confinement}
+after rescaling its parameter. Then $V_j=\widehat V_j$ and the
+difference from $J_j$ is bounded by the initial oscillation on
+$|i-i_0|\le(L+2)W$. Apply \eqref{a:osc}. On the exceptional event
+use $-LA\le\widehat V_j\le V_j^+$ and Cauchy--Schwarz, since
+the lemma also gives $\|V_j\|_2+\|J_j\|_2\le CA$. The resulting
+polynomial in $L$ is absorbed by decreasing $c$.
+
+Take $j'=j+\lceil 3LW\rceil+2$. The two restricted variables are
+independent copies, since they depend only on disjoint sets of
+arrivals. By \eqref{a:profile} on the initial and final layers,
+$\|J_j-J_{j'}\|_1\le C\sqrt{LW}$. Conditional Jensen gives
+\[
+ \|\widehat V_j-\ex\widehat V_j\|_1
+           \le\|\widehat V_j-\widehat V_{j'}\|_1,\qquad
+ |\ex\widehat V_j|\le\|\widehat V_j-J_j\|_1 .
+\]
+Inserting $J_j,J_{j'}$ and applying \eqref{a:tube} bounds
+$\ex|V_j|$ by $C\sqrt{LW}+CA\exp(-c\sqrt L)$. Divide by $A$,
+let the sequence tend to infinity for fixed $L$, then send $L$
+to infinity. This contradicts $\ex|V_j|\ge cA$, which follows
+from the terminal version of Lemma~\ref{a:record}.
+\end{proof}
+
+\subsection{The reverse comparison and loss over the full time}
+The next implication will be applied after establishing a spatial
+variance lower bound. Its proof uses no strict concavity of $g$.
+
+\begin{proposition}\label{a:upper}
+Suppose in addition to \eqref{a:profile} that the stationary
+profile satisfies
+\begin{equation}\label{a:variance}
+ \operatorname{Var}(Z_{i+k}-Z_i)\ge c k
+                        \qquad(i\in\Z,\ k\ge2).
+\end{equation}
+Then, uniformly for $1\le h\le T$,
+\begin{equation}\label{a:ratios}
+ W_T\asymp A_T^2,\qquad A_T\ge c T^{1/4},\qquad
+ W_T/W_h\le CT/h,\qquad A_T/A_h\le C\sqrt{T/h}.
+\end{equation}
+For $W_T$ consecutive sites $J$ on either boundary of a $T$-step
+slab let $\Pi(J)$ be the crossing paths with one endpoint in $J$
+and the other free. For every fixed $B\ge1$ there are $T_B$ and
+$p_B>0$ such that for all $T\ge T_B$ and all such $J$,
+\begin{equation}\label{a:fullloss}
+ \pr\left\{\max_{\pi\in\Pi(J)} S_d(\pi)<-BA_T\right\}\ge p_B .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $X=Z_{i+k}-Z_i$ with $k\ge2$, centering, \eqref{a:variance}
+and the fourth moment in \eqref{a:profile} give
+\[
+ \ex X^+=\tfrac12\ex|X|
+       \ge \|X\|_2^3/(2\|X\|_4^2)\ge c\sqrt k.
+\]
+Fix a terminal $j$ and let $i<i'$ be the extreme starts having
+displacements in $D_T$ to $j$. If $W\ge3$, then $i'-i=W-1\ge2$.
+The stationary maximum pinned at $i$ has mean zero. Testing the two
+starts yields
+\begin{align*}
+ 0&=\ex\max_l\{K_{0,T}(l,j)+Z_l-Z_i\}\\
+  &\ge \ex[(Z_{i'}-Z_i)^+]
+        -\ex[K_{0,T}(i,j)^-]-\ex[K_{0,T}(i',j)^-]\\
+  &\ge c\sqrt{W-1}-2(M+1)A
+\end{align*}
+by \eqref{a:free}. Thus $W\le CA^2$, also true for $W\le2$.
+Lemmas~\ref{a:width} and~\ref{a:time} give the first two assertions
+of \eqref{a:ratios}. Write $X_0=W_T/W_h$ and $s=T/h$. By
+Lemma~\ref{a:comparison} and \eqref{a:dilation},
+\[
+ X_0\le Cs\max(1,A_T/(sA_h))
+       \le C'(s+\sqrt{X_0}).
+\]
+Absorb the square root to obtain the remaining assertions.
+In particular \eqref{a:recordcond} now holds with a common
+$a_*>0$ at every $T$.
+
+For \eqref{a:fullloss} center the moving coordinate of speed $q_*$
+on the prescribed sites. By Lemma~\ref{a:strip} there is a fixed
+$L=L(B)$ such that with probability at least $1/2$ every crossing
+path in $\Pi(J)$ leaving the interval $[-LW,LW]$ in moving
+coordinates scores below $-BA$. Indeed such a path has diameter at
+least $(L-1)W$. By a bounded cover and the same lemma, choose
+$z=z(B)$ so that with probability at least $1/2$ every segment
+with an endpoint in this wider interval scores at most $zA$.
+Both events are decreasing.
+
+Choose an integer $N$ large, to be fixed independently of $T$,
+and let $h=\lfloor T/N\rfloor$. For $T\ge2N$, \eqref{a:ratios}
+gives $W/W_h\le CN$ and $A_h\ge c A/\sqrt N$. For sufficiently
+large $T$ apply Lemma~\ref{a:record} at scale $h$. Starting at the
+prescribed boundary, take $N$ consecutive strips of length $m_h$,
+which fit since $Nm_h\le Nh\le T$. At the nearer boundary of each
+strip require loss strictly greater than $A_h/8$ for every path
+with endpoint in the wider moving interval. At that layer it is
+a deterministic interval of length $2LW\le C LN W_h$. Each such
+condition has probability bounded below by a positive constant
+depending only on $B,N$ and the compact slope interval. All these
+events and the two preceding ones are decreasing in the same array,
+so their intersection has probability bounded below uniformly in
+$T,d$ by positive association.
+
+Every path staying in the wider interval scores at most
+$zA-NA_h/8$ on this intersection, with $zA$ accounting for the
+single remaining segment. Fix $N$ so large that
+$c\sqrt N/8>B+z$. This proves \eqref{a:fullloss}. For a terminal
+interval the strips are taken in reverse order using terminal
+losses. In particular $B=2$ separates this event strictly from the
+threshold $-A_T$ used in Proposition~\ref{prop:scale}\textup{(iii)}.
+\end{proof}
+
+\section{Stationary profiles before shape regularity}\label{app:row}
+
+We give the construction used in Appendix~\ref{app:strip}. Only
+Lemma~\ref{a:shape} from that appendix is needed to start it. This
+order matters since the contact of a supporting line is not yet
+known to be unique. We use the row comparison of \cite[Sec.~2]{landscape}
+and give its details, including the sign in the comparison of two
+translations.
+
+\begin{lemma}\label{lem:stat}
+Put $q=b(d)$, $p=b(d)+d$, and $\mu=1/2$. There exists a field of
+height differences with jointly stationary law under lattice translations
+of the differences and the weights. It satisfies \eqref{eq:update},
+has means $p,q$ for positive horizontal and vertical unit increments in
+axis coordinates, and its within-layer increments are independent of
+later weights. Along either axis, and along a time layer, the centered
+increment over $k\ge1$ steps has $L^s$ norm at most $Cs\sqrt{k}$ for
+$s\ge1$, uniformly on compact slope intervals.
+\end{lemma}
+
+\subsection{Growing rows}
+Write $(i,r)$ for axis coordinates, so the layer is $i+r$.
+Lemma~\ref{a:shape} gives $p,q>\mu$ with uniform gaps on compact slope
+intervals. For example, take $v=1/h$ in $b(d)$ and use the gain
+$c/\sqrt h$ over the axis value for large fixed $h$. Use $1-1/h$
+for the other axis.
+
+For the horizontal comparison shift the weights to $Y=1+U$ and
+write $P=1+p$. The survival function $S(a)=\pr(Y>a)$ satisfies
+\begin{equation}\label{row:surv}
+ S(a+b)\le S(a)S(b)\quad(a,b\ge0).
+\end{equation}
+If either argument is below one, use monotonicity. Otherwise the
+left side is zero. Start from $h_i^0=Pi$ and update with independent
+rows by
+\[
+ (\Psi h)_i=\max_{a\le i}\left(h_a+\sum_{l=a}^i Y_l\right)
+           =Y_i+\max(h_i,(\Psi h)_{i-1}),\qquad h^{r+1}=\Psi h^r .
+\]
+Subtracting $i+r$ from $h_i^r$ gives the recursion with weights $U$
+and initial row $pi$. At fixed positive depth $r$, a path of horizontal
+displacement $m$ uses $m+r$ weights, and the number of choices is
+at most $\binom{m+r}{r}$. Since $P>\ex Y$, the probability that
+some such path scores at least $Pi+z$ including the initial height
+is at most $C_r\exp[-c(m+z)]$ for $z\ge0$. This follows by an
+exponential bound on the sum, absorbing the polynomial in $m$ at
+fixed $r$. The zero-displacement competitor scores at least $Pi$.
+The maxima are attained, the rows are nondecreasing, and $h^r_i-Pi$
+is integrable and stationary in $i$.
+
+\subsection{A comparison of translations}
+For a row $h$ translate its values one place by moving $h_l$ linearly
+to $h_{l+1}$ in increasing order of $l$. During segment $l$, entries
+to the left are already translated and entries to the right are
+unchanged. Let $Q$ be a finite composition of further independent row
+updates, possibly the identity. For $i<j$ and a bounded smooth
+nondecreasing function $\phi$ with bounded derivative set
+\[
+ \mathcal M(h,Q)=\ex\int\phi(Q_j-Q_i)\,dQ_j .
+\]
+Here $Q_i,Q_j$ are the outputs along the translation and the integral
+is the sum along its successive segments. For $h=h^r$, the outputs
+depend almost surely on only finitely many input entries throughout
+the motion. Indeed, every intermediate profile lies between $h$
+and its translate. At both extremes the preceding path bound, applied
+at total depth, excludes all sufficiently distant contributing starts,
+also when tested against the fixed lower competitor at the smaller
+profile. A maximizing path to an output starting very far to the
+left on the intermediate row must have started at least as far left
+on the initial row. The outputs are nondecreasing during the motion.
+The expected total increase of $Q_j$ is $P$ by translation invariance
+of the rows and of the independent updates. In particular the absolute
+integral has expectation at most $P\|\phi\|_\infty$.
+
+For a fresh row update $\Psi$ we claim
+\begin{equation}\label{row:comparison}
+ \mathcal M(\Psi h,Q)\le\mathcal M(h,Q\circ\Psi).
+\end{equation}
+Subtract a constant to make $\phi\le0$, which changes both sides by
+the same amount. Put $y=\Psi h$. Consider two coordinates $X,Z$
+at positions $l,l+1$ of an input to $Q$. To the left fix the entries
+$y_{a+1}$, $a<l$. To the right continue the row recursion from $Z$,
+with the row $h$ and subsequent weights fixed. Each observed output
+is a maximum of constants and translates of $X$ or $Z$, allowing
+absent terms. The Jacobian of $(Q_i,Q_j)$ with respect to $(X,Z)$
+has nonnegative determinant wherever the maxima are differentiable.
+Indeed, a negative determinant requires a maximizer using $Z$ for
+$i$ and one using $X$ for $j$. Their starting positions are in
+reversed order. Exchanging tails at a meeting forces an equality
+between competing affine terms with different gradients. For the
+identity map the order is immediate. Thus the curl of the form
+$\phi(Q_j-Q_i)\,dQ_j$ in the $(X,Z)$ plane is
+\[
+ -\phi'(Q_j-Q_i)\det\frac{\partial(Q_i,Q_j)}{\partial(X,Z)}\le0 .
+\]
+On the bounded polygons used below Green's formula is applicable by
+subdivision into affine regions. Tangential derivatives agree on
+shared line segments and the boundary integrals there cancel.
+
+Fix $l\le j$, write $c_0=y_l$, $c_1=\max(c_0,h_{l+1})$,
+$w=Y_{l+1}$, and let $V$ be an independent copy of $w$. Conditional
+on $h$, the weights through $l$, those beyond $l+1$ and the further
+rows, the output maps above are independent of $w,V$. Direct
+translation of $y$ moves horizontally from $(c_0,c_1+w)$ to
+$(c_1+w,c_1+w)$. For translation of $h$ followed by $\Psi$ use
+$Y_{a+1}$ at $a<l$, $V$ at $l$, and $Y_a$ at $a>l$. This is valid
+since only the expectation of each segment is compared. The updated
+value at $l-1$ is then $c_0\ge h_l$. The image curve is
+\[
+ c_0+V\le X\le c_1+V,\qquad Z=\max(h_{l+1},X)+w .
+\]
+Prepend its portion from $c_0$ to $c_0+V$. Append to the direct curve
+a vertical increase of $Z$ by $V$ at $X=c_1+w$. At index $l+1$ the prepended motion varies the entry there from
+$y_{l+1}$ to $y_{l+1}+V$, with the entry at $l$ fixed at $y_{l+1}$.
+With the same later weights and the same $Q$, this is exactly the
+appended motion at $l$.
+
+Exchange $w,V$ on the extended image curve. Its right endpoint now
+agrees with that of the extended direct curve. The horizontal
+integrals from $c_0$ to $c_1$ have the same expectation. Close the
+remaining curves at $X=c_1$ by a vertical segment, whose expected
+integral vanishes by exchangeability. In coordinates $u=X-c_1$,
+$v=Z-c_1$, Green's formula for the direct curve followed by the
+reversed image gives the integral of the curl with limits
+$0\le u\le w$ and $w\le v\le V+u$, using signed integration when
+the latter limits reverse. The direct horizontal edge has positive orientation where
+$w<V+u$ and negative orientation where $w>V+u$. Conditional
+on the fixed data the curl is independent of $w,V$. By Fubini's
+theorem it is weighted, for $u,v\ge0$, by the expected multiplicity
+\[
+ \ex\big[\ind_{\{w>u\}}(\ind_{\{V+u>v\}}-\ind_{\{w>v\}})\big]
+       =S(u)S(v-u)-S(\max(u,v)).
+\]
+It vanishes for $v<u$ and is nonnegative otherwise by
+\eqref{row:surv}. The expected integral is therefore nonpositive.
+
+All added segments have bounded length and the output maps are
+Lipschitz. Summing from $-N$ to $j$ cancels the intermediate
+corrections in expectation. The final appended motion leaves $Q_j$
+fixed, and the first prepended motion on the right has nonpositive
+integral and may be dropped. Letting $N$ tend to infinity proves
+\eqref{row:comparison}.
+
+Iterate back to the linear row. An intermediate translate of this row
+is the original profile plus a nonincreasing function of position.
+Such an addition can only decrease $Q_j-Q_i$. Indeed, multiply the
+perturbation by a parameter from zero to one. At differentiability
+points the derivatives of the two maxima are its values at ordered
+maximizing starts. These starts can be taken in order by exchanging
+meeting paths. Integrate the derivative inequality. On the linear
+row the total increase of $Q_j$ is exactly $P$. Thus
+\begin{equation}\label{row:ineq}
+ \mathcal M(h^r,\mathrm{id})\le P\ex\phi(h^r_j-h^r_i).
+\end{equation}
+Approximation extends this inequality to bounded continuous
+nondecreasing functions.
+
+\subsection{Moments along the axes}
+Take $i=-1$, $j\ge0$, $\xi_j=h^r_j-h^r_0$, and $\phi=G'$ for
+$G(x)=\exp(\theta x/P)$ on $x\ge0$, $|\theta|\le1/2$. Extend by
+the tangent below zero and, for $\theta>0$, above a large cutoff.
+During the only segment on which $h^r_j$ changes, the value at $-1$
+has become $h^r_0$. By stationarity \eqref{row:ineq} becomes
+\[
+ \ex\{G(\xi_{j+1})-P G'(\xi_{j+1})\}\le\ex G(\xi_j).
+\]
+The expression in braces is at least $(1-\theta)G(\xi_{j+1})$,
+also on the upper tangent. Iterate and remove the cutoff by monotone
+convergence. For $k\ge1$,
+\[
+ \ex\exp\bigl(\theta(\xi_k-Pk)/P\bigr)
+       \le \left(\frac{\exp(-\theta)}{1-\theta}\right)^k
+       \le \exp(2k\theta^2).
+\]
+Taking $\theta=\pm1/(2\sqrt k)$ yields $\|\xi_k-Pk\|_s\le Cs\sqrt k$.
+The dyadic summation in \eqref{a:osc} gives the same estimate for
+the maximum absolute centered increment over $k$ positions.
+
+Return to unshifted rows $h_i^r$ by subtracting $i+r$. For $r\ge1$
+the vertical increment $h_0^{r+k}-h_0^r$ equals
+\[
+ \max_{m\ge0}\{B_m+G_{\rm arr}((-m,r),(0,r+k))-pm\},
+ \qquad B_m=h^r_{-m}-h^r_0+pm ,
+\]
+where $G_{\rm arr}$ counts arrivals. Allowing horizontal steps on
+the initial row is harmless since that row already satisfies its
+recursion. For a sufficiently large fixed integer $D$, restriction
+to $m\le Dk$ loses a nonnegative error with tail bounded by
+$C\exp[-c(k+z)]$ at $z>0$. Indeed put $a=(p-\mu)/8$. For $m>Dk$
+each of the events
+\[
+ B_m>am+z/2,\qquad G_{\rm arr}-pm>-2am+z/2
+\]
+has probability at most $C\exp[-c(m+z)]$. For the first use the
+horizontal exponential estimate at a small fixed parameter. For
+the second apply the bounded-sum exponential estimate to each of
+$\binom{m+k}{k}$ paths. Their logarithmic number is $o(m)$
+uniformly as $D\to\infty$, and $p-2a-\mu>0$. Sum over $m$ and
+use the nonnegative vertical competitor. The two variables may
+share weights in row $r$. Only a union bound on marginal tails
+was used.
+
+On the restricted range, replacing $B_m$ by zero costs at most
+$Cs\sqrt k$ in $L^s$ by the horizontal maximum estimate. The resulting
+maximum depends on at most $(D+1)k+1$ independent layers and changing
+one layer changes it by at most one. Its centered $L^s$ norm is at
+most $Cs\sqrt k$. Its mean $m_k$ is independent of $r$, and
+Lemma~\ref{a:shape} and the union bound over the possible starts give
+\[
+ \lim_{k\to\infty}m_k/k
+ =\sup_{0\le z\le D}\{(1+z)g(z/(1+z))-pz\}=q.
+\]
+Indeed the fluctuation of the maximum relative to the largest mean
+is $O(\sqrt{k\log(k+1)})$ and the deterministic error has the
+same bound by \eqref{a:mean}. The supporting line gives the last
+upper bound, and $z=v/(1-v)$ at a contact $v$ attains it after
+increasing $D$. The contacts stay uniformly away from the axes.
+
+\subsection{Passage to stationary increments}
+Recenter at a uniform independent row in $\{1,\ldots,N\}$ and
+subtract the height at the new origin. Below row zero of the original
+construction extend the heights by $pi$. Give all missing sites fresh
+independent weights. Unit-increment moment bounds give tightness of
+each coordinate, hence of the countable product by choosing compact
+coordinate ranges with summable error probabilities. Pass to a
+weakly convergent subsequence. Horizontal stationarity holds already
+before passage to the limit. A vertical translate changes expectations
+of bounded tests by $O(1/N)$ for each fixed translation. Every
+fixed finite region lies above the initial row with probability
+tending to one, so the local continuous recursion and additivity
+pass to the limit.
+
+For fixed recentering depth, differences within one time layer depend
+only on weights at or before that layer. The law of later weights
+is independent of the chosen depth. Factorization of bounded
+continuous finite-coordinate tests therefore survives averaging
+and weak convergence, giving the claimed independence.
+Uniform integrability gives horizontal mean $p$. If $q'$ is the
+vertical mean, then $|kq'-m_k|\le C\sqrt k$ for each $k$, so $q'=q$.
+Passing the centered bounds by truncation gives $Cs\sqrt k$ on
+both axes. Split a displacement within a layer into two axial
+displacements to obtain \eqref{a:profile}. This proves
+Lemma~\ref{lem:stat}.
+
+\section{Identifying the stationary field and closing the comparison}
+\label{app:identification}
+
+\subsection{Differentiability and the original array}
+\begin{lemma}\label{lem:stationary-agreement}
+The shape is differentiable at every interior speed. For each fixed
+$d$ the stationary increments in Lemma~\ref{lem:stat}, reflected to
+the departure convention, are the limits of passage differences for
+all sequences whose limit directions belong to the contact interval
+of $d$. The statement is almost sure simultaneously for every pair
+of vertices and every such sequence. For deterministic sequences the
+convergence also holds in $L^1$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{a:width} using Lemma~\ref{lem:stat}. We have
+$A_T^2\le C W_T$ and $T\le CW_T A_T^2$ by Lemma~\ref{a:time}.
+These imply $W_T^3\ge c T A_T^2$ and $A_T\le C\sqrt T$.
+Consequently, with $s_T=A_T/T$,
+$\ell_d(s_T)\ge c s_T^{2/3}$ by Lemma~\ref{a:comparison}.
+For small $s>0$ the first dyadic $T$ with $s_T\le s$ has
+$s_T>s/2$ by monotonicity of $A_T$. Thus $\ell_d(s)\ge c' s^{2/3}$.
+If two supporting slopes at a point differ by $a>0$, their lines
+give $\ell_d(s)\le4s/a$ for their midpoint slope $d$, impossible
+as $s\downarrow0$. In particular the contact intervals of distinct
+slopes are strictly ordered, even before we know each is a singleton.
+
+In departure coordinates write $B_d$ temporarily for the reflected
+field. It is additive, its unit means are $p,q$, and
+\[
+ B_d(x,z)\ge G(x,z),\qquad
+ \min_{j=1,2} B_d(x,x+e_j)=\omega_x .
+\]
+These facts follow by telescoping the recursion. A path following
+minimizing edges realizes equality for each of its endpoints.
+Every limit speed along such a path belongs to the contact interval.
+Indeed the $L^s$ estimates on the two axes give an exponential tail
+at scale $\sqrt l$ for centered increments to each prescribed endpoint
+at distance $l$. The bound follows by splitting the displacement and
+taking $s$ proportional to the deviation in these units. Take the
+union over the $l+1$ endpoints. Deviations of size $\epsilon l$
+have summable probability, and the same holds for passage values
+by \eqref{a:mean} and the layer bound. Off any neighborhood of the
+contact interval the deterministic gap is uniformly positive. The
+probability of an equality endpoint there at distance $l$ is therefore
+at most $C\exp(-c\sqrt l)$.
+
+Couple the fields at $d$ and at $d\pm1/m$ for all $m\ge1$ over the
+same weights by their conditional laws, which exist on these
+countable products of standard Borel spaces. For $y=x+e_1$ the
+finite difference $D(z)=G(x,z)-G(y,z)$ is nonincreasing in the
+horizontal position of $z$ on each common reachable layer, by path
+exchange. Take equality paths from $x$ at $d-1/m$ and from $y$
+at $d+1/m$. Their endpoints $z_R,z_L$ on a common sufficiently
+late layer bracket a whole neighborhood of the middle contact
+interval, by strict order. For all $z$ there,
+\[
+ B_{d-1/m}(x,y)\le D(z_R)\le D(z)\le D(z_L)\le B_{d+1/m}(x,y).
+\]
+The first inequality uses equality from $x$ and the last uses equality
+from $y$. For the endpoints $z_x,z_y$ of the two middle-slope equality paths
+we have $D(z_y)\le B_d(x,y)\le D(z_x)$. Both endpoints eventually
+lie in the bracketed region. This gives the same two outer bounds
+for $B_d(x,y)$ without any ordering assumption on the coupled fields.
+For $y=x+e_2$ reverse the order and the roles of the two outer
+slopes.
+
+The nonnegative widths have means tending to zero by continuity of
+$p,q$. Their infimum is zero almost surely. The countably many
+brackets just constructed thus prove the simultaneous limit. For
+$L^1$ convergence keep one pair of outer slopes fixed. At a
+deterministic target in the middle neighborhood on layer $l$, the
+failure probability is at most $C\exp(-c\sqrt l)$ by the equality
+path estimate. On failure the finite difference is bounded by
+$O(l)$, while on success the fixed bracket is integrable.
+This gives uniform integrability. Telescope along a fixed lattice
+walk to treat arbitrary pairs. Finally a deterministic sequence of
+targets at a chosen contact gives a measurable realization on the
+original weights. Taking all lattice pairs, then a countable family
+of slopes, gives the coupling used in Section~\ref{s:input}.
+\end{proof}
+
+\subsection{Terminal increments of a priced maximum}
+We need one consequence of the $L^1$ assertion. For finitely many
+fixed sources $a_i$ with deterministic prices $\lambda_i$ let
+\[
+ M(z)=\max_i\{\lambda_i+G(a_i,z)\}.
+\]
+Let $z$ follow a deterministic sequence to a fixed contact of $d$. Put
+$\widehat\omega_x=\omega_{z-x}$. For one source $a$ path reversal
+gives
+\begin{align*}
+ G(a,z)-G(a,z-e_2)
+   &=\widehat G(0,z-a)-\widehat G(e_2,z-a)\\
+   &\hspace{12mm}+\widehat\omega_{e_2}-\widehat\omega_0 .
+\end{align*}
+All endpoints are feasible for sufficiently remote $z$. The reversal
+exchanges arrivals and departures, accounting for the two corrections.
+The increment of the maximum lies between the extreme individual
+increments. Lemma~\ref{lem:stationary-agreement}, applied in the
+reversed array whose law is fixed, gives the same leading term
+for each source. Each error has the $L^1$ norm for the deterministic
+target $z-a_i$ in a fixed array, and their maximum in absolute value
+is bounded by the sum. Thus
+\begin{equation}\label{eq:terminal}
+ M(z)-M(z-e_2)=\widehat B_d(0,e_2)+
+            \widehat\omega_{e_2}-\widehat\omega_0+o_{L^1}(1).
+\end{equation}
+The leading term has mean $q$ and a fixed integrable law. Consequently
+if $T_z$ are uniformly bounded and converge in probability to a
+function of the original array, then
+\begin{equation}\label{eq:decor}
+ \ex[T_z\{M(z)-M(z-e_2)-q\}]\longrightarrow0.
+\end{equation}
+Truncate the integrable term, replace the tests by their limit in
+$L^1$, and approximate both bounded functions in $L^1$ by functions
+of finitely many coordinates. Such approximations exist by martingale
+convergence on an increasing exhaustion. The two finite sets of
+coordinates are disjoint for large $z$, so their expectations factor.
+The approximation errors are uniform under reflection and translation.
+
+\subsection{A lower bound on spatial variance}
+\begin{lemma}\label{lem:insert}
+For $V_d(k)=\operatorname{Var} B_d(0,(k,-k))$ and $k\ge1$,
+\begin{equation}\label{eq:insertion}
+ V_d(k+1)-V_d(k)\ \ge\
+     \ex[(U-p)_+^2]+\ex[(U-q)_+^2]\ \ge\ c>0 .
+\end{equation}
+Here $U$ is uniform on $[0,1]$.
+\end{lemma}
+\begin{proof}
+For $r,u\ge1$ integers put $A_0=0$, $C_0=(r,-u)$,
+$m=-pr+qu$, $X_{r,u}=-B_d(A_0,C_0)-m$ and
+$\Lambda_{r,u}(s)=\ex[(s+X_{r,u})_+]$. We prove, for almost
+every real $s$,
+\begin{equation}\label{eq:stoploss}
+ \Lambda_{r,u+1}(s)-\Lambda_{r,u}(s)\ge
+ \ex\big[\ind_{\{s+X_{r,u}\le0\}}(U'-q+s+X_{r,u})_+\big]
+\end{equation}
+with $U'$ independent and uniform.
+
+\smallskip\noindent
+\emph{A predictable assignment of weights.}
+Use prices $0,\lambda=s-m$ at $A_0,C_0$ in array zero. Call a
+reachable site left if the first source wins the priced competition
+there, including ties, and right otherwise. Departure weights mean
+that the color is determined before the site's weight is read.
+At the first layer where both sources are active the two reachable
+intervals are disjoint. If $r\ge u$ the left interval ends at
+$r-u<r$, and if $r<u$ the first source has just appeared at zero.
+The right interval starts at $r$. At subsequent layers the right
+sites form a final interval. The first right index can stay fixed
+or advance by one, since only the site above it can have parents of
+both colors. While there is a gap, each interval simply expands one
+place to the right at each step.
+
+Construct array zero from a product array one, in increasing layer
+order. At a left site $a$ read the weight of array one at $a$.
+At a right site read its weight at $a-e_2$. These indices are
+distinct. A collision would require a left site and a right site
+one layer later at the same horizontal index, excluded by the
+boundary rule. Before the later source appears there is only one
+color and the same assertion holds at the transition by the strict
+separation just checked. At each finite stage the read array has
+product law and all unused coordinates remain fresh conditional on
+the history. This follows by induction, since each next index is
+chosen from unused indices by the revealed data. Each active layer
+is finite. We may complete the array outside the two forward cones
+with independent weights.
+
+\smallskip\noindent
+\emph{Inserting one site.}
+For a common distant terminal $z$ let
+\[
+ Y_z=\lambda+G_0(C_0,z)-G_0(A_0,z),\qquad
+ G_* = G_0(A_0,z)+(Y_z)_+ .
+\]
+In array one let $M$ use the sources $A_0,C_0-e_2$ at prices
+$0,\lambda-q$. On $\{Y_z\le0\}$ a maximizer from $A_0$ stays
+left. A maximizer from $C_0$ begins right. Along this path weak
+preference for $A_0$ persists once attained, by continuing along
+the same maximizing suffix. The change of color therefore occurs
+once and is a vertical step $a\to a+e_2$ from the first right site.
+A horizontal step from a right site has no competing left parent.
+Translate the right portion down by $e_2$ and keep the left portion.
+Join $a-e_2$ to $a+e_2$ through $a$.
+
+The extra departure weight at $a$ in array one has not been used.
+Its only possible preimages were $a$ and $a+e_2$. At $a$ the rule
+read $a-e_2$, and at $a+e_2$ it reads $a+e_2$ if that layer is
+revealed. The path and switching index are determined by the read
+history through the layer just before $z$. Conditional freshness at
+this random unused site follows by splitting over the finite lists of
+read indices and the chosen index. Testing the unchanged left path
+and the extended right path in array one gives
+\[
+ M(z)-G_* \ge (\omega^{(1)}_a-q+Y_z)_+
+                    \quad\text{on }\{Y_z\le0\}.
+\]
+Fix $s$ and perform the assignment once for all terminal layers.
+In the conditional expectation of this bound given the read history
+we may replace $\omega^{(1)}_a$ by an independent uniform variable
+$U'$. No independence of the inserted weight and the maximum in
+array one is needed. On $\{Y_z>0\}$ a maximizing path from $C_0$ stays right. Translating
+the whole path shows $M(z-e_2)\ge G_*-q$. Consequently
+\[
+ M(z)-G_*\ge M(z)-M(z-e_2)-q\quad\text{on }\{Y_z>0\}.
+\]
+
+\smallskip\noindent
+\emph{Limits and integration.}
+In $\ex[M(z)-G_*]$ the two unpriced first-source terms cancel
+because both arrays have product law. The priced differences converge in $L^1$ to variables with
+laws $s+X_{r,u}$ and $s+X_{r,u+1}$, respectively. Moving the second
+source increases its mean advantage by $q$ and its price decreases
+by $q$. Taking positive parts gives the terms on the left of
+\eqref{eq:stoploss}. At continuity points $s$ of the law of $-X_{r,u}$, the
+indicators of $\{Y_z>0\}$ converge in probability to a function of
+array one. Indeed every such indicator is a function of that array,
+so the probability limit has a measurable version there. The
+completion outside the reachable cones is immaterial. Apply
+\eqref{eq:decor} to get zero limiting contribution on $\{Y_z>0\}$.
+On the complementary event first average over the unused weight.
+The resulting bounded function has at most a discontinuity at zero,
+which proves \eqref{eq:stoploss}. Although the assignment depends on
+$s$, the marginal law of $X_{r,u}$ does not.
+
+For a centered square-integrable $X$ one has
+\[
+ \int_{\R}\{\ex[(s+X)_+]-s_+\}\,ds=\tfrac12\ex X^2 .
+\]
+Subtract $X\ind_{\{s>0\}}$ inside the expectation to obtain a
+nonnegative triangle of area $X^2/2$. Integrating \eqref{eq:stoploss}
+gives a variance gain of at least $\ex[(U-q)_+^2]$ when $u$ is
+increased by one, since for fixed $X,U'$ the right side integrates
+to $(U'-q)_+^2/2$. Reflection about the diagonal interchanges
+$p,q$ and replaces $d$ by $-d$. Translation and antisymmetry
+interchange the two sources after reflection. By the uniqueness of
+the directional limits this identifies the variance at $(r,u,d)$
+with that at $(u,r,-d)$. Increasing $r$ thus gains at least
+$\ex[(U-p)_+^2]$. Add the gains along $(k,k)$, $(k,k+1)$,
+$(k+1,k+1)$. At any contact $v$,
+$\min(p,q)\le vp+(1-v)q=g(v)\le\sup g<1$ by
+Lemma~\ref{a:shape}, proving uniform positivity.
+\end{proof}
+
+\begin{lemma}\label{lem:scale-close}
+For one common choice of $r_0$ on the enlarged compact slope interval
+and $1\le h\le T$,
+\[
+ W_T\asymp A_T^2\asymp T\ell_d(A_T/T),\qquad
+ T\le C W_T A_T^2,\qquad W_T/W_h\le C T/h.
+\]
+For every fixed $B\ge1$ the full-length loss \eqref{a:fullloss}
+holds uniformly at all sufficiently large times.
+\end{lemma}
+\begin{proof}
+By stationarity and Lemma~\ref{lem:stationary-agreement} the variance
+in \eqref{a:variance} is $V_d(k)$. Summing \eqref{eq:insertion} from
+one to $k-1$ gives $V_d(k)\ge c(k-1)$, sufficient for $k\ge2$.
+Apply Proposition~\ref{a:upper}, Lemma~\ref{a:comparison} and
+Lemma~\ref{a:time}. In particular the lower variance bound used to
+close the argument was obtained before any power comparison of
+widths or strict concavity of the shape.
+\end{proof}
+
+\section{Comparing times and nearby directions}\label{app:power}
+
+For a slope $d$ put $s_n(d)=A_n(d)/n$ and
+\[
+ I_d(s)=\{x\in[0,1]:\psi_d(x)\le s\},\qquad
+ \psi_d(x)=b(d)+dx-g(x).
+\]
+This is a closed interval of length $\ell_d(s)$ for $s\ge0$.
+A contact is a point of $I_d(0)$. We allow this interval to have
+positive length until Corollary~\ref{b:contact}.
+
+Fix compact slope intervals $J_0,J_1,J_2$ with each in the interior
+of the next. Use a single choice of $r_0$ in \eqref{eq:defW} for
+$J_2$. We suppress $d$ when it is fixed.
+Lemma~\ref{lem:scale-close} gives, for $d\in J_2$ and $1\le h\le n$,
+\begin{equation}\label{b:input}
+ W_n\asymp w_n=A_n^2\asymp n\ell_d(s_n),\qquad
+ n\le C W_n A_n^2,\qquad W_n/W_h\le Cn/h.
+\end{equation}
+In particular $c n^{1/4}\le A_n\le C\sqrt n$ since $W_n\le n+1$.
+We also use the loss estimate of that lemma. For each fixed $B\ge1$,
+at every sufficiently large $n$, with probability at least $p_B>0$
+all paths of length $n$ from a prescribed interval of $W_n$ sites
+have $S_d\le -B A_n$. The threshold on $n$ and $p_B$ are uniform
+on $J_2$.
+
+\subsection{Variation of the supporting slope}
+
+The interior differentiability proved in
+Lemma~\ref{lem:stationary-agreement} implies continuity of $g'$ there
+by concavity. All finite-slope contacts are interior. Uniformly over
+$d\in J_1$, the intervals $I_d(2s_n)$ stay in a compact subinterval
+of $(0,1)$ for large $n$, and $g'$ maps them into $J_2$.
+Indeed $s_n\to0$ uniformly and $b$ is Lipschitz with constant one.
+Any limit of pairs $(d,x)$ with $x\in I_d(2s_n)$ as $n\to\infty$
+therefore consists of a slope and a contact, where $g'(x)=d$.
+The same assertion holds with $J_0,J_1$ in place of $J_1,J_2$.
+
+\begin{lemma}\label{b:sensitivity}
+Uniformly for $d\in J_1$ and all large $n$,
+\begin{equation}\label{b:gradient}
+ x\in I_d(2s_n)\quad\Longrightarrow\quad
+ |g'(x)-d|\le C/A_n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $A=A_n(d)$ and $s=A/n$. If $g'(x)\ne d$, put
+\[
+ e=\tfrac12(d+g'(x)),\qquad
+ \lambda=|d-e|,\qquad \tau=(d-e)/\lambda .
+\]
+Take any contact $z$ of $e$. Then $\psi'_d(z)=\tau\lambda$,
+$\psi'_d(x)=2\tau\lambda$ and $\tau(x-z)>0$ by convexity.
+The tangent at $z$ and the change of supporting line give
+\begin{align}
+ \psi_d(z)+\lambda|x-z|&\le \psi_d(x)\le 2s,\label{b:tangent}\\
+ \psi_e(y)&=\psi_d(y)-\psi_d(z)-\tau\lambda(y-z).\label{b:tilt}
+\end{align}
+For $\tau(y-z)\le0$, \eqref{b:tangent} and $\psi_d\ge0$ give
+$\psi_e(y)\ge\lambda|y-z|-2s$. For $\tau(y-z)\ge0$, use the
+tangent at $x$ in \eqref{b:tilt} to obtain
+\[
+ \psi_e(y)\ge \lambda|y-z|+\psi_d(x)-\psi_d(z)-2\lambda|x-z|
+ \ge \lambda|y-z|-2s .
+\]
+Thus with $A'=A_n(e)$,
+\begin{equation}\label{b:tiltwidth}
+ \lambda (A')^2\le C\lambda n\ell_e(A'/n)\le C(A'+2A).
+\end{equation}
+Here $e\in J_2$, so \eqref{b:input} applies with the same constants.
+
+To bound $A'$ from below, let $j=c_n(e)$ be the preferred
+displacement at slope $e$, and set $u=j/n$. Denote the score
+maximum to $(n,j)$ from the origin at slope $f$ by $K_n^f(j)$.
+Concatenating blocks of displacement $j$ and taking the shape limit
+gives
+\[
+ n\psi_e(u)\le -\ex K_n^e(j)\le\ex[(K_n^e(j))^-]\le A'.
+\]
+Consequently $n\lambda|u-z|\le A'+2A$. In the same array the
+difference in the two scores is deterministic, with
+\[
+ K_n^e(j)-K_n^d(j)
+ =n\{\psi_d(z)+\tau\lambda(u-z)\}\le A'+4A .
+\]
+If $A'\le A$, apply the loss estimate with $B=10$ at slope $d$
+to a starting interval containing the origin. On this event
+$K_n^e(j)\le-5A$, so $A'\ge 5p_{10} A$. In all cases
+$A'\ge \min(1,5p_{10})A$. Division in \eqref{b:tiltwidth} now
+gives $\lambda A\le C$. This proves \eqref{b:gradient}, including
+the immediate case $g'(x)=d$.
+\end{proof}
+
+\begin{corollary}\label{b:contact}
+For some $q>1$, uniformly on $J_1$ at large $n$,
+\begin{equation}\label{b:growth}
+ \ell_d(2s_n)\ge q\ell_d(s_n).
+\end{equation}
+Every finite slope has a unique contact $v(d)$, and
+$g'\colon(0,1)\to\R$ is a decreasing homeomorphism with inverse $v$.
+Moreover, for some $a_0>0$,
+\begin{equation}\label{b:inradius}
+ [v(d)-2a_0w_n/n,v(d)+2a_0w_n/n]\subset I_d(s_n)
+\end{equation}
+uniformly on $J_1$ at large $n$.
+\end{corollary}
+
+\begin{proof}
+The endpoints of $I_d(s_n)$ and $I_d(2s_n)$ are interior and
+attain the indicated levels. By \eqref{b:gradient}, the distance
+between corresponding endpoints is at least $s_n A_n/C=w_n/(Cn)$.
+This proves \eqref{b:growth} by \eqref{b:input}. The same argument
+from any contact to either endpoint of $I_d(s_n)$ gives the radius
+in \eqref{b:inradius}. Both lengths in \eqref{b:growth} tend to
+$\ell_d(0)$ by continuity from above at zero, hence $\ell_d(0)=0$.
+Since the intervals of slopes can be chosen arbitrarily, every
+finite slope has a unique contact. A repeated value of $g'$ would
+give two contacts of that slope. Thus $g'$ is strictly decreasing,
+and is onto since all finite slopes have interior contacts. This
+also proves continuity of its inverse. Testing the maximum defining
+$b$ at the contacts of $d$ and $d+t$ bounds
+$(b(d+t)-b(d))/t$ between $-v(d)$ and $-v(d+t)$ for $t\ne0$.
+Hence $b'(d)=-v(d)$.
+\end{proof}
+
+\subsection{Power bounds in time}
+
+\begin{lemma}\label{b:expansion}
+There is an integer $L>1$ such that $W_{Lh}>2W_h$ for every $h\ge1$
+and every $d\in J_1$.
+\end{lemma}
+
+\begin{proof}
+Fix $n\ge h$ with $W_n\le2W_h$. Then $A_n\le C A_h$ by
+\eqref{b:input}. Let $\pi$ maximize the score from $(0,0)$ to
+$(n,c_n(d))$. By the definition of the preferred displacement,
+$\pr\{S_d(\pi)<-4A_n\}\le1/4$. Apply the strip bound
+in Lemma~\ref{a:strip} at duration $n$ to two deterministic windows,
+one containing the initial point and the other the terminal point,
+in coordinates $i-v(d)t$. We may use this contact as the moving
+speed by Lemma~\ref{a:comparison}. Outside an event of probability
+at most $1/4$, every prefix and every suffix has score at most
+$C A_n$, and the full path satisfies
+\[
+ S_d(\pi)/A_n+c\,\ddiam_d\pi/W_n\le C .
+\]
+It follows that, with probability at least $1/2$, the path stays in
+$|i-v(d)t|\le C W_n$ and every segment scores at least $-C A_n$.
+For the latter assertion subtract from the full score the scores
+of the complementary prefix and suffix.
+
+Thus for fixed constants $D,B$ with $B>1$, on this event each
+complete block $[jh,(j+1)h]$ admits a path of score strictly above
+$-B A_h$ starting in
+\[
+ \{i\in\Z: |i-v(d)jh|\le D W_h\}.
+\]
+Here $B$ is chosen strictly larger than the bound on segment loss
+in units of $A_h$. Cover this deterministic starting interval by
+at most $\lceil 2D\rceil+2$ intervals of $W_h$ sites. For large
+$h$, the loss estimate at duration $h$ and positive association
+of the decreasing loss events give probability at least
+$p=p_B^{\lceil 2D\rceil+2}>0$ that no such path exists in this block.
+The existence events use only arrivals in the layers
+$jh+1,\ldots,(j+1)h$, and hence are independent across blocks.
+Taking $p$ smaller if necessary, we have
+\[
+ \tfrac12\le (1-p)^{\lfloor n/h\rfloor}.
+\]
+This bounds $n/h$ uniformly. For bounded $h$ the same conclusion
+follows from $c\sqrt n\le W_n\le2(h+1)$ by \eqref{b:input}.
+Choose $L$ larger than the resulting bound.
+\end{proof}
+
+\begin{lemma}\label{b:power}
+For some $0<\kappa<1/4$, uniformly for $d\in J_1$ and $1\le h\le n$,
+\begin{equation}\label{b:powers}
+ c(n/h)^\kappa\le W_n/W_h\le C(n/h)^{1-\kappa}.
+\end{equation}
+The same bounds hold for $w_n/w_h$.
+\end{lemma}
+
+\begin{proof}
+For $L^j h\le n<L^{j+1}h$, monotonicity of $A_n$ and
+\eqref{b:input} give $W_n\ge c W_{L^j h}\ge c 2^j W_h$
+by Lemma~\ref{b:expansion}. This gives the lower power with exponent
+$\log 2/\log L$.
+
+For the upper bound write $Z_t=\ell_d(s_t)$. By \eqref{b:input},
+$s_n/s_h\le C\sqrt{h/n}$. Choose a fixed integer $N>1$ large
+enough that $2s_{Nt}\le s_t$ for every $t\ge1$.
+For all $t\ge H$ with $H$ sufficiently large, \eqref{b:growth} yields
+\[
+ q Z_{Nt}\le\ell_d(2s_{Nt})\le Z_t .
+\]
+For $h\ge H$, take $j$ such that $N^j h\le n<N^{j+1}h$.
+Then $Z_{N^j h}\le q^{-j}Z_h$. To handle the last interval, recall
+that $\ell_d(\alpha s)\le\alpha\ell_d(s)$ for $\alpha\ge1$,
+by contracting the larger interval towards a contact by the factor
+$1/\alpha$. As $s_n\le C s_{N^j h}$, this gives $Z_n\le C Z_{N^j h}$.
+We have iterated the exact contraction for $Z$, so the comparison
+constants in \eqref{b:input} enter only at the two ends. This gives
+\[
+ W_n/W_h\le C(n/h) Z_n/Z_h
+     \le C(n/h)q^{-j}\le C'(n/h)^{1-\log q/\log N}.
+\]
+Choose $\kappa$ strictly between zero and
+$\min(1/4,\log 2/\log L,\log q/\log N)$.
+When $h<H\le n$ apply the bound from $H$ to $n$ and use
+$W_H/W_h\le C H$. If $n<H$, use $1\le W_h$ and $W_n\le H$.
+Finally $w_n\asymp W_n$ transfers both bounds.
+\end{proof}
+
+\subsection{Changing direction at fixed time}
+
+\begin{lemma}\label{b:near}
+There is a constant $\delta>0$ such that for $d\in J_0$,
+$e\in\R$ and all sufficiently large $n$, writing $A=A_n(d)$
+and $w=w_n(d)$, we have
+\begin{align}
+ |v(e)-v(d)|\le a_0w/n
+ &\ \Longrightarrow\
+ |e-d|\le C/A,\quad w_n(e)\asymp w,\label{b:vel}\\
+ |e-d|\le\delta/A
+ &\ \Longrightarrow\
+ |v(e)-v(d)|\le a_0w/n .\label{b:slope}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Set $v=v(d)$, $v'=v(e)$, $A'=A_n(e)$ and $s=A/n$.
+Under the hypothesis of \eqref{b:vel}, \eqref{b:inradius} puts
+$v'$ in $I_d(s)$. Thus $e=g'(v')\in J_1$ and
+$|e-d|\le C/A$ by \eqref{b:gradient}. For $y\in I_d(s)$,
+\[
+ \psi_e(y)=\psi_d(y)-\psi_d(v')+(e-d)(y-v')
+ \le s+(C/A)\ell_d(s)\le C_1 s
+\]
+by \eqref{b:input}, with $C_1\ge1$. Write $r=A'/A$.
+Contracting $I_e(C_1s)$ towards $v'$ if $r<C_1$, and using
+inclusion otherwise, gives
+\[
+ \ell_e(A'/n)\ge \min(1,r/C_1)\ell_d(s).
+\]
+Hence $r^2\ge c\min(1,r/C_1)$ by \eqref{b:input}, so $r\ge c'>0$.
+This lower bound uses only that the two slopes belong to $J_1$
+and satisfy the velocity bound with the first slope as center.
+If $r\ge1$ then $w_n(e)\ge w_n(d)$, and the same velocity bound
+holds with $e$ as center. Interchanging the slopes gives
+$1/r\ge c'$. This proves \eqref{b:vel}.
+
+For the converse put $R=a_0 w_n(d)/n$. By \eqref{b:input} and
+Lemma~\ref{b:power}, for an integer $M>1$,
+\[
+ \ell_d(s_{Mn})\le C W_{Mn}/(Mn)
+     \le C' M^{-\kappa} w_n(d)/n .
+\]
+Fix $M$ large enough that this is less than $R$. Since the interval
+contains $v$, neither $x_-=v-R$ nor $x_+=v+R$ lies in it.
+Both are interior by \eqref{b:inradius}. Thus
+$\psi_d(x_\pm)>s_{Mn}\ge s/M$ by monotonicity of $A_n$.
+The tangents at these two points, evaluated at $v$, give
+\[
+ \min\{g'(x_-)-d,\,d-g'(x_+)\}
+ \ge \frac{s}{MR}=\frac{1}{M a_0 A}.
+\]
+Take $\delta=1/(2M a_0)$. The decreasing order of $g'$ puts
+$v(e)$ between $x_-$ and $x_+$ whenever $|e-d|\le\delta/A$.
+\end{proof}
+
+Together with \eqref{b:input}, Lemmas~\ref{b:power}
+and~\ref{b:near} give \eqref{eq:scales}--\eqref{eq:converse}.
+In particular the upper power makes $w_n(d)/n\to0$ uniformly
+on compact slope intervals.
+
+\section{Stationary paths in a moving window}\label{app:visits}
+
+\subsection{A whole interval of terminals}
+\begin{proof}[Proof of Proposition~\ref{prop:visitor}]
+Translate the slab to $[0,n]$. Write $W=W_n(d)$, $A=A_n(d)$ and
+$v=v(d)$. First require that the moving coordinate of the terminal
+belong to a specified interval of length $W$. Take $i_*$ on layer
+zero within one unit of its center in moving coordinates. Include
+$d$ and both endpoints $s_\pm$ of $\loc_n(d)$ among the finitely
+many slopes. At slope $s$ the variational problem at terminal $j$
+maximizes $S_d(\pi)+Y_i^s$ over paths from layer zero to $(n,j)$,
+where $i$ denotes the start and
+\[
+ Y_i^s=H^s_0(i)-H^s_0(i_*)-d(i-i_*).
+\]
+This follows from \eqref{eq:update} by subtracting the common charge
+$H^s_0(i_*)+nb(d)+d(j-i_*)$. All stationary traces are maximizers.
+
+By order, $|Y_i^s|$ is at most $\rho_n|i-i_*|$ plus the larger of
+the absolute centered deviations at the two outer slopes, each
+centered at its own mean. Apply \eqref{a:osc} to these profiles
+on $|i-i_*|\le lW$ for $l=1,2,4,\ldots$. Since $\sqrt W\asymp A$,
+the probability of exceeding $(z+\delta l/2)A$ at either slope
+is at most $C\exp[-c(z+\delta l/2)/\sqrt l]$ for each $l$.
+Sum as in Lemma~\ref{a:confinement} and use the least admissible
+$l$ for each position. For any fixed $\delta>0$, except on a set of
+probability at most $C\exp(-c\sqrt z)$, simultaneously for all $s,i$,
+\begin{equation}\label{v:pin}
+ |Y_i^s|\le CzA+(\varepsilon+\delta)A|i-i_*|/W .
+\end{equation}
+By Lemmas~\ref{a:strip} and~\ref{a:comparison} we can also require
+$S_d(\pi)\le CzA-\alpha A\,\ddiam_d\pi/W$ for all paths to these
+terminals, with the same bound on the exceptional probability.
+Since $|i-i_*|\le\ddiam_d\pi+2W$, choosing
+$\varepsilon+\delta<\alpha/2$ gives
+\begin{equation}\label{v:upper}
+ S_d(\pi)+Y_i^s\le CzA-\tfrac12\alpha A\,\ddiam_d\pi/W .
+\end{equation}
+
+If the interval contains no terminal there is nothing to prove.
+For the lower comparison use one terminal $j_*$ in the interval.
+Lemma~\ref{a:confinement} at $d$ bounds the absolute maximum value
+with pin $j_*-c_n$ by $CzA$. This pin lies within $CW$ of $i_*$
+by Lemma~\ref{a:comparison}, so \eqref{v:pin} allows us to change
+the pin. For $s=d$ the maximum value at $j$ minus that at $j_*$
+is exactly
+\[
+ H_n^d(j)-H_n^d(j_*)-d(j-j_*).
+\]
+By \eqref{a:osc} on this final layer it is bounded in absolute
+value by $CzA$ simultaneously throughout the interval, with failure
+probability at most $C\exp(-cz)$. Thus the maximum at $d$ is
+at least $-CzA$ at every terminal. By \eqref{v:upper} each of its
+optimizers has diameter at most $CzW$, and by \eqref{v:pin} has
+bare score at least $-CzA$. Testing that optimizer at each $s$
+gives the same lower bound, up to a constant, for every maximum.
+Use \eqref{v:upper} again for the diameter and \eqref{v:pin} for
+the score. This proves \eqref{eq:visit} with a terminal in the
+interval. There was no union bound over either sites or slopes.
+
+\smallskip\noindent
+\emph{Visits.}
+Choose a test terminal to the right of the prescribed window at
+distance between $DzW$ and $DzW+1$ in moving coordinates. Take its
+trace at $s_-$. If a trace with terminal still farther right visits
+the window, order in slope and position forces the test trace to
+be at or to the left of the right edge at the visiting time.
+Its diameter is then at least $DzW$. The previous bound at the
+test terminal excludes this outside probability $C\exp(-c\sqrt z)$
+for a sufficiently large fixed $D$. Use a left test terminal at
+$s_+$ for the other side. The remaining terminals are covered by
+$O(1+z)$ deterministic intervals of length $W$. Apply the first part
+on these intervals and decrease $c$ to absorb the polynomial cost.
+\end{proof}
+
+\subsection{Loss of distinct ancestors}
+\begin{proof}[Proof of Proposition~\ref{prop:scale}\textup{(iv)}]
+We can now use Proposition~\ref{prop:pack}. Its proof uses only
+parts \textup{(i)} and \textup{(iii)} of
+Proposition~\ref{prop:scale} and Proposition~\ref{prop:visitor}.
+For a single slope $d$ take the traces of $W_{3m}$ consecutive
+terminals on the upper layer of a $3m$-step slab. They all visit
+one window at that layer. Two traces meeting anywhere have the
+same earlier ancestors because the parent map at this slope is
+single valued. Thus the number of distinct ancestors at the bottom
+is at most the number of distinct middle restrictions. Its expectation
+is bounded by a constant by \eqref{eq:packtail}. On the other hand,
+order and stationarity give its exact expectation
+\[
+ 1+(W_{3m}-1)R_{3m}(d)
+\]
+by counting adjacent changes. Since $W_{3m}\ge c\sqrt m$,
+$R_{3m}(d)\to0$. The events of distinct ancestors decrease with
+the depth, which proves the limit through all integers.
+\end{proof}
+
+\section*{AI USE DECLARATION}
+This manuscript adapts and reorganizes arguments in
+\cite{notes,landscape,strong,draft} for the uniform law. In particular
+the birth representation, counting of middle paths and localization
+by resampling appear in the December 21 working draft. The public
+research materials of A.~Bou-Rabee, Z.~Yang, L.~Zhang and contributors
+in \cite{history} carry a
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+license for text and an MIT license for code, subject to the
+exceptions recorded there. The exposition, notation and proofs
+have been revised. The supplement retains the upstream license.
+
+OpenAI ChatGPT and Codex agents assisted in developing the mathematical
+arguments and writing the Lean proofs, including the joint count in
+Section~\ref{s:joint}, the injection in Section~\ref{s:birth},
+the transfer and tail bounds in Sections~\ref{s:localize}--\ref{s:finish},
+the extensions in Section~\ref{s:spatial} and the proofs in the
+appendices. AI agents also prepared the manuscript, diagram,
+literature comparison and verification records and carried out
+separate critical readings. This manuscript has no author byline
+pending human verification of the results, sources and attribution.
+
+\begin{thebibliography}{99}
+
+\bibitem{bkr}
+R.~Arratia, S.~Garibaldi, and A.~W. Hales,
+The van den Berg--Kesten--Reimer operator and inequality for
+infinite spaces, \emph{Bernoulli} \textbf{24} (2018), 433--448.
+\href{https://doi.org/10.3150/16-BEJ883}{doi:10.3150/16-BEJ883}.
+
+\bibitem{fan}
+W.-T.~L. Fan and T.~Sepp\"al\"ainen,
+Joint distribution of Busemann functions in the exactly solvable
+corner growth model, \emph{Probab. Math. Phys.} \textbf{1} (2020),
+55--100.
+\href{https://doi.org/10.2140/pmp.2020.1.55}{doi:10.2140/pmp.2020.1.55}.
+
+\bibitem{stationary}
+N.~Georgiou, F.~Rassoul-Agha, and T.~Sepp\"al\"ainen,
+Stationary cocycles and Busemann functions for the corner growth
+model, \emph{Probab. Theory Related Fields} \textbf{169} (2017),
+177--222.
+\href{https://doi.org/10.1007/s00440-016-0729-x}{doi:10.1007/s00440-016-0729-x}.
+
+
+\bibitem{leeds}
+M.~Hassler, Coalescence of finite and infinite geodesics in general
+last passage percolation, University of Leeds seminar, November 12,
+2026.
+\href{https://mathsseminars.leeds.ac.uk/seminars/2026-11-12-malte-hassler-university-of-edinburgh/}{Seminar abstract}.
+
+\bibitem{tilt}
+C.~Janjigian, F.~Rassoul-Agha, and T.~Sepp\"al\"ainen,
+Strong existence and uniqueness of the tilt-indexed Busemann
+process in the planar corner growth model,
+\emph{Electron. J. Probab.} \textbf{31} (2026), 1--35.
+\href{https://doi.org/10.1214/26-EJP1634}{doi:10.1214/26-EJP1634}.
+
+\bibitem{notes}
+A.~Bou-Rabee, Z.~Yang, L.~Zhang and contributors,
+\emph{KPZ universality history}, Camp C1 research notes, revision
+\href{https://github.com/nitromannitol/KPZ-universality-history/commit/ed7419db9c4da9d49c153917e5077404b0e557d1}{\code{ed7419db9c4d}},
+December 12, 2026. AI-generated, conditional arguments.
+See
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ed7419db9c4da9d49c153917e5077404b0e557d1/work/numerics-busemann-brownian/camp-c1/notes/moments/separation.md}{Th.~29},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ed7419db9c4da9d49c153917e5077404b0e557d1/work/numerics-busemann-brownian/camp-c1/notes/moments/angles.md}{Th.~32},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ed7419db9c4da9d49c153917e5077404b0e557d1/work/numerics-busemann-brownian/camp-c1/notes/direction/jumps.md}{Th.~33},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ed7419db9c4da9d49c153917e5077404b0e557d1/work/numerics-busemann-brownian/camp-c1/notes/moments/finite-angles.md}{Th.~37} and
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ed7419db9c4da9d49c153917e5077404b0e557d1/work/numerics-busemann-brownian/camp-c1/notes/moments/all-jumps.md}{Th.~38}.
+The repository reports public release on December 14.
+
+\bibitem{geometry}
+C.~Janjigian, F.~Rassoul-Agha, and T.~Sepp\"al\"ainen,
+Geometry of geodesics through Busemann measures in directed
+last-passage percolation, \emph{J. Eur. Math. Soc.} \textbf{25}
+(2023), 2573--2639.
+\href{https://doi.org/10.4171/JEMS/1246}{doi:10.4171/JEMS/1246}.
+Numbering as in
+\href{https://arxiv.org/abs/1908.09040}{arXiv:1908.09040}.
+
+\bibitem{shape}
+C.~Janjigian, F.~Rassoul-Agha, and T.~Sepp\"al\"ainen,
+Differentiability of the shape function in the planar corner growth
+model, preprint, 2026.
+\href{https://arxiv.org/abs/2611.33433}{arXiv:2611.33433}.
+
+\bibitem{common}
+C.~Janjigian, F.~Rassoul-Agha, and T.~Sepp\"al\"ainen,
+Geodesics with a common direction in the planar corner growth model,
+preprint, 2026.
+\href{https://arxiv.org/abs/2612.13572}{arXiv:2612.13572}.
+
+\bibitem{history}
+\emph{KPZ universality history}, research repository. Source snapshot
+used for the formal supplement, revision
+\href{https://github.com/nitromannitol/KPZ-universality-history/tree/cccffc1a6f193565ca5903efbc8877f73326080e}{\code{cccffc1a6f19}}.
+The following two drafts are identified by title and version date.
+
+\bibitem{landscape}
+\emph{The directed landscape for last-passage percolation with
+general vertex weights}, December 18, 2026. AI-generated research
+draft produced with agents run by A.~Bou-Rabee, Z.~Yang and
+L.~Zhang. See Sections 2--4 and 6 and the verification notice in
+\cite{history}.
+
+\bibitem{strong}
+\emph{Strong KPZ universality for last-passage percolation},
+December 16, 2026. AI-generated research draft produced with
+agents run by A.~Bou-Rabee, Z.~Yang and L.~Zhang. See Sections
+3--7 and the verification notice in \cite{history}.
+
+\bibitem{draft}
+\emph{Busemann jumps and geodesics through a point in planar
+last-passage percolation}, AI-generated working manuscript,
+December 21, 2026, 35 pp., unpublished.
+
+\bibitem{formal}
+\emph{Uniform jump theorem}, accompanying Lean source distribution
+and verification records, December 23, 2026.
+Archive \code{KPZ-Uniform-Jump-Theorem-20261223.zip}.
+The accompanying manifest gives the SHA-256 digest.
+
+\end{thebibliography}
+\end{document}
+
+

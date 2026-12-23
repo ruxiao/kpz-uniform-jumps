@@ -1,0 +1,2 @@
+'KpzJumpAudit.FiniteLPP.startStrip_good_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.startStrip_high_path_confines' depends on axioms: [propext, Classical.choice, Quot.sound]

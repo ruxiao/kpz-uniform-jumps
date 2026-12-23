@@ -1,0 +1,37 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lpp": 316,
+  "jump": 511,
+  "visitor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "kpz": "cccffc1a6f193565ca5903efbc8877f73326080e",
+  "base_passed": 827,
+  "passed": 937,
+  "handoff_sha256": "93d4cc26b94afc034e242e403a26752ce8e81e10db5e6ce1ac70abb0cb206af0",
+  "added": 110,
+  "total": 937,
+  "entries": [
+    "JumpUniformTheorem"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fresh_theorem_exit": 0,
+  "fresh_entry": "JumpUniformTheorem",
+  "fresh_local_modules": 916,
+  "clean_rebuild_passed": 937,
+  "clean_audits": [
+    "VisitorAudit",
+    "TheoremAudit"
+  ],
+  "clean_olean_match": 937,
+  "clean_log_match": 937,
+  "modules_with_warnings": 260,
+  "added_with_warnings": 0
+}

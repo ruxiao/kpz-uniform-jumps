@@ -1,0 +1,6 @@
+JumpDeficitBand.lean:1:0: warning: 
+'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+'KpzJumpAudit.real_deficit_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.real_deficit_bands_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

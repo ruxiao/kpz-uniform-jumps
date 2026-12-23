@@ -1,0 +1,8 @@
+JumpTiltTraceOrder.lean:53:46: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.backTrace_tilt_order' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.surviving_birth_refinement' depends on axioms: [propext, choice, Quot.sound]

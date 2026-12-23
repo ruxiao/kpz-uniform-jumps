@@ -1,0 +1,14 @@
+JumpInsertionJointLaw.lean:64:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+JumpInsertionJointLaw.lean:68:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'KpzJumpAudit.independent_gain_integral_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.twoPriced_eq_maxBool' depends on axioms: [propext, choice, Quot.sound]

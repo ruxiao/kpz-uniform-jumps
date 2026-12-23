@@ -1,0 +1,2 @@
+'KpzJumpAudit.FiniteLPP.translate_endpoint_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.translated_concat_endpoint_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+JumpSlopeLossTransfer.lean:66:63: warning: Unused tactic linter: `change endpointNegMean T _ _ _ _ ≤ _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.endpointScore_tilt' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.start_loss_endpoint_probability' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.preferred_deficit_at_scale' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.preferred_endpoint_loss_upper' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.timeBand_attach_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]

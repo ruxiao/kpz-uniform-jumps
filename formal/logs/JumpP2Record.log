@@ -1,0 +1,26 @@
+JumpP2Record.lean:39:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpP2Record.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+JumpP2Record.lean:86:2: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpP2Record.lean:88:6: warning: Unused tactic linter: `dsimp only` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpP2Record.lean:121:6: warning: Unused tactic linter: `dsimp only` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.FiniteLPP.conditionB_common_record_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+KpzJumpAudit.FiniteLPP.uniform_common_characteristic_visitor_bound.{u_1} (a e : ℝ) (hae : a ≤ e) (r : ℕ) (hr : 10 ≤ r)
+  (HS : ∀ d ∈ Set.Icc a e, KpzJumpAudit.FiniteLPP.SharedStripBound LPP.uniformWeights d r) (Cw Bm : ℝ) (hCw : 0 < Cw)
+  (hBm : 0 < Bm)
+  (HW :
+    ∀ d ∈ Set.Icc a e,
+      ∀ (T : ℕ),
+        0 < T →
+          let μ := LPP.uniformWeights;
+          have b := LPP.Landscape.intercept (LPP.Shape.simplex μ) d;
+          ↑(KpzJumpAudit.FiniteLPP.timeWidth T μ b d (↑r ^ 4)) ≤ Cw * KpzJumpAudit.FiniteLPP.timeScale T μ b d ^ 2)
+  (m : ℕ) :
+  ∃ γ C D,
+    0 < γ ∧
+      0 < C ∧
+        0 < D ∧
+          ∀ d ∈ Set.Icc a e,
+            ∀ (f₀ : KpzJumpAudit.FiniteLPP.UniformTilt Bm d),
+              let μ := LPP.uniformWeights;
+              have b := LPP.Landscape.intercept (LPP.Shape.simplex μ) d;
+              have K := ↑r ^ 4;
+              have κ := ↑r ^ 5 / (16 * (8 * ↑r ^ 2 + 1));
+              ∀ (T : ℕ),
+                0 < T →
+                  ∀ (t : ℤ) (L U z : ℝ),
+                    1 ≤ z →
+                      ∀ {ι : Type u_1} [Countable ι] (slope : ι → ℝ)
+                        (f : (j : ι) → KpzJumpAudit.FiniteLPP.UniformTilt Bm (slope j)) (lo hi : ι),
+                        have A := KpzJumpAudit.FiniteLPP.timeScale T μ b d;
+                        have W := KpzJumpAudit.FiniteLPP.timeWidth T μ b d K;
+                        (∀ (j : ι), slope lo ≤ slope j ∧ slope j ≤ slope hi) →
+                          |slope lo - d| ≤ κ / 8 * A / ↑W →
+                            |slope hi - d| ≤ κ / 8 * A / ↑W →
+                              have v := KpzJumpAudit.FiniteLPP.uniformContact d;
+                              have R := 2 * (8 + κ + 2) * z / κ + 1 / 2;
+                              U - L ≤ ↑m * ↑W →
+                                (LPP.iid μ).real
+                                    (KpzJumpAudit.FiniteLPP.visitorTraceBad slope f t T v L U b d A ((R + D) * ↑W)
+                                      ((8 + κ) * z + z + κ / 4 * (R + 1))) ≤
+                                  C * Real.exp (-γ * √z)
+'KpzJumpAudit.FiniteLPP.uniform_common_characteristic_visitor_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

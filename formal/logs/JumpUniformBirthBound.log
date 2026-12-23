@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.uniform_local_birth_bound' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_birth_grid_power' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.uniform_birth_grid_estimate' depends on axioms: [propext, choice, Quot.sound]

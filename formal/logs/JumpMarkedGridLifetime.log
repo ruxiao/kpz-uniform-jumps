@@ -1,0 +1,6 @@
+'KpzJumpAudit.FiniteLPP.markedSurvival_essential_union' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.markedLifetime_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.markedLifetime_tail' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.markedLifetime_integral' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.markedLifetime_jump_intensity' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.markedSurvival_mesh_ae' depends on axioms: [propext, choice, Quot.sound]

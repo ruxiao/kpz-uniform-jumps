@@ -1,0 +1,2 @@
+JumpAncestorWindowProb.lean:73:4: warning: `push Not` made no progress at `h✝`
+'KpzJumpAudit.FiniteLPP.ancestor_window_product_bound' depends on axioms: [propext, choice, Quot.sound]

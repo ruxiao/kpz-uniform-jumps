@@ -1,0 +1,2 @@
+JumpStationaryWindowTail.lean:42:4: warning: `push Not` made no progress at `h✝`
+'KpzJumpAudit.FiniteLPP.stationary_window_probability_bound' depends on axioms: [propext, choice, Quot.sound]

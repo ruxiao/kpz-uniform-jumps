@@ -1,0 +1,7 @@
+JumpAncestorMeasurableBasic.lean:32:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'KpzJumpAudit.layerValue_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.layerParent_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.winningPosition_measurable' depends on axioms: [propext, choice, Quot.sound]

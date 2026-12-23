@@ -1,0 +1,17 @@
+JumpBirthCopy.lean:18:47: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpBirthCopy.lean:18:51: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpBirthCopy.lean:18:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JumpBirthCopy.lean:38:32: warning: Variable name `hg'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.rowParent_order' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.birth_or_copy' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,1 @@
+'KpzJumpAudit.FiniteLPP.stationary_window_lower' depends on axioms: [propext, choice, Quot.sound]

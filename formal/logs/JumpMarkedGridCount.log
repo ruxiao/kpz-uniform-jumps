@@ -1,0 +1,5 @@
+'KpzJumpAudit.FiniteLPP.marked_dense_grid' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.markedGridChanges_limit_eq' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.marked_jumpCount_intensity' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.marked_jumpPoints_intensity' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.marked_grid_intensity' depends on axioms: [propext, choice, Quot.sound]

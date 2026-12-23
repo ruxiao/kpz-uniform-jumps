@@ -1,0 +1,4 @@
+'KpzJumpAudit.FiniteLPP.birthAt_cell_unique' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.birthBox_count_le_visitorMiddle' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.visitorMiddle_integrable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.birthBox_rate_le_visitorMiddle' depends on axioms: [propext, choice, Quot.sound]

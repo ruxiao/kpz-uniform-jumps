@@ -1,0 +1,12 @@
+JumpCompactStripExponential.lean:101:59: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpCompactStripExponential.lean:101:63: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpCompactStripExponential.lean:101:63: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.conditionB_startStrip_exponential_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

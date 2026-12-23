@@ -1,0 +1,11 @@
+JumpTerminalDifference.lean:43:4: warning: Unused tactic linter: `change z - ((0, 1) : Site) ≤ z` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpTerminalDifference.lean:71:5: warning: Variable name `hμ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hμ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.terminal_difference_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.terminal_single_L1' depends on axioms: [propext, Classical.choice, Quot.sound]

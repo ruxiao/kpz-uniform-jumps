@@ -1,0 +1,7 @@
+JumpUniformStationaryProfile.lean:13:54: warning: Variable name `hae` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hae
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.uniform_stationary_profile_compact' depends on axioms: [propext, choice, Quot.sound]

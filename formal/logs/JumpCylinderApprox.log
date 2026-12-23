@@ -1,0 +1,13 @@
+JumpCylinderApprox.lean:35:8: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵d̵i̵f̵f̵m̲e̲m̲_̲s̲d̲i̲f̲f̲
+JumpCylinderApprox.lean:35:21: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵d̵i̵f̵f̵m̲e̲m̲_̲s̲d̲i̲f̲f̲
+JumpCylinderApprox.lean:43:4: warning: Try this: intro i E hE
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+'KpzJumpAudit.finiteCylinder_generate' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.finiteCylinder_approx' depends on axioms: [propext, choice, Quot.sound]

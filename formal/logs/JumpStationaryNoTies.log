@@ -1,0 +1,14 @@
+JumpStationaryNoTies.lean:36:24: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+JumpStationaryNoTies.lean:64:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+JumpStationaryNoTies.lean:90:2: warning: Unused tactic linter: `change
+  update (W t s) (pinned (t - 1) s) i = update (W t s) (pinned (t - 1) s) (i - 1)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'KpzJumpAudit.actual_row_difference_no_atoms' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.stationary_profile_no_tie' depends on axioms: [propext, choice, Quot.sound]

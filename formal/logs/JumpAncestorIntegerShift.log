@@ -1,0 +1,3 @@
+'KpzJumpAudit.intAncestor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.intAncestor_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.intAncestor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

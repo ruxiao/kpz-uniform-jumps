@@ -1,0 +1,22 @@
+JumpUniformCharacteristicVisitor.lean:24:48: warning: Variable name `f₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCharacteristicVisitor.lean:29:17: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCharacteristicVisitor.lean:66:60: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformCharacteristicVisitor.lean:66:64: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpUniformCharacteristicVisitor.lean:66:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.uniform_common_characteristic_visitor_bound' depends on axioms: [propext, choice, Quot.sound]

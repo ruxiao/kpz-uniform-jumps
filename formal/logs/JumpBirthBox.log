@@ -1,0 +1,2 @@
+'KpzJumpAudit.FiniteLPP.birthBox_card' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.birthBox_mem' depends on axioms: [propext, choice, Quot.sound]

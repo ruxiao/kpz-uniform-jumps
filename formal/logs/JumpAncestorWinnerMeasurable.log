@@ -1,0 +1,2 @@
+'KpzJumpAudit.FiniteLPP.winnerPosition_measurable' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.winnerScore_measurable' depends on axioms: [propext, choice, Quot.sound]

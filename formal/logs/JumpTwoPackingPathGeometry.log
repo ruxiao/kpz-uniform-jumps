@@ -1,0 +1,14 @@
+JumpTwoPackingPathGeometry.lean:40:5: warning: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpTwoPackingPathGeometry.lean:40:15: warning: Variable name `hbn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hbn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.first_disjoint_order' depends on axioms: [propext, Quot.sound]
+'KpzJumpAudit.two_packing_middle_restrictions' depends on axioms: [propext, choice, Quot.sound]

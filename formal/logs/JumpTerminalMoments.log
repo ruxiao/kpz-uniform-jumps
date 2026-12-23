@@ -1,0 +1,9 @@
+JumpTerminalMoments.lean:29:6: warning: `push Not` made no progress at `h✝`
+JumpTerminalMoments.lean:13:63: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.terminal_max_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.centered_antidiag_L1' depends on axioms: [propext, Classical.choice, Quot.sound]

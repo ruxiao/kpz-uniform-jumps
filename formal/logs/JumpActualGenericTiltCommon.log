@@ -1,0 +1,2 @@
+JumpActualGenericTiltCommon.lean:41:4: warning: `push Not` made no progress at `h✝`
+'KpzJumpAudit.FiniteLPP.actual_generic_tilt_common_barrier' depends on axioms: [propext, choice, Quot.sound]

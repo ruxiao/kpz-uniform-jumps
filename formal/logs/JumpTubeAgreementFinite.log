@@ -1,0 +1,5 @@
+'KpzJumpAudit.FiniteLPP.TubeGood.rayAt_fraction' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_eventual_bracket' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_trapped' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_eventual_trapped' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.tube_common_optimizer' depends on axioms: [propext, choice, Quot.sound]

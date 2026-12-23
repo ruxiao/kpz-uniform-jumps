@@ -1,0 +1,3 @@
+'KpzJumpAudit.mono_step_of_finite' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.LocalJumpStep.map₂' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.LocalJumpStep.bounded_changes' depends on axioms: [propext, choice, Quot.sound]

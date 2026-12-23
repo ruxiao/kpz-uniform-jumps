@@ -1,0 +1,10 @@
+JumpFarEndpoint.lean:99:65: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpFarEndpoint.lean:99:69: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpFarEndpoint.lean:99:69: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'KpzJumpAudit.FiniteLPP.conditionB_far_endpoint_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

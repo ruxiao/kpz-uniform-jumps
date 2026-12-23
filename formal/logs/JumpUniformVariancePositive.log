@@ -1,0 +1,2 @@
+'KpzJumpAudit.uniform_diagonal_variance_positive' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.uniform_diagonal_variance_lower' depends on axioms: [propext, choice, Quot.sound]

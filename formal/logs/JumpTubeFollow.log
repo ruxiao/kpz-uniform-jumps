@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.TubeScales.travel_site' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.TubeScales.inner_terminal' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.TubeScales.envelope' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,14 @@
+JumpShapeMeanLimit.lean:65:22: warning: This simp argument is unused:
+  V
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [meanPassage]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JumpShapeMeanLimit.lean:73:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JumpShapeMeanLimit.lean:73:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KpzJumpAudit.FiniteLPP.endpointMean_scaled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

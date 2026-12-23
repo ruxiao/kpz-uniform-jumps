@@ -1,0 +1,3 @@
+'KpzJumpAudit.FiniteLPP.conditionB_shape_width_comparison_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

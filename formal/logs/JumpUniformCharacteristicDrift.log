@@ -1,0 +1,14 @@
+JumpUniformCharacteristicDrift.lean:42:22: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JumpUniformCharacteristicDrift.lean:42:31: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KpzJumpAudit.FiniteLPP.uniform_preferred_contact_drift' depends on axioms: [propext, choice, Quot.sound]
+'KpzJumpAudit.FiniteLPP.diameter_change_of_velocity' depends on axioms: [propext, choice, Quot.sound]
